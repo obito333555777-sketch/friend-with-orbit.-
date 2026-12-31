@@ -78,9 +78,19 @@ video{width:100%;aspect-ratio:16/10;background:#080b14;border-radius:10px;object
 </div></section>
 
 <section id="profilePage" class="hidden"><div class="panel">
-  <button class="back-btn" onclick="showPage('loginPage')">← Back</button><h2>Welcome to ORBIT ❤️</h2><p>Choose a display name. Avoid your real full name.</p>
-  <label for="userName">Display name</label><input id="userName" class="field" maxlength="24" autocomplete="nickname" placeholder="Enter a nickname">
+  <button class="back-btn" onclick="showPage('loginPage')">← Back</button><h2>Welcome to ORBIT ❤️</h2><p>Choose a nickname and gender before chatting.</p>
+  <label for="userName">Nickname</label>
+  <input id="userName" class="field" type="text" maxlength="24" autocomplete="nickname" placeholder="Enter a nickname">
+  <label for="userGender">Select gender</label>
+  <select id="userGender" class="field">
+    <option value="">Choose your gender</option>
+    <option value="male">👨 Male</option>
+    <option value="female">👩 Female</option>
+    <option value="other">🌈 Other</option>
+    <option value="prefer-not-to-say">Prefer not to say</option>
+  </select>
   <button id="saveProfileBtn" class="primary-btn full">Start Chat →</button>
+  <p class="note">Your nickname and gender selection will be visible to your chat partner. Avoid using your real full name or private details.</p>
 </div></section>
 
 <section id="chatPage" class="hidden"><div class="chat-layout">
@@ -131,7 +141,7 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),rooms=collection(db,"rooms");
 const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
 const $=id=>document.getElementById(id);
-let currentUser=null,selectedMode="text",selectedInterest="",currentName="";
+let currentUser=null,selectedMode="text",selectedInterest="",currentName="",currentGender="";
 let roomId=null,myRole=null,partnerId=null,pc=null,localStream=null;
 let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null;
 let active=false,generation=0,creatingOffer=false,remoteDescriptionReady=false,pendingCandidates=[];
@@ -160,12 +170,21 @@ function badContent(text){
 function safeText(text){return text.replace(/https?:\/\/\S+/gi,"[link removed]").trim()}
 async function loginGuest(){
   $("guestBtn").disabled=true;
-  try{const result=await signInAnonymously(auth);currentUser=result.user;showPage("profilePage")}
+  try{selectedInterest=$("interestInput").value.trim().toLowerCase();const result=await signInAnonymously(auth);currentUser=result.user;showPage("profilePage")}
   catch(e){alert("Guest login failed. Check Firebase Authentication settings.");console.error(e)}
   finally{$("guestBtn").disabled=false}
 }
 $("guestBtn").onclick=loginGuest;
-$("saveProfileBtn").onclick=()=>{const name=$("userName").value.trim();if(!name){alert("Enter a display name.");return}currentName=name.slice(0,24);showPage("chatPage");prepareChat()};
+$("saveProfileBtn").onclick=()=>{
+  const name=$("userName").value.trim();
+  const gender=$("userGender").value;
+  if(!name){alert("Enter a nickname.");$("userName").focus();return}
+  if(!gender){alert("Please select your gender.");$("userGender").focus();return}
+  currentName=name.replace(/\s+/g," ").slice(0,24);
+  currentGender=gender;
+  showPage("chatPage");
+  prepareChat();
+};
 function prepareChat(){$("chatBox").innerHTML="";$("partnerProfile").classList.add("hidden");$("videoArea").classList.toggle("hidden",selectedMode!=="video");$("videoControls").classList.toggle("hidden",selectedMode!=="video");$("reconnectBtn").classList.add("hidden");setControls(false);systemMessage("Finding someone. Camera and microphone remain off until you enable them.");startChat()}
 
 async function blockedEitherWay(uid){
@@ -184,14 +203,21 @@ async function startChat(){
     for(const candidate of candidates){
       if(!active||gen!==generation)return;
       const other=candidate.data().callerId;if(!other||await blockedEitherWay(other))continue;
-      const claimed=await runTransaction(db,async tx=>{const ref=doc(db,"rooms",candidate.id),fresh=await tx.get(ref);if(!fresh.exists())return false;const d=fresh.data();if(d.status!=="waiting"||d.callerId===currentUser.uid||d.mode!==selectedMode)return false;tx.update(ref,{status:"connected",calleeId:currentUser.uid,calleeName:currentName,connectedAt:serverTimestamp()});return true});
+      const claimed=await runTransaction(db,async tx=>{const ref=doc(db,"rooms",candidate.id),fresh=await tx.get(ref);if(!fresh.exists())return false;const d=fresh.data();if(d.status!=="waiting"||d.callerId===currentUser.uid||d.mode!==selectedMode)return false;tx.update(ref,{status:"connected",calleeId:currentUser.uid,calleeName:currentName,calleeGender:currentGender,connectedAt:serverTimestamp()});return true});
       if(claimed){roomId=candidate.id;myRole="callee";partnerId=other;matched=true;break}
     }
     if(!active||gen!==generation)return;
-    if(!matched){const created=await addDoc(rooms,{callerId:currentUser.uid,calleeId:null,callerName:currentName,status:"waiting",mode:selectedMode,interest:selectedInterest,createdAt:serverTimestamp()});roomId=created.id;myRole="caller"}
+    if(!matched){const created=await addDoc(rooms,{callerId:currentUser.uid,calleeId:null,callerName:currentName,callerGender:currentGender,status:"waiting",mode:selectedMode,interest:selectedInterest,createdAt:serverTimestamp()});roomId=created.id;myRole="caller"}
     watchRoom(roomId,gen);
     $("status").textContent=matched?"🎉 Stranger found!":"⏳ Waiting for a stranger…";
   }catch(e){console.error(e);active=false;$("status").textContent="Could not connect. Check Firebase Rules and configuration.";$("reconnectBtn").classList.remove("hidden")}
+}
+function showPartnerProfile(data){
+  const name=myRole==="caller"?data.calleeName:data.callerName;
+  const gender=myRole==="caller"?data.calleeGender:data.callerGender;
+  const genderLabels={male:"👨 Male",female:"👩 Female",other:"🌈 Other","prefer-not-to-say":"Prefer not to say"};
+  $("partnerProfile").classList.toggle("hidden",!name);
+  $("partnerName").textContent=name?(name+" · "+(genderLabels[gender]||"Gender not specified")):"";
 }
 function watchRoom(id,gen){
   if(roomUnsub)roomUnsub();
@@ -201,7 +227,7 @@ function watchRoom(id,gen){
     const d=snap.data();if(d.status==="ended"){await stopChat("Stranger disconnected.",true);return}
     if(d.status==="connected"){
       partnerId=myRole==="caller"?d.calleeId:d.callerId;
-      $("partnerProfile").classList.remove("hidden");$("partnerName").textContent=myRole==="caller"?(d.calleeName||"Stranger"):(d.callerName||"Stranger");
+      showPartnerProfile(d);
       $("status").textContent="🟢 Connected. Be respectful.";setControls(true);listenMessages(id);
       if(selectedMode==="video"&&d.offer){if(myRole==="callee")answerOffer(id,d)}
       if(selectedMode==="video"&&myRole==="caller"&&!creatingOffer)createOffer(id);
