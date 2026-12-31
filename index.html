@@ -3,198 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d42">
 <title>ORBIT | Connect Beyond Boundaries</title>
 <style>
 *{box-sizing:border-box}
 :root{
- --gold:#dfbd77;--accent:#7652d8;--accent2:#423a83;
- --bg1:#17132d;--bg2:#34204e;--ink:#292440;--muted:#77718b;
- --page:#f7f5fc;--card:#fffdfb;--soft:#f0ebfb;--line:#dfd7ef;
- --header:#17152b;--success:#159653;--danger:#d52c5b;
+ --navy:#0c1b3d;--bg1:#102c5d;--bg2:#172c58;--gold:#dfbd77;
+ --purple:#7652d8;--purple2:#483b91;--ink:#27233c;--muted:#817d91;
+ --card:#fffdfb;--soft:#f4f2fa;--line:#e5dfed;--success:#178b61;
 }
-body[data-theme="blue"]{
- --accent:#1769d2;--accent2:#07327e;--bg1:#071b43;--bg2:#123f8e;
- --soft:#eaf2ff;--line:#d5e3fb;--header:#07183d;
-}
+body[data-theme="purple"]{--navy:#17152e;--bg1:#282044;--bg2:#3c2c59;--purple:#8064db;--purple2:#49356e}
+body[data-theme="blue"]{--navy:#0c1b3d;--bg1:#123a75;--bg2:#18315e;--purple:#2472d5;--purple2:#103a83}
 *{scrollbar-width:thin}
-body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--ink);
- background:radial-gradient(circle at 10% 10%,var(--bg2) 0,transparent 38%),linear-gradient(135deg,var(--bg1),#282044 75%);
-}
-body[data-theme="blue"]{background:radial-gradient(circle at 10% 10%,#1a4e9b 0,transparent 38%),linear-gradient(135deg,#061638,#102e68 75%)}
-button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #dfbd7799;outline-offset:2px}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#ffffff13,transparent 28%),linear-gradient(135deg,var(--navy),var(--bg1),var(--bg2));}
+button,input,select{font:inherit}button{cursor:pointer}
 .hidden{display:none!important}
-header{min-height:72px;padding:10px clamp(14px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--header);border-bottom:1px solid #dfbd7755;position:sticky;top:0;z-index:10}
-.logo{color:var(--gold);font-size:clamp(23px,4vw,30px);font-weight:900;letter-spacing:3px;white-space:nowrap}
-.logo span{color:white}
-.header-right{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13px}
-.online-pill{border:1px solid #3eaa70;color:#a9f0c2;background:#16432e;padding:7px 11px;border-radius:99px;font-weight:bold;white-space:nowrap}
-.icon-btn{width:39px;height:39px;border:1px solid #dfbd7799;border-radius:50%;background:#ffffff12;color:var(--gold);font-size:20px}
-.settings-wrap{position:relative}
-.settings-menu{position:absolute;right:0;top:48px;width:205px;padding:12px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px #0003;z-index:20}
-.settings-menu strong{display:block;padding:5px 7px 9px}
-.settings-menu button{width:100%;border:0;background:white;color:var(--ink);text-align:left;padding:10px;border-radius:9px}
-.settings-menu button:hover{background:var(--soft)}
-.wrap{max-width:1100px;margin:25px auto;padding:0 15px 30px}
-.card,.panel{background:var(--card);border:1px solid var(--gold);border-radius:25px;padding:24px;box-shadow:0 18px 50px #0003}
-.welcome{text-align:center;padding:42px 22px}
-.royal-symbol{width:85px;height:85px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:48px;color:var(--gold);background:linear-gradient(145deg,#17152e,#574080);border:2px solid var(--gold)}
-h1{font-size:clamp(28px,5vw,38px);margin:12px 0;color:var(--ink)}
-h2,h3{color:var(--ink)}.subtitle{color:var(--muted);line-height:1.65}
-.gold-line{width:110px;height:3px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:680px;margin:30px auto 22px}
-.choice{min-height:210px;border:1px solid var(--gold);border-radius:22px;padding:22px 12px;background:linear-gradient(145deg,#252044,#49356e);color:white;transition:.2s}
-body[data-theme="blue"] .choice{background:linear-gradient(145deg,#10285b,#1555a5)}
-.choice:hover{transform:translateY(-4px);box-shadow:0 15px 30px #7652d855}
-.royal-icon{width:65px;height:65px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;color:var(--gold);font-size:35px}
-.choice strong{display:block;color:#f4d68f;font-size:19px}.choice p{color:#e1d9ef;font-size:13px}
-.enter-text{display:block;color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:1px;margin-top:15px}
-.info{text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
-.auth{max-width:440px;margin:25px auto}.auth h2{text-align:center}
-.back{border:0;background:transparent;color:var(--accent);padding:8px 0}
-input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid var(--line);background:#faf9ff;outline:none;color:var(--ink)}
-input:focus{border-color:var(--accent)}
-.primary,.secondary{width:100%;padding:13px;border:0;border-radius:12px;margin-top:9px;font-weight:bold}
-.primary{color:white;background:linear-gradient(110deg,var(--accent),var(--accent2))}
-.secondary{border:1px solid var(--gold);color:#6653a5;background:var(--soft)}
-.tabs{display:flex;gap:10px;margin-bottom:15px}
-.tabs button{flex:1;padding:13px;border:1px solid var(--gold);border-radius:12px;background:white;color:#6653a5;font-weight:bold}
-.tabs button.active{background:linear-gradient(110deg,var(--accent),var(--accent2));color:white}
+header{position:sticky;top:0;z-index:10;min-height:76px;padding:12px max(4%,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);border-bottom:1px solid #dfbd7755;color:var(--gold)}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px;white-space:nowrap}.logo span{color:white}
+.header-right{display:flex;align-items:center;gap:12px}
+.online-pill{background:#124d3c;color:#b9f2d8;border:1px solid #3bb987;border-radius:30px;padding:9px 13px;font-weight:bold;font-size:13px;white-space:nowrap}
+.header-name{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold);font-size:14px}
+.icon-btn{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--gold);font-size:22px}
+.wrap{width:min(1100px,100%);margin:24px auto;padding:12px}
+.card,.panel{background:var(--card);border:1px solid var(--gold);border-radius:24px;padding:24px;box-shadow:0 15px 45px #0002}
+.welcome{text-align:center;padding:45px 22px}
+.royal-symbol{width:82px;height:82px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:48px;color:var(--gold);background:linear-gradient(145deg,var(--navy),var(--purple2));border:2px solid var(--gold)}
+h1{font-size:34px;margin:14px 0;color:var(--ink)}h2,h3{color:var(--ink)}
+.subtitle,.muted{color:var(--muted);line-height:1.6}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:680px;margin:32px auto 20px}
+.choice{min-height:210px;border:1px solid var(--gold);border-radius:22px;padding:22px 12px;background:linear-gradient(145deg,var(--purple2),var(--navy));color:white}
+.choice:nth-child(2){background:linear-gradient(145deg,#263c64,var(--purple2))}
+.choice:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.choice .royal-icon{font-size:38px;color:var(--gold)}.choice strong{display:block;color:#f4d68f;font-size:20px;margin:10px}
+.auth{max-width:460px;margin:25px auto}.auth h2{text-align:center}
+input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ded8ed;border-radius:12px;background:#faf9ff;color:var(--ink);outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 2px #8064db20}
+.primary,.secondary{width:100%;padding:14px;border:0;border-radius:12px;margin-top:9px;font-weight:bold}
+.primary{color:white;background:linear-gradient(110deg,var(--purple),var(--purple2))}
+.secondary{border:1px solid var(--gold);color:var(--purple2);background:#f4efff}
+.back{border:0;background:transparent;color:var(--purple);padding:7px 0}
+.tabs{display:flex;gap:10px;margin-bottom:15px}.tabs button{flex:1;padding:14px;border:1px solid var(--gold);border-radius:14px;background:#fff;color:var(--purple2);font-weight:bold}
+.tabs button.active{background:linear-gradient(110deg,var(--purple),var(--purple2));color:white}
 .chat-layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:15px}
-.panel{border-radius:20px;padding:18px;min-width:0}
-.chatbox{min-height:480px;display:flex;flex-direction:column}
-.messages{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px 0}
-.msg{max-width:85%;padding:11px 13px;border-radius:15px;background:#eeeaff;overflow-wrap:anywhere;font-size:14px}
-.msg.mine{align-self:flex-end;background:var(--accent);color:white}
-.msg small{display:block;font-size:10px;margin-bottom:5px;opacity:.7}
-.person,.groupitem{padding:12px;background:var(--soft);border-radius:12px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
-.person:hover,.groupitem:hover{filter:brightness(.97)}
-.sendrow{display:flex;gap:8px;margin-top:auto;align-items:center}
-.photo-pick{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--accent);font-size:21px;cursor:pointer}
-.photo-preview{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.photo-preview img{width:58px;height:58px;object-fit:cover;border-radius:8px}
-.photo-preview button{border:0;border-radius:8px;padding:7px 10px;background:#fff;color:var(--danger)}
-.msg-photo{display:block;max-width:min(260px,100%);max-height:260px;object-fit:contain;border-radius:10px;margin-top:7px;background:#fff}
-.photo-hint{font-size:11px;color:var(--muted);margin:5px 0}
-.sendrow input{flex:1;min-width:0}.sendrow button{width:55px;border:0;border-radius:12px;background:var(--accent);color:white}
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
-.section-heading h3{margin:0}
-.room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.room-card{border:1px solid var(--line);background:white;border-radius:15px;padding:13px;display:flex;align-items:center;gap:10px;min-width:0}
-.flag{font-size:27px}.room-info{min-width:0;flex:1}.room-info b{display:block;overflow-wrap:anywhere}.room-info small{color:var(--success);display:block;margin-top:5px}
-.join-btn{border:0;border-radius:9px;padding:8px 10px;background:var(--accent);color:white;font-weight:bold}
-.room-list{display:grid;gap:8px}.room-row{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:white}
-.room-row .room-info{flex:1}
-.section-label{color:var(--accent);font-weight:bold}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.status{font-size:12px;color:var(--success);font-weight:bold}
-.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.action-row button{border-radius:10px;padding:10px 13px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
-.action-row .danger{border-color:#e9a3b8;color:var(--danger);background:#fff6f8}
-.muted{color:var(--muted);font-size:12px}
-.notice{padding:11px;border-radius:12px;background:#fff7e8;color:#72551c;font-size:12px;line-height:1.5;margin:10px 0}
-footer{text-align:center;color:#d5cce6;font-size:12px;padding:8px}
-@media(max-width:700px){.chat-layout{grid-template-columns:1fr}.choices{gap:10px}.choice{min-height:195px;padding:17px 7px}.choice strong{font-size:16px}.room-grid{grid-template-columns:1fr}.card{padding:19px}.messages{height:280px}.header-right{gap:7px}.online-pill{font-size:11px;padding:6px 8px}}
-@media(max-width:390px){.online-pill{max-width:112px;overflow:hidden}.logo{letter-spacing:1px}}
+.panel{min-width:0;padding:20px}
+.panel h3{margin:4px 0 15px;font-size:21px}
+.chatbox{min-height:530px;display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.chat-head h3{margin:0}.chat-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.messages{height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px 2px}
+.msg{max-width:84%;padding:11px 13px;border-radius:15px;background:#eeeaff;overflow-wrap:anywhere;font-size:14px;align-self:flex-start}
+.msg.mine{align-self:flex-end;background:var(--purple2);color:white}
+.msg small{display:block;font-size:10px;margin-bottom:5px;opacity:.72}
+.msg img{display:block;max-width:min(260px,100%);max-height:300px;object-fit:contain;border-radius:10px;margin-top:4px}
+.person,.groupitem{padding:12px;background:#f0edff;border-radius:12px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere;border:1px solid transparent}
+.person:hover,.groupitem:hover{border-color:var(--purple)}
+.person small,.groupitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.person.active,.groupitem.active{background:#e4dcff;border-color:var(--purple)}
+.sendrow{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:8px}
+.sendrow input{flex:1;margin:0;min-width:0}
+.sendrow button{min-width:44px;height:45px;border:0;border-radius:12px;background:var(--purple2);color:white;font-size:19px}
+.attach-btn{background:#eee9ff!important;color:var(--purple2)!important}
+.note{background:#fff8e8;border-radius:12px;padding:12px;color:#705a2c;font-size:13px;line-height:1.5;margin-top:12px}
+.section-intro{background:#f4f2fa;padding:14px;border-radius:14px;margin-bottom:14px;color:#615b76;line-height:1.5}
+.group-categories{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.filter-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 11px;color:var(--ink);font-size:12px}
+.filter-btn.active{background:var(--purple2);color:#fff}
+.group-list{max-height:330px;overflow:auto}
+.groupitem{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.join-btn{border:0;border-radius:9px;background:var(--purple2);color:#fff;padding:7px 10px;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#0008;z-index:30;display:grid;place-items:center;padding:18px}
+.modal{width:min(420px,100%);background:white;border-radius:20px;padding:22px}
+.modal h3{margin-top:0}
+.theme-choice{display:flex;gap:10px}
+.theme-choice button{flex:1;padding:13px;border-radius:12px;border:1px solid #ddd;background:#fff}
+.theme-choice button.active{border:2px solid var(--purple);font-weight:bold}
+.footer-actions{display:flex;gap:10px;margin-top:15px}
+.footer-actions button{flex:1}
+.status{font-size:12px;color:var(--muted);text-align:center;min-height:17px;margin:5px}
+.empty{color:var(--muted);text-align:center;padding:25px 10px}
+.photo-preview{max-width:100%;max-height:180px;display:block;border-radius:12px;margin:8px auto}
+@media(max-width:700px){
+ header{padding:10px 15px;min-height:68px}.logo{font-size:24px}.header-right{gap:7px}.header-name{display:none}.online-pill{font-size:11px;padding:8px}
+ .wrap{margin:12px auto;padding:9px}.card,.panel{padding:17px;border-radius:20px}
+ .choices{gap:10px}.choice{min-height:180px;padding:16px 7px}.choice strong{font-size:16px}
+ h1{font-size:28px}.chat-layout{grid-template-columns:1fr}.chatbox{min-height:430px}.messages{height:270px}
+ .welcome{padding:32px 12px}
+}
 </style>
 </head>
-<body data-theme="purple">
+<body data-theme="blue">
 <header>
  <div class="logo">✦ ORBIT<span>.</span></div>
  <div class="header-right">
-  <span class="online-pill" id="onlineCount">● Connecting...</span>
-  <span id="headerUser"></span>
-  <div class="settings-wrap">
-   <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
-   <div class="settings-menu hidden" id="settingsMenu">
-    <strong>Theme Settings</strong>
-    <button onclick="setTheme('purple')">🟣 Purple + White</button>
-    <button onclick="setTheme('blue')">🔵 Blue + White</button>
-    <hr style="border:0;border-top:1px solid #eee">
-    <button onclick="showSafety()">🛡 Safety & Privacy</button>
-   </div>
-  </div>
+  <div class="online-pill">● <span id="onlineCount">0</span> Online</div>
+  <div class="header-name" id="headerUser">Guest</div>
+  <button class="icon-btn" onclick="openSettings()" aria-label="Settings">⚙</button>
  </div>
 </header>
 
 <main class="wrap">
 <section id="welcome" class="card welcome">
  <div class="royal-symbol">✦</div>
- <h1>Welcome to ORBIT</h1><div class="gold-line"></div>
- <p class="subtitle">Choose your way to communicate.</p>
+ <h1>Welcome to ORBIT</h1>
+ <p class="subtitle">Your world. Your connection.</p>
  <div class="choices">
-  <button class="choice" onclick="chooseMode('private')"><span class="royal-icon">♛</span><strong>Private Chat</strong><p>One-to-one conversations</p><span class="enter-text">ENTER PRIVATE SPACE →</span></button>
-  <button class="choice" onclick="chooseMode('group')"><span class="royal-icon">♕</span><strong>Group Chat</strong><p>Connect across communities</p><span class="enter-text">EXPLORE GROUP ROOMS →</span></button>
+  <button class="choice" onclick="chooseMode('private')"><span class="royal-icon">♛</span><strong>Private Chat</strong><span>One-to-one conversations</span></button>
+  <button class="choice" onclick="chooseMode('group')"><span class="royal-icon">♕</span><strong>Group Chat</strong><span>Connect with communities</span></button>
  </div>
- <p class="info">✧ YOUR WORLD. YOUR CONNECTION. ✧</p>
+ <p class="muted">Create an ORBIT account to connect with people you choose.</p>
 </section>
 
 <section id="authOptions" class="card auth hidden">
- <button class="back" onclick="goWelcome()">← Back</button><h2 id="authHeading">Continue to ORBIT</h2><p class="info" id="selectedText"></p>
- <button class="primary" id="guestBtn">Continue as Guest</button>
- <button class="secondary" id="googleBtn">Continue with Google</button>
- <button class="secondary" onclick="showEmail()">Email Login / Register</button>
+ <button class="back" onclick="showPage('welcome')">← Back</button>
+ <h2 id="authHeading">Continue to ORBIT</h2>
+ <p class="muted" id="selectedText"></p>
+ <button class="primary" id="googleBtn">Continue with Google</button>
+ <button class="secondary" onclick="showPage('emailPage')">Email Login / Register</button>
+ <p class="status" id="authStatus"></p>
 </section>
 
 <section id="emailPage" class="card auth hidden">
- <button class="back" onclick="showOptions()">← Back</button><h2>Welcome to ORBIT</h2>
+ <button class="back" onclick="showPage('authOptions')">← Back</button>
+ <h2>ORBIT Account</h2>
  <input id="name" placeholder="Your name (for registration)" maxlength="40">
  <input id="email" type="email" placeholder="Email address">
  <input id="password" type="password" placeholder="Password (6+ characters)">
- <button class="primary" id="loginBtn">Login</button><button class="secondary" id="registerBtn">Create Account</button><p id="authError" class="info"></p>
+ <select id="country"><option value="">Select your country</option><option>India</option><option>Sri Lanka</option><option>Bangladesh</option><option>Nepal</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Other</option></select>
+ <button class="primary" id="loginBtn">Login</button>
+ <button class="secondary" id="registerBtn">Create Account</button>
+ <p class="status" id="authError"></p>
 </section>
 
 <section id="chatPage" class="hidden">
- <div class="tabs"><button id="privateTab" onclick="changeMode('private')">♛ Private Chat</button><button id="groupTab" onclick="changeMode('group')">♕ Group Chat</button></div>
+ <div class="tabs">
+  <button id="privateTab" onclick="changeMode('private')">♛ Private Chat</button>
+  <button id="groupTab" onclick="changeMode('group')">♕ Group Chat</button>
+ </div>
+
  <section id="privateArea" class="chat-layout">
   <aside class="panel">
-   <h3>Find a person</h3><p class="muted">Search registered ORBIT users to start a conversation.</p>
-   <input id="search" placeholder="Search people"><button class="primary" onclick="searchUsers()">Search</button><div id="users"></div>
-   <div class="notice">Only chat with people you choose. Never share passwords, phone numbers, your address or live location.</div>
+   <h3>Find a person</h3>
+   <p class="muted">Search registered ORBIT users to start a conversation.</p>
+   <input id="search" placeholder="Search people by name">
+   <button class="primary" onclick="searchUsers()">Search</button>
+   <div class="note">Chat with people you choose. Avoid sharing passwords, phone numbers, your address or live location.</div>
+   <div id="users"><p class="empty">Search for a person to begin.</p></div>
   </aside>
   <section class="panel chatbox">
-   <div class="chat-head"><h3 id="privateTitle">Select a person</h3><span id="privateStatus" class="status"></span></div>
-   <div class="messages" id="privateMessages"></div>
-   <div id="privatePhotoPreview" class="photo-preview hidden"></div>
-   <div class="photo-hint">Original photo quality · JPG, PNG or WEBP · Maximum 10 MB</div>
-   <div class="sendrow"><label class="photo-pick" for="privatePhoto" title="Choose from gallery">🖼️</label><input id="privatePhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden><label class="photo-pick" for="privateCamera" title="Take a live photo">📸</label><input id="privateCamera" type="file" accept="image/*" capture="environment" hidden><input id="privateInput" placeholder="Write a message..." maxlength="2000"><button onclick="sendPrivate()">➤</button></div>
-   <div class="action-row"><button class="danger" onclick="reportSelected()">⚑ Report</button><button class="danger" onclick="blockSelected()">Block user</button></div>
+   <div class="chat-head"><div><h3 id="privateTitle">Select a person</h3><div class="chat-sub" id="privateSub">Your private conversation</div></div></div>
+   <div class="messages" id="privateMessages"><p class="empty">Choose a registered user to start chatting.</p></div>
+   <div class="sendrow">
+    <button class="attach-btn" onclick="document.getElementById('galleryInput').click()" title="Choose from gallery">▧</button>
+    <button class="attach-btn" onclick="document.getElementById('cameraInput').click()" title="Take a photo">📷</button>
+    <input id="galleryInput" type="file" accept="image/*" hidden>
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+    <input id="privateInput" placeholder="Message..." maxlength="2000">
+    <button onclick="sendPrivate()" title="Send">➤</button>
+   </div>
+   <p class="status" id="privateStatus"></p>
   </section>
  </section>
 
- <section id="groupArea" class="hidden">
-  <section class="panel" style="margin-bottom:15px">
-   <div class="chat-head"><div><h2 style="margin:0">Explore Communities 🌍</h2><p class="muted">Choose a country or Indian state room.</p></div><span class="status">● PUBLIC ROOMS</span></div>
-   <input id="roomSearch" placeholder="Search countries, states and groups..." oninput="filterRooms()">
-   <div class="section-heading"><h3>🇮🇳 India Communities</h3><span class="section-label">States & UTs</span></div>
-   <div id="indiaRooms" class="room-grid"></div>
-   <div class="section-heading"><h3>🌎 International Rooms</h3><span class="section-label">Countries</span></div>
-   <div id="worldRooms" class="room-list"></div>
-  </section>
-  <section class="chat-layout">
-   <aside class="panel">
-    <h3>My Groups</h3><input id="newGroup" placeholder="Your group name" maxlength="50"><button class="primary" onclick="createGroup()">+ Create Group</button>
-    <div id="groups"></div>
-   </aside>
-   <section class="panel chatbox">
-    <div class="chat-head"><h3 id="groupTitle">Select a room</h3><span id="groupStatus" class="status"></span></div>
-    <div class="messages" id="groupMessages"></div>
-    <div id="groupPhotoPreview" class="photo-preview hidden"></div>
-    <div class="photo-hint">Original photo quality · JPG, PNG or WEBP · Maximum 10 MB</div>
-    <div class="sendrow"><label class="photo-pick" for="groupPhoto" title="Choose from gallery">🖼️</label><input id="groupPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden><label class="photo-pick" for="groupCamera" title="Take a live photo">📸</label><input id="groupCamera" type="file" accept="image/*" capture="environment" hidden><input id="groupInput" placeholder="Write a message..." maxlength="2000"><button onclick="sendGroup()">➤</button></div>
-    <div class="action-row"><button class="danger" onclick="reportGroup()">⚑ Report room/message</button></div>
-   </section>
+ <section id="groupArea" class="chat-layout hidden">
+  <aside class="panel">
+   <h3>ORBIT Communities</h3>
+   <p class="muted">Join a country or regional room, or create your own group.</p>
+   <div class="group-categories">
+    <button class="filter-btn active" onclick="showRoomCategory('India',this)">India</button>
+    <button class="filter-btn" onclick="showRoomCategory('Countries',this)">Countries</button>
+    <button class="filter-btn" onclick="showRoomCategory('My Groups',this)">My Groups</button>
+   </div>
+   <div id="defaultRooms" class="group-list"></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+   <h3>Create a group</h3>
+   <input id="newGroup" placeholder="New group name" maxlength="50">
+   <button class="primary" onclick="createGroup()">+ Create Group</button>
+   <p class="status" id="groupStatus"></p>
+  </aside>
+  <section class="panel chatbox">
+   <div class="chat-head"><div><h3 id="groupTitle">Select a group</h3><div class="chat-sub">ORBIT community chat</div></div></div>
+   <div class="messages" id="groupMessages"><p class="empty">Join a room to view messages.</p></div>
+   <div class="sendrow">
+    <button class="attach-btn" onclick="document.getElementById('groupGalleryInput').click()" title="Choose from gallery">▧</button>
+    <button class="attach-btn" onclick="document.getElementById('groupCameraInput').click()" title="Take a photo">📷</button>
+    <input id="groupGalleryInput" type="file" accept="image/*" hidden>
+    <input id="groupCameraInput" type="file" accept="image/*" capture="environment" hidden>
+    <input id="groupInput" placeholder="Message group..." maxlength="2000">
+    <button onclick="sendGroup()">➤</button>
+   </div>
+   <p class="status" id="groupChatStatus"></p>
   </section>
  </section>
  <button class="secondary" style="margin-top:15px" onclick="logout()">Logout</button>
 </section>
 </main>
-<footer>ORBIT · Connect respectfully. Protect your privacy.</footer>
+
+<div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeSettings()">
+ <div class="modal">
+  <h3>⚙ ORBIT Settings</h3>
+  <p class="muted">Choose your app theme.</p>
+  <div class="theme-choice">
+   <button id="purpleTheme" onclick="setTheme('purple')">🟣 Purple<br>White</button>
+   <button id="blueTheme" onclick="setTheme('blue')">🔵 Blue<br>White</button>
+  </div>
+  <div class="footer-actions"><button class="primary" onclick="closeSettings()">Done</button></div>
+ </div>
+</div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInAnonymously,signOut,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,collection,query,orderBy,limit,getDocs,addDoc,onSnapshot,where,serverTimestamp,updateDoc,arrayUnion,Timestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,query,orderBy,limit,getDocs,addDoc,onSnapshot,where,serverTimestamp,updateDoc,arrayUnion} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
@@ -205,50 +225,176 @@ const firebaseConfig={
  appId:"1:767169788195:web:ce579905e101e651127496",
  measurementId:"G-XE8N1NYPYQ"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),googleProvider=new GoogleAuthProvider();
-let me=null,profile=null,mode="private",selected=null,group=null;
-let stopPrivate=null,stopGroup=null,stopGroups=null,stopOnline=null,heartbeat=null;
-let privatePhotoFile=null,groupPhotoFile=null;
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const googleProvider=new GoogleAuthProvider();
 const el=id=>document.getElementById(id);
-const indianStates=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
-const worldCountries=[["🇺🇸","United States"],["🇬🇧","United Kingdom"],["🇨🇦","Canada"],["🇦🇺","Australia"],["🇳🇿","New Zealand"],["🇯🇵","Japan"],["🇩🇪","Germany"],["🇫🇷","France"],["🇸🇬","Singapore"],["🇦🇪","United Arab Emirates"],["🇿🇦","South Africa"],["🇧🇷","Brazil"],["🇮🇹","Italy"],["🇪🇸","Spain"],["🇰🇷","South Korea"],["🇲🇾","Malaysia"],["🇳🇵","Nepal"],["🇱🇰","Sri Lanka"],["🇧🇩","Bangladesh"],["🇵🇰","Pakistan"]];
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const roomId=(country,state)=>"public-"+slug(country+"-"+state);
-window.setTheme=t=>{document.body.dataset.theme=t;localStorage.setItem("orbit-theme",t);el("settingsMenu").classList.add("hidden")};
-document.body.dataset.theme=localStorage.getItem("orbit-theme")||"purple";
-el("settingsBtn").onclick=()=>el("settingsMenu").classList.toggle("hidden");
-document.addEventListener("click",e=>{if(!e.target.closest(".settings-wrap"))el("settingsMenu").classList.add("hidden")});
-window.showSafety=()=>{el("settingsMenu").classList.add("hidden");alert("Safety tips: Do not share personal contact details, passwords, address or live location. Leave and report uncomfortable conversations. Public rooms should be moderated.")};
-function show(id){["welcome","authOptions","emailPage","chatPage"].forEach(x=>el(x).classList.add("hidden"));el(id).classList.remove("hidden")}
-window.chooseMode=m=>{mode=m;el("authHeading").textContent=m==="private"?"♛ Private Chat":"♕ Group Chat";el("selectedText").textContent="You selected "+(m==="private"?"Private Chat":"Group Chat");show("authOptions")};
-window.goWelcome=()=>show("welcome");window.showOptions=()=>show("authOptions");window.showEmail=()=>show("emailPage");
-window.changeMode=m=>{mode=m;el("privateArea").classList.toggle("hidden",m!=="private");el("groupArea").classList.toggle("hidden",m!=="group");el("privateTab").classList.toggle("active",m==="private");el("groupTab").classList.toggle("active",m==="group")};
-function openApp(){show("chatPage");el("headerUser").textContent=profile.name;changeMode(mode);loadGroups();startPresence();renderPublicRooms()}
-el("guestBtn").onclick=async()=>{try{await signInAnonymously(auth)}catch(e){alert(e.message)}};
-el("googleBtn").onclick=async()=>{try{await signInWithPopup(auth,googleProvider)}catch(e){alert(e.message)}};
+let me=null,profile=null,mode="private",selected=null,group=null;
+let stopPrivate=null,stopGroup=null,stopGroups=null,presenceTimer=null,onlineUnsub=null;
+let roomCategory="India";
+const indiaStates=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+const countries=["Afghanistan","Australia","Bangladesh","Bhutan","Canada","China","France","Germany","Indonesia","Japan","Malaysia","Maldives","Nepal","New Zealand","Pakistan","Singapore","South Africa","Sri Lanka","United Arab Emirates","United Kingdom","United States"];
+
+function showPage(id){["welcome","authOptions","emailPage","chatPage"].forEach(x=>el(x).classList.add("hidden"));el(id).classList.remove("hidden")}
+window.chooseMode=m=>{mode=m;el("authHeading").textContent=m==="private"?"♛ Private Chat":"♕ Group Chat";el("selectedText").textContent="You selected "+(m==="private"?"Private Chat":"Group Chat");showPage("authOptions")};
+window.changeMode=m=>{mode=m;el("privateArea").classList.toggle("hidden",m!=="private");el("groupArea").classList.toggle("hidden",m!=="group");el("privateTab").classList.toggle("active",m==="private");el("groupTab").classList.toggle("active",m==="group");if(m==="group")renderDefaultRooms()};
+function openApp(){showPage("chatPage");el("headerUser").textContent=profile.name||"User";changeMode(mode);startPresence();watchOnline();loadGroups()}
+window.openSettings=()=>{el("settingsModal").classList.remove("hidden");refreshThemeButtons()};
+window.closeSettings=()=>el("settingsModal").classList.add("hidden");
+window.setTheme=t=>{document.body.dataset.theme=t;localStorage.setItem("orbitTheme",t);refreshThemeButtons()};
+function refreshThemeButtons(){const t=document.body.dataset.theme;el("purpleTheme").classList.toggle("active",t==="purple");el("blueTheme").classList.toggle("active",t==="blue")}
+document.body.dataset.theme=localStorage.getItem("orbitTheme")||"blue";
+
+/* Authentication: registered accounts only; no anonymous guest matching. */
+el("googleBtn").onclick=async()=>{try{await signInWithPopup(auth,googleProvider)}catch(e){el("authStatus").textContent=e.message}};
 el("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,el("email").value.trim(),el("password").value)}catch(e){el("authError").textContent=e.message}};
-el("registerBtn").onclick=async()=>{try{const name=el("name").value.trim(),email=el("email").value.trim(),password=el("password").value;if(!name)throw Error("Enter your name");const result=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name,email,createdAt:serverTimestamp()})}catch(e){el("authError").textContent=e.message}};
-onAuthStateChanged(auth,async user=>{me=user;if(!user){profile=null;el("headerUser").textContent="";el("onlineCount").textContent="● 0 Online";show("welcome");stopPresence();return}try{const ref=doc(db,"users",user.uid),snap=await getDoc(ref);if(snap.exists())profile=snap.data();else{profile={uid:user.uid,name:user.displayName||(user.isAnonymous?"Guest":user.email||"User"),email:user.email||"",createdAt:serverTimestamp()};await setDoc(ref,profile)}openApp()}catch(e){alert("Profile error: "+e.message)}});
-async function startPresence(){if(!me)return;const ref=doc(db,"presence",me.uid);const beat=async()=>{try{await setDoc(ref,{uid:me.uid,lastSeen:serverTimestamp()},{merge:true})}catch(e){console.warn(e)}};await beat();heartbeat=setInterval(beat,30000);if(stopOnline)stopOnline();const cutoff=Timestamp.fromMillis(Date.now()-90000);stopOnline=onSnapshot(query(collection(db,"presence"),where("lastSeen",">",cutoff)),snap=>{el("onlineCount").textContent="● "+snap.size+" Online"})}
-function stopPresence(){if(heartbeat)clearInterval(heartbeat);heartbeat=null;if(stopOnline)stopOnline();stopOnline=null}
-function renderPublicRooms(){const india=el("indiaRooms"),world=el("worldRooms");india.innerHTML="";world.innerHTML="";indianStates.forEach((state,i)=>{const item=document.createElement("div");item.className="room-card";item.dataset.search=state.toLowerCase();item.innerHTML=`<span class="flag">${i===22?"🌴":"🇮🇳"}</span><div class="room-info"><b></b><small>● Public room</small></div><button class="join-btn">Join</button>`;item.querySelector("b").textContent=state;item.querySelector("button").onclick=()=>joinPublicRoom("India",state);india.appendChild(item)});worldCountries.forEach(([flag,country])=>{const item=document.createElement("div");item.className="room-row";item.dataset.search=country.toLowerCase();item.innerHTML=`<span class="flag">${flag}</span><div class="room-info"><b></b><small>Public country room</small></div><button class="join-btn">Join</button>`;item.querySelector("b").textContent=country;item.querySelector("button").onclick=()=>joinPublicRoom(country,"General");world.appendChild(item)})}
-window.filterRooms=()=>{const term=el("roomSearch").value.toLowerCase();document.querySelectorAll("#indiaRooms .room-card,#worldRooms .room-row").forEach(x=>x.classList.toggle("hidden",!x.dataset.search.includes(term)))};
-async function joinPublicRoom(country,state){if(!me)return;const id=roomId(country,state),name=country==="India"?state+", India":country;try{const ref=doc(db,"publicRooms",id),snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{id,name,country,state,kind:"public",createdAt:serverTimestamp()});group={id,name,public:true};el("groupTitle").textContent=(country==="India"?"🇮🇳 ":"🌍 ")+name;el("groupStatus").textContent="Public room";if(stopGroup)stopGroup();stopGroup=onSnapshot(query(collection(db,"publicRooms",id,"messages"),orderBy("createdAt"),limit(150)),s=>{el("groupMessages").innerHTML="";s.forEach(d=>renderMessage(el("groupMessages"),d.data()))})}catch(e){alert("Could not join room: "+e.message)}}
-window.searchUsers=async()=>{if(!me)return;const term=el("search").value.trim().toLowerCase();el("users").textContent="Searching...";try{const snap=await getDocs(query(collection(db,"users"),orderBy("name"),limit(100)));el("users").innerHTML="";snap.forEach(d=>{const u=d.data();if(u.uid!==me.uid&&u.name?.toLowerCase().includes(term)){const item=document.createElement("div");item.className="person";item.textContent="♙ "+u.name;item.onclick=()=>openPrivate(u);el("users").appendChild(item)}});if(!el("users").children.length)el("users").textContent="No users found."}catch(e){el("users").textContent=e.message}};
-function openPrivate(u){if(me.isAnonymous){alert("Please use Google or Email login for private chat.");return}selected=u;el("privateTitle").textContent="♛ "+u.name;el("privateStatus").textContent="Conversation";if(stopPrivate)stopPrivate();const room=[me.uid,u.uid].sort().join("_");stopPrivate=onSnapshot(query(collection(db,"privateChats",room,"messages"),orderBy("createdAt"),limit(150)),snap=>{el("privateMessages").innerHTML="";snap.forEach(d=>renderMessage(el("privateMessages"),d.data()))},e=>alert("Chat error: "+e.message))}
-function renderMessage(parent,m){const div=document.createElement("div");div.className="msg"+(m.senderId===me.uid?" mine":"");const small=document.createElement("small");small.textContent=m.senderName||"User";div.append(small);if(m.text){const content=document.createElement("div");content.textContent=m.text;div.append(content)}if(m.imageUrl){const img=document.createElement("img");img.className="msg-photo";img.src=m.imageUrl;img.alt="Shared photo";img.loading="lazy";img.addEventListener("click",()=>window.open(m.imageUrl,"_blank","noopener"));div.append(img)}parent.appendChild(div);parent.scrollTop=parent.scrollHeight}
-function setPhotoPreview(inputId,previewId,kind){const input=el(inputId),preview=el(previewId);input.addEventListener("change",()=>{const file=input.files?.[0]||null;if(file&&(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))){alert("Choose a JPG, PNG or WEBP image up to 5 MB.");input.value="";if(kind==="private")privatePhotoFile=null;else groupPhotoFile=null;preview.classList.add("hidden");preview.innerHTML="";return}if(kind==="private")privatePhotoFile=file;else groupPhotoFile=file;preview.innerHTML="";if(file){const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Selected photo preview";const label=document.createElement("span");label.textContent=file.name;label.style.flex="1";label.style.fontSize="12px";const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.onclick=()=>{input.value="";if(kind==="private")privatePhotoFile=null;else groupPhotoFile=null;preview.classList.add("hidden");preview.innerHTML=""};preview.append(img,label,remove);preview.classList.remove("hidden")}else preview.classList.add("hidden")})}
-setPhotoPreview("privatePhoto","privatePhotoPreview","private");setPhotoPreview("groupPhoto","groupPhotoPreview","group");
-async function uploadChatPhoto(file){if(!file)return null;if(!me)throw Error("Please sign in first.");const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-80);const path=`chat-images/${me.uid}/${Date.now()}_${safeName}`;const ref=storageRef(storage,path);await uploadBytes(ref,file,{contentType:file.type});return await getDownloadURL(ref)}
-window.sendPrivate=async()=>{if(!selected)return alert("Select a person first.");const text=el("privateInput").value.trim();if(!text&&!privatePhotoFile)return;const room=[me.uid,selected.uid].sort().join("_");try{const imageUrl=privatePhotoFile?await uploadChatPhoto(privatePhotoFile):null;await addDoc(collection(db,"privateChats",room,"messages"),{senderId:me.uid,senderName:profile.name,text:text.slice(0,2000),...(imageUrl?{imageUrl}:{}),createdAt:serverTimestamp()});el("privateInput").value="";el("privatePhoto").value="";el("privateCamera").value="";privatePhotoFile=null;el("privatePhotoPreview").classList.add("hidden");el("privatePhotoPreview").innerHTML=""}catch(e){alert("Could not send photo/message: "+e.message)}};
-window.blockSelected=async()=>{if(!selected)return alert("Select a person first.");if(!confirm("Block this user?"))return;try{await setDoc(doc(db,"users",me.uid,"blocked",selected.uid),{uid:selected.uid,name:selected.name,createdAt:serverTimestamp()});selected=null;el("privateTitle").textContent="User blocked";el("privateMessages").innerHTML="";if(stopPrivate)stopPrivate()}catch(e){alert(e.message)}};
-window.reportSelected=async()=>{if(!selected)return alert("Select a person first.");const reason=prompt("Briefly describe the concern (do not include private information):");if(!reason)return;try{await addDoc(collection(db,"reports"),{reporterId:me.uid,reportedUserId:selected.uid,reason:reason.slice(0,500),createdAt:serverTimestamp(),status:"new"});alert("Report submitted.")}catch(e){alert(e.message)}};
-window.reportGroup=async()=>{if(!group)return alert("Select a room first.");const reason=prompt("What should the moderators review?");if(!reason)return;try{await addDoc(collection(db,"reports"),{reporterId:me.uid,roomId:group.id,reason:reason.slice(0,500),createdAt:serverTimestamp(),status:"new"});alert("Report submitted.")}catch(e){alert(e.message)}};
-function loadGroups(){if(stopGroups)stopGroups();stopGroups=onSnapshot(query(collection(db,"groups"),where("members","array-contains",me.uid)),snap=>{el("groups").innerHTML="";snap.forEach(d=>{const g={id:d.id,...d.data()};const item=document.createElement("div");item.className="groupitem";item.textContent="♕ "+g.name;item.onclick=()=>openGroup(g);el("groups").appendChild(item)})},e=>console.warn(e))}
-window.createGroup=async()=>{if(me.isAnonymous){alert("Please sign in with Google or Email to create a group.");return}const name=el("newGroup").value.trim();if(!name)return alert("Enter group name.");try{await addDoc(collection(db,"groups"),{name:name.slice(0,50),createdBy:me.uid,members:[me.uid],createdAt:serverTimestamp()});el("newGroup").value=""}catch(e){alert(e.message)}};
-function openGroup(g){group=g;el("groupTitle").textContent="♕ "+g.name;el("groupStatus").textContent="Private group";if(stopGroup)stopGroup();stopGroup=onSnapshot(query(collection(db,"groups",g.id,"messages"),orderBy("createdAt"),limit(150)),snap=>{el("groupMessages").innerHTML="";snap.forEach(d=>renderMessage(el("groupMessages"),d.data()))},e=>alert("Group chat error: "+e.message))}
-window.sendGroup=async()=>{if(!group)return alert("Select a room first.");const text=el("groupInput").value.trim();if(!text&&!groupPhotoFile)return;try{const imageUrl=groupPhotoFile?await uploadChatPhoto(groupPhotoFile):null;const path=group.public?collection(db,"publicRooms",group.id,"messages"):collection(db,"groups",group.id,"messages");await addDoc(path,{senderId:me.uid,senderName:profile.name,text:text.slice(0,2000),...(imageUrl?{imageUrl}:{}),createdAt:serverTimestamp()});el("groupInput").value="";el("groupPhoto").value="";el("groupCamera").value="";groupPhotoFile=null;el("groupPhotoPreview").classList.add("hidden");el("groupPhotoPreview").innerHTML=""}catch(e){alert("Could not send photo/message: "+e.message)}};
-window.logout=async()=>{if(stopPrivate)stopPrivate();if(stopGroup)stopGroup();if(stopGroups)stopGroups();stopPresence();selected=null;group=null;await signOut(auth)};
+el("registerBtn").onclick=async()=>{try{
+ const name=el("name").value.trim(),email=el("email").value.trim(),password=el("password").value,country=el("country").value;
+ if(!name||!country)throw Error("Enter your name and select your country.");
+ const result=await createUserWithEmailAndPassword(auth,email,password);
+ const p={uid:result.user.uid,name,email,country,createdAt:serverTimestamp(),isOnline:true,lastSeen:Date.now()};
+ await setDoc(doc(db,"users",result.user.uid),p);
+ }catch(e){el("authError").textContent=e.message}};
+onAuthStateChanged(auth,async user=>{
+ me=user;
+ if(!user){profile=null;el("headerUser").textContent="Guest";el("onlineCount").textContent="0";showPage("welcome");return}
+ try{
+  const userRef=doc(db,"users",user.uid),snap=await getDoc(userRef);
+  if(snap.exists())profile=snap.data();
+  else{
+   profile={uid:user.uid,name:user.displayName||"ORBIT User",email:user.email||"",country:"Not specified",createdAt:serverTimestamp()};
+   await setDoc(userRef,profile);
+  }
+  if(!profile.country){
+   const country=prompt("Enter your country (for your ORBIT profile):","India");
+   profile.country=(country||"Not specified").slice(0,50);
+   await updateDoc(userRef,{country:profile.country});
+  }
+  openApp();
+ }catch(e){alert("Profile error: "+e.message)}
+});
+
+/* Presence heartbeat. Online count is based on recent heartbeats. */
+async function pulsePresence(){if(!me)return;try{await updateDoc(doc(db,"users",me.uid),{isOnline:true,lastSeen:Date.now()})}catch(e){}}
+function startPresence(){pulsePresence();if(presenceTimer)clearInterval(presenceTimer);presenceTimer=setInterval(pulsePresence,45000)}
+function watchOnline(){if(onlineUnsub)onlineUnsub();onlineUnsub=onSnapshot(query(collection(db,"users"),where("isOnline","==",true),limit(500)),snap=>{const now=Date.now();let count=0;snap.forEach(d=>{const last=d.data().lastSeen||0;if(now-last<120000)count++});el("onlineCount").textContent=String(count)})}
+
+/* User search and private chat */
+window.searchUsers=async()=>{
+ if(!me)return;
+ const term=el("search").value.trim().toLowerCase();el("users").textContent="Searching...";
+ try{
+  const snap=await getDocs(query(collection(db,"users"),orderBy("name"),limit(150)));
+  el("users").innerHTML="";
+  snap.forEach(d=>{const u=d.data();if(u.uid!==me.uid&&(!term||(u.name||"").toLowerCase().includes(term))){
+   const item=document.createElement("div");item.className="person"+(selected?.uid===u.uid?" active":"");
+   const name=document.createElement("strong");name.textContent="♙ "+(u.name||"ORBIT User");
+   const sub=document.createElement("small");sub.textContent="🌍 "+(u.country||"Country not set");
+   item.append(name,sub);item.onclick=()=>openPrivate(u);el("users").appendChild(item);
+  }});
+  if(!el("users").children.length)el("users").innerHTML='<p class="empty">No matching users found.</p>';
+ }catch(e){el("users").textContent="Search error: "+e.message}
+};
+function openPrivate(u){
+ selected=u;el("privateTitle").textContent="♛ "+u.name;el("privateSub").textContent="🌍 "+(u.country||"Country not specified");
+ if(stopPrivate)stopPrivate();
+ const room=[me.uid,u.uid].sort().join("_");
+ stopPrivate=onSnapshot(query(collection(db,"privateChats",room,"messages"),orderBy("createdAt"),limit(200)),snap=>{
+  el("privateMessages").innerHTML="";snap.forEach(d=>renderMessage(el("privateMessages"),d.data()));
+  if(!snap.size)el("privateMessages").innerHTML='<p class="empty">Say hello and start your conversation.</p>';
+ },e=>el("privateStatus").textContent="Chat error: "+e.message);
+}
+function renderMessage(parent,m){
+ const div=document.createElement("div");div.className="msg"+(m.senderId===me.uid?" mine":"");
+ const small=document.createElement("small");small.textContent=m.senderName||"User";div.appendChild(small);
+ if(m.type==="image"&&m.imageUrl){const img=document.createElement("img");img.src=m.imageUrl;img.alt="Shared photo";img.loading="lazy";div.appendChild(img)}
+ else{const content=document.createElement("span");content.textContent=m.text||"";div.appendChild(content)}
+ parent.appendChild(div);parent.scrollTop=parent.scrollHeight;
+}
+async function uploadPhoto(file,scope,roomId){
+ if(!file)throw Error("Choose a photo first.");
+ if(!file.type.startsWith("image/"))throw Error("Please choose an image file.");
+ if(file.size>10*1024*1024)throw Error("Photo must be 10 MB or smaller.");
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=`chat-images/${me.uid}/${Date.now()}_${safeName}`;
+ const storageRef=ref(storage,path);
+ const result=await uploadBytes(storageRef,file,{contentType:file.type});
+ return await getDownloadURL(result.ref);
+}
+async function sendPhoto(file,scope){
+ if(!me)return;
+ if(scope==="private"&&!selected)throw Error("Select a person first.");
+ if(scope==="group"&&!group)throw Error("Join a group first.");
+ const status=el(scope==="private"?"privateStatus":"groupChatStatus");status.textContent="Uploading original photo...";
+ try{
+  const roomId=scope==="private"?[me.uid,selected.uid].sort().join("_"):group.id;
+  const imageUrl=await uploadPhoto(file,scope,roomId);
+  const path=scope==="private"?collection(db,"privateChats",roomId,"messages"):collection(db,"groups",roomId,"messages");
+  await addDoc(path,{senderId:me.uid,senderName:profile.name,type:"image",imageUrl,createdAt:serverTimestamp()});
+  status.textContent="Photo sent.";
+ }catch(e){status.textContent=e.message}
+}
+window.sendPrivate=async()=>{if(!selected)return alert("Select a person first.");const text=el("privateInput").value.trim();if(!text)return;try{const room=[me.uid,selected.uid].sort().join("_");await addDoc(collection(db,"privateChats",room,"messages"),{senderId:me.uid,senderName:profile.name,text:text.slice(0,2000),type:"text",createdAt:serverTimestamp()});el("privateInput").value=""}catch(e){el("privateStatus").textContent=e.message}};
+el("galleryInput").onchange=e=>{const f=e.target.files?.[0];if(f)sendPhoto(f,"private");e.target.value=""};
+el("cameraInput").onchange=e=>{const f=e.target.files?.[0];if(f)sendPhoto(f,"private");e.target.value=""};
+
+/* Default community rooms: India states and country rooms. A user joins before reading or posting. */
+function roomIdFor(name){return "default_"+name.toLowerCase().replace(/[^a-z0-9]+/g,"_")}
+window.showRoomCategory=(cat,btn)=>{roomCategory=cat;document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderDefaultRooms()};
+function renderDefaultRooms(){
+ const box=el("defaultRooms");box.innerHTML="";
+ let names=roomCategory==="India"?["🇮🇳 India",...indiaStates.map(s=>"🇮🇳 "+s)]:roomCategory==="Countries"?countries.map(c=>"🌍 "+c):[];
+ if(roomCategory==="My Groups"){loadMyGroupList(box);return}
+ names.forEach(label=>{
+  const clean=label.replace(/^[^\w]+/,"");const id=roomIdFor(clean);
+  const item=document.createElement("div");item.className="groupitem";
+  const title=document.createElement("span");title.textContent=label;
+  const btn=document.createElement("button");btn.className="join-btn";btn.textContent="Open";
+  btn.onclick=()=>joinDefaultRoom(id,clean);
+  item.append(title,btn);box.appendChild(item);
+ });
+}
+async function joinDefaultRoom(id,name){
+ try{
+  const refDoc=doc(db,"groups",id),snap=await getDoc(refDoc);
+  if(!snap.exists())await setDoc(refDoc,{name,category:"default",createdBy:"system",members:[],createdAt:serverTimestamp()});
+  await updateDoc(refDoc,{members:arrayUnion(me.uid)});
+  openGroup({id,name,members:[me.uid]});
+ }catch(e){el("groupStatus").textContent="Could not join room: "+e.message}
+}
+function loadMyGroupList(box){
+ if(stopGroups)stopGroups();
+ stopGroups=onSnapshot(query(collection(db,"groups"),where("members","array-contains",me.uid)),snap=>{
+  box.innerHTML="";
+  snap.forEach(d=>{const g={id:d.id,...d.data()};const item=document.createElement("div");item.className="groupitem";const t=document.createElement("span");t.textContent="♕ "+g.name;const b=document.createElement("button");b.className="join-btn";b.textContent="Open";b.onclick=()=>openGroup(g);item.append(t,b);box.appendChild(item)});
+  if(!snap.size)box.innerHTML='<p class="empty">You have not joined any groups yet.</p>';
+ });
+}
+function loadGroups(){renderDefaultRooms()}
+window.createGroup=async()=>{
+ const name=el("newGroup").value.trim();if(!name)return el("groupStatus").textContent="Enter a group name.";
+ try{const d=await addDoc(collection(db,"groups"),{name:name.slice(0,50),createdBy:me.uid,members:[me.uid],category:"custom",createdAt:serverTimestamp()});el("newGroup").value="";el("groupStatus").textContent="Group created.";openGroup({id:d.id,name,members:[me.uid]})}catch(e){el("groupStatus").textContent=e.message}
+};
+function openGroup(g){
+ group=g;el("groupTitle").textContent="♕ "+g.name;
+ if(stopGroup)stopGroup();
+ stopGroup=onSnapshot(query(collection(db,"groups",g.id,"messages"),orderBy("createdAt"),limit(200)),snap=>{
+  el("groupMessages").innerHTML="";snap.forEach(d=>renderMessage(el("groupMessages"),d.data()));
+  if(!snap.size)el("groupMessages").innerHTML='<p class="empty">Welcome! Start the group conversation.</p>';
+ },e=>el("groupChatStatus").textContent=e.message);
+}
+window.sendGroup=async()=>{if(!group)return alert("Join a group first.");const text=el("groupInput").value.trim();if(!text)return;try{await addDoc(collection(db,"groups",group.id,"messages"),{senderId:me.uid,senderName:profile.name,text:text.slice(0,2000),type:"text",createdAt:serverTimestamp()});el("groupInput").value=""}catch(e){el("groupChatStatus").textContent=e.message}};
+el("groupGalleryInput").onchange=e=>{const f=e.target.files?.[0];if(f)sendPhoto(f,"group");e.target.value=""};
+el("groupCameraInput").onchange=e=>{const f=e.target.files?.[0];if(f)sendPhoto(f,"group");e.target.value=""};
+
+/* Enter-to-send */
+el("privateInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendPrivate()});
+el("groupInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendGroup()});
+window.logout=async()=>{
+ if(stopPrivate)stopPrivate();if(stopGroup)stopGroup();if(stopGroups)stopGroups();if(onlineUnsub)onlineUnsub();
+ if(presenceTimer)clearInterval(presenceTimer);
+ if(me){try{await updateDoc(doc(db,"users",me.uid),{isOnline:false,lastSeen:Date.now()})}catch(e){}}
+ selected=null;group=null;await signOut(auth);
+};
 </script>
 </body>
 </html>
