@@ -1,358 +1,905 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orbit — Random Text & Video Chat</title>
-  <style>
-    :root {
-      --bg: #070913;
-      --panel: #10152b;
-      --text: #eef2ff;
-      --muted: #9aa6d1;
-      --accent: #00f5d4;
-      --accent2: #7b2cbf;
-      --danger: #ff4d6d;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #171f46, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 900px;
-      background: rgba(16, 21, 43, 0.9);
-      border: 1px solid rgba(0, 245, 212, 0.25);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 0 35px rgba(0, 245, 212, 0.12);
-    }
-    h1 { font-size: 2rem; color: var(--accent); margin-bottom: 6px; }
-    p.sub { color: var(--muted); margin-bottom: 18px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    input, select, button {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: #0b0f20;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      background: linear-gradient(135deg, var(--accent), #00bbf9);
-      color: #050814;
-      border: none;
-    }
-    button.secondary { background: #1c254b; color: var(--text); border: 1px solid rgba(255,255,255,0.15); }
-    button.danger { background: var(--danger); color: #fff; }
-    .videos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    video {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: #050711;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      object-fit: cover;
-    }
-    .chat-box {
-      height: 220px;
-      overflow-y: auto;
-      background: #090d1c;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .msg { margin-bottom: 8px; line-height: 1.4; }
-    .me { color: var(--accent); }
-    .stranger { color: #ffd166; }
-    .sys { color: var(--muted); font-style: italic; }
-    .chat-input { display: flex; gap: 8px; }
-    .chat-input input { flex: 1; }
-    .status { margin-bottom: 12px; font-size: 0.9rem; color: var(--accent); }
-    @media (max-width: 700px) { .videos { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — Random Text & Video Chat</title>
+
+<style>
+:root {
+  --bg:#070913;
+  --panel:#10152b;
+  --text:#eef2ff;
+  --muted:#9aa6d1;
+  --accent:#00f5d4;
+  --danger:#ff4d6d;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:system-ui,sans-serif;
+}
+
+body {
+  background:radial-gradient(circle at top,#171f46,var(--bg) 65%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.card {
+  width:100%;
+  max-width:900px;
+  background:rgba(16,21,43,.9);
+  border:1px solid rgba(0,245,212,.25);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 0 35px rgba(0,245,212,.12);
+}
+
+h1 {
+  font-size:2rem;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+
+.sub {
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+input,select,button {
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.15);
+  background:#0b0f20;
+  color:var(--text);
+  font-size:.95rem;
+}
+
+button {
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--accent),#00bbf9);
+  color:#050814;
+  border:none;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+button.secondary {
+  background:#1c254b;
+  color:var(--text);
+}
+
+button.danger {
+  background:var(--danger);
+  color:white;
+}
+
+.videos {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+video {
+  width:100%;
+  aspect-ratio:16/9;
+  background:#050711;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);
+  object-fit:cover;
+}
+
+.chat-box {
+  height:220px;
+  overflow-y:auto;
+  background:#090d1c;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:10px;
+}
+
+.msg {
+  margin-bottom:8px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+.me {color:var(--accent)}
+.stranger {color:#ffd166}
+.sys {color:var(--muted);font-style:italic}
+
+.chat-input {
+  display:flex;
+  gap:8px;
+}
+
+.chat-input input {
+  flex:1;
+  min-width:0;
+}
+
+.status {
+  margin-bottom:12px;
+  font-size:.9rem;
+  color:var(--accent);
+}
+
+@media(max-width:700px) {
+  .videos {grid-template-columns:1fr}
+  .card {padding:16px}
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
-    <h1>Orbit</h1>
-    <p class="sub">Anonymous Text & Video Chat • GitHub Pages + Firebase</p>
 
-    <div class="status" id="status">Status: Ready (add your Firebase config in script)</div>
+<div class="card">
 
-    <div class="controls">
-      <input id="interestInput" type="text" placeholder="Interest (e.g. tamil, gaming)" />
-      <select id="modeSelect">
-        <option value="text">Text Chat</option>
-        <option value="video">Video + Text Chat</option>
-      </select>
-      <button id="startBtn">Start Chat</button>
-      <button id="nextBtn" class="secondary" disabled>Next</button>
-      <button id="stopBtn" class="danger" disabled>Stop</button>
-    </div>
+<h1>Orbit</h1>
+<p class="sub">Anonymous Text & Video Chat • Firebase</p>
 
-    <div class="videos" id="videoSection" style="display:none;">
-      <video id="localVideo" autoplay muted playsinline></video>
-      <video id="remoteVideo" autoplay playsinline></video>
-    </div>
+<div class="status" id="status">
+Status: Connecting to Firebase...
+</div>
 
-    <div class="chat-box" id="chatBox">
-      <div class="msg sys">Click "Start Chat" to find a stranger.</div>
-    </div>
+<div class="controls">
 
-    <div class="chat-input">
-      <input id="msgInput" type="text" placeholder="Type a message..." disabled />
-      <button id="sendBtn" disabled>Send</button>
-    </div>
-  </div>
+<input
+id="interestInput"
+type="text"
+placeholder="Interest (e.g. tamil, gaming)"
+/>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, doc, setDoc, getDoc,
-      updateDoc, deleteDoc, onSnapshot, query, where, limit, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<select id="modeSelect">
+<option value="text">Text Chat</option>
+<option value="video">Video + Text Chat</option>
+</select>
 
-    // STEP 2: Replace with YOUR Firebase project config
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
+<button id="startBtn" disabled>Start Chat</button>
+<button id="nextBtn" class="secondary" disabled>Next</button>
+<button id="stopBtn" class="danger" disabled>Stop</button>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+</div>
 
-    const rtcConfig = {
-      iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
-    };
+<div class="videos" id="videoSection" style="display:none;">
 
-    let roomId = null;
-    let role = null; // "caller" | "callee"
-    let pc = null;
-    let localStream = null;
-    let unsubRoom = null;
-    let unsubMsgs = null;
-    let unsubCandidates = null;
+<video id="localVideo" autoplay muted playsinline></video>
+<video id="remoteVideo" autoplay playsinline></video>
 
-    const statusEl = document.getElementById("status");
-    const chatBox = document.getElementById("chatBox");
-    const msgInput = document.getElementById("msgInput");
-    const sendBtn = document.getElementById("sendBtn");
-    const startBtn = document.getElementById("startBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const stopBtn = document.getElementById("stopBtn");
-    const modeSelect = document.getElementById("modeSelect");
-    const interestInput = document.getElementById("interestInput");
-    const videoSection = document.getElementById("videoSection");
-    const localVideo = document.getElementById("localVideo");
-    const remoteVideo = document.getElementById("remoteVideo");
+</div>
 
-    const addMsg = (text, cls = "sys") => {
-      const div = document.createElement("div");
-      div.className = `msg ${cls}`;
-      div.textContent = text;
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    };
+<div class="chat-box" id="chatBox">
+<div class="msg sys">Welcome to Orbit!</div>
+</div>
 
-    async function setupMediaIfNeeded() {
-      if (modeSelect.value !== "video") {
-        videoSection.style.display = "none";
-        return;
-      }
-      videoSection.style.display = "grid";
-      if (!localStream) {
-        localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        localVideo.srcObject = localStream;
-      }
-    }
+<div class="chat-input">
 
-    async function startChat() {
-      await cleanup(false);
-      const mode = modeSelect.value;
-      const interest = (interestInput.value || "any").trim().toLowerCase();
+<input
+id="msgInput"
+type="text"
+placeholder="Type a message..."
+disabled
+/>
 
-      statusEl.textContent = "Status: Looking for a stranger...";
-      startBtn.disabled = true;
-      nextBtn.disabled = false;
-      stopBtn.disabled = false;
+<button id="sendBtn" disabled>Send</button>
 
-      await setupMediaIfNeeded();
+</div>
+</div>
 
-      // Look for an open waiting room
-      const q = query(
-        collection(db, "rooms"),
-        where("status", "==", "waiting"),
-        where("mode", "==", mode),
-        limit(1)
-      );
+<script type="module">
 
-      const snapshot = await new Promise((resolve) => {
-        const unsub = onSnapshot(q, (snap) => {
-          unsub();
-          resolve(snap);
-        });
-      });
+// FIREBASE IMPORTS
 
-      if (!snapshot.empty) {
-        // Join as callee
-        const roomDoc = snapshot.docs[0];
-        roomId = roomDoc.id;
-        role = "callee";
-        await updateDoc(doc(db, "rooms", roomId), { status: "connected" });
-        statusEl.textContent = "Status: Connected to a stranger!";
-        addMsg("Connected! Say hi.", "sys");
-        await initWebRTC(false);
-        listenMessages();
-      } else {
-        // Create room as caller
-        role = "caller";
-        const roomRef = await addDoc(collection(db, "rooms"), {
-          status: "waiting",
-          mode,
-          interest,
-          createdAt: serverTimestamp()
-        });
-        roomId = roomRef.id;
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-        unsubRoom = onSnapshot(doc(db, "rooms", roomId), async (snap) => {
-          const data = snap.data();
-          if (data && data.status === "connected" && !pc) {
-            statusEl.textContent = "Status: Connected to a stranger!";
-            addMsg("Connected! Say hi.", "sys");
-            await initWebRTC(true);
-            listenMessages();
-          }
-        });
-      }
+import {
+getFirestore,
+collection,
+addDoc,
+doc,
+setDoc,
+updateDoc,
+deleteDoc,
+onSnapshot,
+query,
+where,
+limit,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      msgInput.disabled = false;
-      sendBtn.disabled = false;
-    }
+// ANONYMOUS AUTHENTICATION IMPORT
 
-    async function initWebRTC(isCaller) {
-      if (modeSelect.value !== "video") return;
+import {
+getAuth,
+signInAnonymously
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-      pc = new RTCPeerConnection(rtcConfig);
-      localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
 
-      pc.ontrack = (event) => {
-        remoteVideo.srcObject = event.streams[0];
-      };
+// FIREBASE CONFIGURATION
 
-      const candidatesCol = collection(db, "rooms", roomId, `${role}_candidates`);
-      const remoteRole = role === "caller" ? "callee" : "caller";
-      const remoteCandidatesCol = collection(db, "rooms", roomId, `${remoteRole}_candidates`);
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_PROJECT.appspot.com",
+messagingSenderId: "YOUR_SENDER_ID",
+appId: "YOUR_APP_ID"
+};
 
-      pc.onicecandidate = async (event) => {
-        if (event.candidate) {
-          await addDoc(candidatesCol, event.candidate.toJSON());
-        }
-      };
 
-      unsubCandidates = onSnapshot(remoteCandidatesCol, (snap) => {
-        snap.docChanges().forEach(async (change) => {
-          if (change.type === "added") {
-            await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
-          }
-        });
-      });
+// FIREBASE INITIALIZATION
 
-      const roomRef = doc(db, "rooms", roomId);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-      if (isCaller) {
-        const offer = await pc.createOffer();
-        await pc.setLocalDescription(offer);
-        await setDoc(roomRef, { offer: { type: offer.type, sdp: offer.sdp } }, { merge: true });
 
-        const unsubAnswer = onSnapshot(roomRef, async (snap) => {
-          const data = snap.data();
-          if (data?.answer && !pc.currentRemoteDescription) {
-            await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-            unsubAnswer();
-          }
-        });
-      } else {
-        const unsubOffer = onSnapshot(roomRef, async (snap) => {
-          const data = snap.data();
-          if (data?.offer && !pc.currentRemoteDescription) {
-            await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
-            const answer = await pc.createAnswer();
-            await pc.setLocalDescription(answer);
-            await setDoc(roomRef, { answer: { type: answer.type, sdp: answer.sdp } }, { merge: true });
-            unsubOffer();
-          }
-        });
-      }
-    }
+// ANONYMOUS AUTHENTICATION
 
-    function listenMessages() {
-      const msgsCol = collection(db, "rooms", roomId, "messages");
-      unsubMsgs = onSnapshot(msgsCol, (snap) => {
-        snap.docChanges().forEach((change) => {
-          if (change.type === "added") {
-            const m = change.doc.data();
-            if (m.sender !== role) addMsg(`Stranger: ${m.text}`, "stranger");
-          }
-        });
-      });
-    }
+const auth = getAuth(app);
 
-    async function sendMessage() {
-      const text = msgInput.value.trim();
-      if (!text || !roomId) return;
-      msgInput.value = "";
-      addMsg(`You: ${text}`, "me");
-      await addDoc(collection(db, "rooms", roomId, "messages"), {
-        sender: role,
-        text,
-        createdAt: serverTimestamp()
-      });
-    }
+let currentUser = null;
 
-    async function cleanup(resetButtons = true) {
-      if (unsubRoom) { unsubRoom(); unsubRoom = null; }
-      if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
-      if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
-      if (pc) { pc.close(); pc = null; }
-      if (roomId && role === "caller") {
-        try { await deleteDoc(doc(db, "rooms", roomId)); } catch (_) {}
-      }
-      roomId = null;
-      role = null;
-      remoteVideo.srcObject = null;
-      msgInput.disabled = true;
-      sendBtn.disabled = true;
-      if (resetButtons) {
-        startBtn.disabled = false;
-        nextBtn.disabled = true;
-        stopBtn.disabled = true;
-        statusEl.textContent = "Status: Disconnected";
-      }
-    }
+const statusEl = document.getElementById("status");
 
-    startBtn.addEventListener("click", startChat);
-    nextBtn.addEventListener("click", startChat);
-    stopBtn.addEventListener("click", () => cleanup(true));
-    sendBtn.addEventListener("click", sendMessage);
-    msgInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(); });
-  </script>
+try {
+
+const credential = await signInAnonymously(auth);
+
+currentUser = credential.user;
+
+console.log(
+"Anonymous login successful:",
+currentUser.uid
+);
+
+statusEl.textContent = "Status: Firebase Anonymous Login Successful";
+
+document.getElementById("startBtn").disabled = false;
+
+} catch(error) {
+
+console.error("Firebase Authentication Error:",error);
+
+statusEl.textContent = "Status: Authentication Failed - Check Firebase settings";
+
+}
+
+
+// WEBRTC CONFIGURATION
+
+const rtcConfig = {
+iceServers:[
+{urls:"stun:stun.l.google.com:19302"}
+]
+};
+
+
+// VARIABLES
+
+let roomId = null;
+let role = null;
+let pc = null;
+let localStream = null;
+
+let unsubRoom = null;
+let unsubMsgs = null;
+let unsubCandidates = null;
+let unsubAnswer = null;
+let unsubOffer = null;
+
+let active = false;
+
+
+// ELEMENTS
+
+const chatBox = document.getElementById("chatBox");
+const msgInput = document.getElementById("msgInput");
+
+const sendBtn = document.getElementById("sendBtn");
+const startBtn = document.getElementById("startBtn");
+const nextBtn = document.getElementById("nextBtn");
+const stopBtn = document.getElementById("stopBtn");
+
+const modeSelect = document.getElementById("modeSelect");
+const interestInput = document.getElementById("interestInput");
+
+const videoSection = document.getElementById("videoSection");
+const localVideo = document.getElementById("localVideo");
+const remoteVideo = document.getElementById("remoteVideo");
+
+
+// CHAT MESSAGE
+
+function addMsg(text,cls="sys") {
+
+const div = document.createElement("div");
+
+div.className = `msg ${cls}`;
+div.textContent = text;
+
+chatBox.appendChild(div);
+
+chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+
+// MEDIA SETUP
+
+async function setupMediaIfNeeded() {
+
+if(modeSelect.value !== "video") {
+
+videoSection.style.display = "none";
+return;
+
+}
+
+videoSection.style.display = "grid";
+
+if(!localStream) {
+
+localStream = await navigator.mediaDevices.getUserMedia({
+video:true,
+audio:true
+});
+
+localVideo.srcObject = localStream;
+
+}
+
+}
+
+
+// START CHAT
+
+async function startChat() {
+
+if(!currentUser) {
+
+statusEl.textContent = "Status: Please login first";
+return;
+
+}
+
+try {
+
+await cleanup(false);
+
+active = true;
+
+chatBox.innerHTML = "";
+
+const mode = modeSelect.value;
+
+const interest = (interestInput.value || "any")
+.trim()
+.toLowerCase();
+
+statusEl.textContent = "Status: Looking for a stranger...";
+
+startBtn.disabled = true;
+nextBtn.disabled = false;
+stopBtn.disabled = false;
+
+msgInput.disabled = true;
+sendBtn.disabled = true;
+
+await setupMediaIfNeeded();
+
+if(!active) return;
+
+
+// FIND WAITING ROOM
+
+const q = query(
+collection(db,"rooms"),
+where("status","==","waiting"),
+where("mode","==",mode),
+limit(1)
+);
+
+const snapshot = await new Promise((resolve,reject)=>{
+
+const unsub = onSnapshot(
+q,
+snap=>{
+unsub();
+resolve(snap);
+},
+error=>{
+unsub();
+reject(error);
+}
+);
+
+});
+
+if(!active) return;
+
+
+// JOIN EXISTING ROOM
+
+if(!snapshot.empty) {
+
+const roomDoc = snapshot.docs[0];
+
+roomId = roomDoc.id;
+role = "callee";
+
+await updateDoc(
+doc(db,"rooms",roomId),
+{
+status:"connected",
+calleeId:currentUser.uid
+}
+);
+
+if(!active) return;
+
+statusEl.textContent = "Status: Connected!";
+
+addMsg("Connected! Say hello.","sys");
+
+if(mode==="video") {
+await initWebRTC(false);
+}
+
+listenMessages();
+
+}
+
+// CREATE NEW ROOM
+
+else {
+
+role = "caller";
+
+const roomRef = await addDoc(
+collection(db,"rooms"),
+{
+status:"waiting",
+mode,
+interest,
+callerId:currentUser.uid,
+createdAt:serverTimestamp()
+}
+);
+
+roomId = roomRef.id;
+
+if(!active) return;
+
+unsubRoom = onSnapshot(
+doc(db,"rooms",roomId),
+async snap=>{
+
+const data = snap.data();
+
+if(
+data &&
+data.status==="connected" &&
+active &&
+!pc
+) {
+
+statusEl.textContent = "Status: Connected!";
+
+addMsg("Connected! Say hello.","sys");
+
+try {
+
+if(mode==="video") {
+await initWebRTC(true);
+}
+
+listenMessages();
+
+} catch(error) {
+
+console.error(error);
+addMsg("Connection failed.","sys");
+
+}
+
+}
+
+}
+);
+
+}
+
+msgInput.disabled = false;
+sendBtn.disabled = false;
+
+} catch(error) {
+
+console.error("Start Chat Error:",error);
+
+statusEl.textContent = "Status: " + error.message;
+
+await cleanup(true);
+
+}
+
+}
+
+
+// WEBRTC
+
+async function initWebRTC(isCaller) {
+
+if(modeSelect.value !== "video") return;
+
+pc = new RTCPeerConnection(rtcConfig);
+
+localStream.getTracks().forEach(track=>{
+pc.addTrack(track,localStream);
+});
+
+pc.ontrack = event=>{
+remoteVideo.srcObject = event.streams[0];
+};
+
+const localCandidates = collection(
+db,
+"rooms",
+roomId,
+`${role}_candidates`
+);
+
+const remoteRole = role==="caller" ? "callee":"caller";
+
+const remoteCandidates = collection(
+db,
+"rooms",
+roomId,
+`${remoteRole}_candidates`
+);
+
+pc.onicecandidate = async event=>{
+
+if(event.candidate && active && roomId) {
+
+await addDoc(
+localCandidates,
+event.candidate.toJSON()
+);
+
+}
+
+};
+
+unsubCandidates = onSnapshot(
+remoteCandidates,
+snap=>{
+
+snap.docChanges().forEach(async change=>{
+
+if(change.type==="added" && pc) {
+
+try {
+
+await pc.addIceCandidate(
+new RTCIceCandidate(change.doc.data())
+);
+
+} catch(error) {
+
+console.error("ICE Error:",error);
+
+}
+
+}
+
+});
+
+}
+);
+
+const roomRef = doc(db,"rooms",roomId);
+
+
+// CALLER
+
+if(isCaller) {
+
+const offer = await pc.createOffer();
+
+await pc.setLocalDescription(offer);
+
+await setDoc(
+roomRef,
+{
+offer:{
+type:offer.type,
+sdp:offer.sdp
+}
+},
+{merge:true}
+);
+
+unsubAnswer = onSnapshot(
+roomRef,
+async snap=>{
+
+const data = snap.data();
+
+if(
+data?.answer &&
+pc &&
+!pc.currentRemoteDescription
+) {
+
+await pc.setRemoteDescription(
+new RTCSessionDescription(data.answer)
+);
+
+if(unsubAnswer) {
+unsubAnswer();
+unsubAnswer = null;
+}
+
+}
+
+}
+);
+
+}
+
+// CALLEE
+
+else {
+
+unsubOffer = onSnapshot(
+roomRef,
+async snap=>{
+
+const data = snap.data();
+
+if(
+data?.offer &&
+pc &&
+!pc.currentRemoteDescription
+) {
+
+await pc.setRemoteDescription(
+new RTCSessionDescription(data.offer)
+);
+
+const answer = await pc.createAnswer();
+
+await pc.setLocalDescription(answer);
+
+await setDoc(
+roomRef,
+{
+answer:{
+type:answer.type,
+sdp:answer.sdp
+}
+},
+{merge:true}
+);
+
+if(unsubOffer) {
+unsubOffer();
+unsubOffer = null;
+}
+
+}
+
+}
+);
+
+}
+
+}
+
+
+// LISTEN MESSAGES
+
+function listenMessages() {
+
+const msgsCol = collection(
+db,
+"rooms",
+roomId,
+"messages"
+);
+
+unsubMsgs = onSnapshot(
+msgsCol,
+snap=>{
+
+snap.docChanges().forEach(change=>{
+
+if(change.type==="added") {
+
+const m = change.doc.data();
+
+if(m.sender !== role) {
+
+addMsg(
+`Stranger: ${m.text}`,
+"stranger"
+);
+
+}
+
+}
+
+});
+
+}
+);
+
+}
+
+
+// SEND MESSAGE
+
+async function sendMessage() {
+
+const text = msgInput.value.trim();
+
+if(!text || !roomId || !active) return;
+
+msgInput.value = "";
+
+addMsg(`You: ${text}`,"me");
+
+try {
+
+await addDoc(
+collection(db,"rooms",roomId,"messages"),
+{
+sender:role,
+text,
+createdAt:serverTimestamp()
+}
+);
+
+} catch(error) {
+
+console.error(error);
+
+addMsg("Message could not be sent.","sys");
+
+}
+
+}
+
+
+// CLEANUP
+
+async function cleanup(resetButtons=true) {
+
+active = false;
+
+if(unsubRoom) {
+unsubRoom();
+unsubRoom = null;
+}
+
+if(unsubMsgs) {
+unsubMsgs();
+unsubMsgs = null;
+}
+
+if(unsubCandidates) {
+unsubCandidates();
+unsubCandidates = null;
+}
+
+if(unsubAnswer) {
+unsubAnswer();
+unsubAnswer = null;
+}
+
+if(unsubOffer) {
+unsubOffer();
+unsubOffer = null;
+}
+
+if(pc) {
+pc.close();
+pc = null;
+}
+
+// Remove local waiting room
+
+if(roomId && role==="caller") {
+
+try {
+
+await deleteDoc(doc(db,"rooms",roomId));
+
+} catch(error) {
+
+console.error(error);
+
+}
+
+}
+
+roomId = null;
+role = null;
+
+remoteVideo.srcObject = null;
+
+msgInput.disabled = true;
+sendBtn.disabled = true;
+
+if(localStream) {
+
+localStream.getTracks().forEach(track=>{
+track.stop();
+});
+
+localStream = null;
+localVideo.srcObject = null;
+
+}
+
+videoSection.style.display = "none";
+
+if(resetButtons) {
+
+startBtn.disabled = false;
+nextBtn.disabled = true;
+stopBtn.disabled = true;
+
+statusEl.textContent = "Status: Disconnected";
+
+}
+
+}
+
+
+// BUTTON EVENTS
+
+startBtn.addEventListener("click",startChat);
+
+nextBtn.addEventListener("click",startChat);
+
+stopBtn.addEventListener("click",()=>{
+cleanup(true);
+});
+
+sendBtn.addEventListener("click",sendMessage);
+
+msgInput.addEventListener("keydown",event=>{
+
+if(event.key==="Enter") {
+sendMessage();
+}
+
+});
+
+</script>
+
 </body>
 </html>
