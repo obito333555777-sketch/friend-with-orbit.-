@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,14 +12,31 @@
   --text:#eef2ff;
   --muted:#9aa6d1;
   --accent:#00f5d4;
+  --accent2:#00bbf9;
   --danger:#ff4d6d;
+  --border:rgba(0,245,212,.25);
+  --input-bg:#0b0f20;
+  --chat-bg:#090d1c;
+}
+
+body.light {
+  --bg:#eef3ff;
+  --panel:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+  --accent:#0284c7;
+  --accent2:#0ea5e9;
+  --danger:#e11d48;
+  --border:rgba(2,132,199,.25);
+  --input-bg:#f8fafc;
+  --chat-bg:#f1f5f9;
 }
 
 * {
   box-sizing:border-box;
   margin:0;
   padding:0;
-  font-family:system-ui,sans-serif;
+  font-family:system-ui,-apple-system,sans-serif;
 }
 
 body {
@@ -32,39 +48,51 @@ body {
   padding:20px;
 }
 
+body.light {
+  background:radial-gradient(circle at top,#dbeafe,var(--bg) 70%);
+}
+
 .card {
   width:100%;
-  max-width:900px;
-  background:rgba(16,21,43,.9);
-  border:1px solid rgba(0,245,212,.25);
+  max-width:920px;
+  background:var(--panel);
+  border:1px solid var(--border);
   border-radius:18px;
   padding:24px;
   box-shadow:0 0 35px rgba(0,245,212,.12);
 }
 
+.top-bar {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:14px;
+}
+
 h1 {
   font-size:2rem;
   color:var(--accent);
-  margin-bottom:6px;
+  margin-bottom:4px;
 }
 
 .sub {
   color:var(--muted);
-  margin-bottom:18px;
+  font-size:.95rem;
 }
 
 .controls {
   display:flex;
   flex-wrap:wrap;
   gap:10px;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 
 input,select,button {
   padding:10px 14px;
   border-radius:10px;
-  border:1px solid rgba(255,255,255,.15);
-  background:#0b0f20;
+  border:1px solid rgba(148,163,184,.28);
+  background:var(--input-bg);
   color:var(--text);
   font-size:.95rem;
 }
@@ -72,7 +100,7 @@ input,select,button {
 button {
   cursor:pointer;
   font-weight:600;
-  background:linear-gradient(135deg,var(--accent),#00bbf9);
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
   color:#050814;
   border:none;
 }
@@ -83,13 +111,21 @@ button:disabled {
 }
 
 button.secondary {
-  background:#1c254b;
+  background:rgba(148,163,184,.18);
   color:var(--text);
+  border:1px solid rgba(148,163,184,.25);
 }
 
 button.danger {
   background:var(--danger);
-  color:white;
+  color:#fff;
+}
+
+.status {
+  margin-bottom:12px;
+  font-size:.92rem;
+  color:var(--accent);
+  font-weight:500;
 }
 
 .videos {
@@ -104,15 +140,15 @@ video {
   aspect-ratio:16/9;
   background:#050711;
   border-radius:12px;
-  border:1px solid rgba(255,255,255,.12);
+  border:1px solid rgba(148,163,184,.2);
   object-fit:cover;
 }
 
 .chat-box {
-  height:220px;
+  height:230px;
   overflow-y:auto;
-  background:#090d1c;
-  border:1px solid rgba(255,255,255,.1);
+  background:var(--chat-bg);
+  border:1px solid rgba(148,163,184,.2);
   border-radius:12px;
   padding:12px;
   margin-bottom:10px;
@@ -120,13 +156,28 @@ video {
 
 .msg {
   margin-bottom:8px;
-  line-height:1.4;
+  line-height:1.45;
   overflow-wrap:anywhere;
 }
 
-.me {color:var(--accent)}
-.stranger {color:#ffd166}
-.sys {color:var(--muted);font-style:italic}
+.me { color:var(--accent); }
+.stranger { color:#f59e0b; }
+.sys { color:var(--muted); font-style:italic; }
+
+.emojis {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+
+.emoji-btn {
+  padding:5px 9px;
+  font-size:.9rem;
+  background:rgba(148,163,184,.15);
+  color:var(--text);
+  border-radius:8px;
+}
 
 .chat-input {
   display:flex;
@@ -138,768 +189,435 @@ video {
   min-width:0;
 }
 
-.status {
-  margin-bottom:12px;
-  font-size:.9rem;
-  color:var(--accent);
-}
-
 @media(max-width:700px) {
-  .videos {grid-template-columns:1fr}
-  .card {padding:16px}
+  .videos { grid-template-columns:1fr; }
+  .card { padding:16px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="card">
+  <div class="top-bar">
+    <div>
+      <h1>Orbit</h1>
+      <p class="sub">Anonymous Text & Video Chat • GitHub + Firebase</p>
+    </div>
+    <button id="themeBtn" class="secondary" type="button">Light Mode</button>
+  </div>
 
-<h1>Orbit</h1>
-<p class="sub">Anonymous Text & Video Chat • Firebase</p>
+  <div class="status" id="status">Status: Connecting to Firebase...</div>
 
-<div class="status" id="status">
-Status: Connecting to Firebase...
-</div>
+  <div class="controls">
+    <input id="interestInput" type="text" placeholder="Interest (e.g. tamil, gaming)" />
+    <select id="modeSelect">
+      <option value="text">Text Chat</option>
+      <option value="video">Video + Text Chat</option>
+    </select>
+    <button id="startBtn" disabled>Start Chat</button>
+    <button id="nextBtn" class="secondary" disabled>Next</button>
+    <button id="stopBtn" class="danger" disabled>Stop</button>
+    <button id="reportBtn" class="secondary" disabled>Report</button>
+  </div>
 
-<div class="controls">
+  <div class="videos" id="videoSection" style="display:none;">
+    <video id="localVideo" autoplay muted playsinline></video>
+    <video id="remoteVideo" autoplay playsinline></video>
+  </div>
 
-<input
-id="interestInput"
-type="text"
-placeholder="Interest (e.g. tamil, gaming)"
-/>
+  <div class="chat-box" id="chatBox">
+    <div class="msg sys">Welcome to Orbit!</div>
+  </div>
 
-<select id="modeSelect">
-<option value="text">Text Chat</option>
-<option value="video">Video + Text Chat</option>
-</select>
+  <div class="emojis" id="emojiBar">
+    <button class="emoji-btn" type="button" data-emoji="👋">👋</button>
+    <button class="emoji-btn" type="button" data-emoji="😄">😄</button>
+    <button class="emoji-btn" type="button" data-emoji="🔥">🔥</button>
+    <button class="emoji-btn" type="button" data-emoji="❤️">❤️</button>
+    <button class="emoji-btn" type="button" data-emoji="🎧">🎧</button>
+    <button class="emoji-btn" type="button" data-emoji="🎮">🎮</button>
+  </div>
 
-<button id="startBtn" disabled>Start Chat</button>
-<button id="nextBtn" class="secondary" disabled>Next</button>
-<button id="stopBtn" class="danger" disabled>Stop</button>
-
-</div>
-
-<div class="videos" id="videoSection" style="display:none;">
-
-<video id="localVideo" autoplay muted playsinline></video>
-<video id="remoteVideo" autoplay playsinline></video>
-
-</div>
-
-<div class="chat-box" id="chatBox">
-<div class="msg sys">Welcome to Orbit!</div>
-</div>
-
-<div class="chat-input">
-
-<input
-id="msgInput"
-type="text"
-placeholder="Type a message..."
-disabled
-/>
-
-<button id="sendBtn" disabled>Send</button>
-
-</div>
+  <div class="chat-input">
+    <input id="msgInput" type="text" placeholder="Type a message..." disabled />
+    <button id="sendBtn" disabled>Send</button>
+  </div>
 </div>
 
 <script type="module">
-
-// FIREBASE IMPORTS
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-getFirestore,
-collection,
-addDoc,
-doc,
-setDoc,
-updateDoc,
-deleteDoc,
-onSnapshot,
-query,
-where,
-limit,
-serverTimestamp
+  getFirestore, collection, addDoc, doc, setDoc, updateDoc,
+  deleteDoc, onSnapshot, query, where, limit, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// ANONYMOUS AUTHENTICATION IMPORT
-
-import {
-getAuth,
-signInAnonymously
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-
-// FIREBASE CONFIGURATION
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-apiKey: "YOUR_API_KEY",
-authDomain: "YOUR_PROJECT.firebaseapp.com",
-projectId: "YOUR_PROJECT_ID",
-storageBucket: "YOUR_PROJECT.appspot.com",
-messagingSenderId: "YOUR_SENDER_ID",
-appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
+  authDomain: "orbit-92300.firebaseapp.com",
+  projectId: "orbit-92300",
+  storageBucket: "orbit-92300.firebasestorage.app",
+  messagingSenderId: "767169788195",
+  appId: "1:767169788195:web:ce579905e101e651127496",
+  measurementId: "G-XE8N1NYPYQ"
 };
-
-
-// FIREBASE INITIALIZATION
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
-
-// ANONYMOUS AUTHENTICATION
-
 const auth = getAuth(app);
 
-let currentUser = null;
-
-const statusEl = document.getElementById("status");
-
-try {
-
-const credential = await signInAnonymously(auth);
-
-currentUser = credential.user;
-
-console.log(
-"Anonymous login successful:",
-currentUser.uid
-);
-
-statusEl.textContent = "Status: Firebase Anonymous Login Successful";
-
-document.getElementById("startBtn").disabled = false;
-
-} catch(error) {
-
-console.error("Firebase Authentication Error:",error);
-
-statusEl.textContent = "Status: Authentication Failed - Check Firebase settings";
-
-}
-
-
-// WEBRTC CONFIGURATION
-
 const rtcConfig = {
-iceServers:[
-{urls:"stun:stun.l.google.com:19302"}
-]
+  iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
 };
 
-
-// VARIABLES
-
+let currentUser = null;
 let roomId = null;
-let role = null;
+let role = null; // "caller" | "callee"
 let pc = null;
 let localStream = null;
-
 let unsubRoom = null;
 let unsubMsgs = null;
 let unsubCandidates = null;
 let unsubAnswer = null;
 let unsubOffer = null;
-
 let active = false;
 
-
-// ELEMENTS
-
+const statusEl = document.getElementById("status");
 const chatBox = document.getElementById("chatBox");
 const msgInput = document.getElementById("msgInput");
-
 const sendBtn = document.getElementById("sendBtn");
 const startBtn = document.getElementById("startBtn");
 const nextBtn = document.getElementById("nextBtn");
 const stopBtn = document.getElementById("stopBtn");
-
+const reportBtn = document.getElementById("reportBtn");
+const themeBtn = document.getElementById("themeBtn");
 const modeSelect = document.getElementById("modeSelect");
 const interestInput = document.getElementById("interestInput");
-
 const videoSection = document.getElementById("videoSection");
 const localVideo = document.getElementById("localVideo");
 const remoteVideo = document.getElementById("remoteVideo");
 
-
-// CHAT MESSAGE
-
-function addMsg(text,cls="sys") {
-
-const div = document.createElement("div");
-
-div.className = `msg ${cls}`;
-div.textContent = text;
-
-chatBox.appendChild(div);
-
-chatBox.scrollTop = chatBox.scrollHeight;
-
+function addMsg(text, cls = "sys") {
+  const div = document.createElement("div");
+  div.className = `msg ${cls}`;
+  div.textContent = text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
 }
 
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  themeBtn.textContent = document.body.classList.contains("light") ? "Dark Mode" : "Light Mode";
+});
 
-// MEDIA SETUP
+document.querySelectorAll(".emoji-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (msgInput.disabled) return;
+    msgInput.value += btn.dataset.emoji;
+    msgInput.focus();
+  });
+});
+
+try {
+  const credential = await signInAnonymously(auth);
+  currentUser = credential.user;
+  statusEl.textContent = "Status: Ready (Anonymous Auth OK)";
+  startBtn.disabled = false;
+} catch (error) {
+  console.error("Firebase Auth Error:", error);
+  statusEl.textContent = `Status: Auth Failed (${error.code || "check Firebase settings"})`;
+}
 
 async function setupMediaIfNeeded() {
-
-if(modeSelect.value !== "video") {
-
-videoSection.style.display = "none";
-return;
-
+  if (modeSelect.value !== "video") {
+    videoSection.style.display = "none";
+    return;
+  }
+  videoSection.style.display = "grid";
+  if (!localStream) {
+    localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    localVideo.srcObject = localStream;
+  }
 }
 
-videoSection.style.display = "grid";
-
-if(!localStream) {
-
-localStream = await navigator.mediaDevices.getUserMedia({
-video:true,
-audio:true
-});
-
-localVideo.srcObject = localStream;
-
+function watchRoomDisconnect(targetRoomId) {
+  if (unsubRoom) unsubRoom();
+  unsubRoom = onSnapshot(doc(db, "rooms", targetRoomId), async (snap) => {
+    if (!active) return;
+    if (!snap.exists() || snap.data()?.status === "ended") {
+      addMsg("Stranger disconnected.", "sys");
+      await cleanup(true);
+    }
+  });
 }
-
-}
-
-
-// START CHAT
 
 async function startChat() {
+  if (!currentUser) {
+    statusEl.textContent = "Status: Auth not ready yet";
+    return;
+  }
 
-if(!currentUser) {
+  try {
+    await cleanup(false);
+    active = true;
+    chatBox.innerHTML = "";
 
-statusEl.textContent = "Status: Please login first";
-return;
+    const mode = modeSelect.value;
+    const interest = (interestInput.value || "any").trim().toLowerCase();
 
+    statusEl.textContent = "Status: Looking for a stranger...";
+    startBtn.disabled = true;
+    nextBtn.disabled = false;
+    stopBtn.disabled = false;
+    reportBtn.disabled = true;
+    msgInput.disabled = true;
+    sendBtn.disabled = true;
+
+    await setupMediaIfNeeded();
+    if (!active) return;
+
+    const q = query(
+      collection(db, "rooms"),
+      where("status", "==", "waiting"),
+      where("mode", "==", mode),
+      limit(1)
+    );
+
+    const snapshot = await new Promise((resolve, reject) => {
+      const unsub = onSnapshot(
+        q,
+        (snap) => { unsub(); resolve(snap); },
+        (err) => { unsub(); reject(err); }
+      );
+    });
+
+    if (!active) return;
+
+    if (!snapshot.empty) {
+      const roomDoc = snapshot.docs[0];
+      roomId = roomDoc.id;
+      role = "callee";
+
+      await updateDoc(doc(db, "rooms", roomId), {
+        status: "connected",
+        calleeId: currentUser.uid
+      });
+      if (!active) return;
+
+      statusEl.textContent = "Status: Connected!";
+      addMsg("Connected! Say hello.", "sys");
+      reportBtn.disabled = false;
+      msgInput.disabled = false;
+      sendBtn.disabled = false;
+
+      watchRoomDisconnect(roomId);
+      if (mode === "video") await initWebRTC(false);
+      listenMessages();
+    } else {
+      role = "caller";
+      const roomRef = await addDoc(collection(db, "rooms"), {
+        status: "waiting",
+        mode,
+        interest,
+        callerId: currentUser.uid,
+        createdAt: serverTimestamp()
+      });
+      roomId = roomRef.id;
+      if (!active) return;
+
+      unsubRoom = onSnapshot(doc(db, "rooms", roomId), async (snap) => {
+        if (!active) return;
+        if (!snap.exists()) {
+          addMsg("Room closed.", "sys");
+          await cleanup(true);
+          return;
+        }
+        const data = snap.data();
+        if (data.status === "connected" && !pc) {
+          statusEl.textContent = "Status: Connected!";
+          addMsg("Connected! Say hello.", "sys");
+          reportBtn.disabled = false;
+          msgInput.disabled = false;
+          sendBtn.disabled = false;
+
+          watchRoomDisconnect(roomId);
+          if (mode === "video") {
+            try { await initWebRTC(true); } catch (e) { console.error(e); }
+          }
+          listenMessages();
+        }
+      });
+    }
+  } catch (error) {
+    console.error("Start Chat Error:", error);
+    statusEl.textContent = "Status: " + (error.message || "Failed to start");
+    await cleanup(true);
+  }
 }
-
-try {
-
-await cleanup(false);
-
-active = true;
-
-chatBox.innerHTML = "";
-
-const mode = modeSelect.value;
-
-const interest = (interestInput.value || "any")
-.trim()
-.toLowerCase();
-
-statusEl.textContent = "Status: Looking for a stranger...";
-
-startBtn.disabled = true;
-nextBtn.disabled = false;
-stopBtn.disabled = false;
-
-msgInput.disabled = true;
-sendBtn.disabled = true;
-
-await setupMediaIfNeeded();
-
-if(!active) return;
-
-
-// FIND WAITING ROOM
-
-const q = query(
-collection(db,"rooms"),
-where("status","==","waiting"),
-where("mode","==",mode),
-limit(1)
-);
-
-const snapshot = await new Promise((resolve,reject)=>{
-
-const unsub = onSnapshot(
-q,
-snap=>{
-unsub();
-resolve(snap);
-},
-error=>{
-unsub();
-reject(error);
-}
-);
-
-});
-
-if(!active) return;
-
-
-// JOIN EXISTING ROOM
-
-if(!snapshot.empty) {
-
-const roomDoc = snapshot.docs[0];
-
-roomId = roomDoc.id;
-role = "callee";
-
-await updateDoc(
-doc(db,"rooms",roomId),
-{
-status:"connected",
-calleeId:currentUser.uid
-}
-);
-
-if(!active) return;
-
-statusEl.textContent = "Status: Connected!";
-
-addMsg("Connected! Say hello.","sys");
-
-if(mode==="video") {
-await initWebRTC(false);
-}
-
-listenMessages();
-
-}
-
-// CREATE NEW ROOM
-
-else {
-
-role = "caller";
-
-const roomRef = await addDoc(
-collection(db,"rooms"),
-{
-status:"waiting",
-mode,
-interest,
-callerId:currentUser.uid,
-createdAt:serverTimestamp()
-}
-);
-
-roomId = roomRef.id;
-
-if(!active) return;
-
-unsubRoom = onSnapshot(
-doc(db,"rooms",roomId),
-async snap=>{
-
-const data = snap.data();
-
-if(
-data &&
-data.status==="connected" &&
-active &&
-!pc
-) {
-
-statusEl.textContent = "Status: Connected!";
-
-addMsg("Connected! Say hello.","sys");
-
-try {
-
-if(mode==="video") {
-await initWebRTC(true);
-}
-
-listenMessages();
-
-} catch(error) {
-
-console.error(error);
-addMsg("Connection failed.","sys");
-
-}
-
-}
-
-}
-);
-
-}
-
-msgInput.disabled = false;
-sendBtn.disabled = false;
-
-} catch(error) {
-
-console.error("Start Chat Error:",error);
-
-statusEl.textContent = "Status: " + error.message;
-
-await cleanup(true);
-
-}
-
-}
-
-
-// WEBRTC
 
 async function initWebRTC(isCaller) {
+  if (modeSelect.value !== "video") return;
 
-if(modeSelect.value !== "video") return;
+  pc = new RTCPeerConnection(rtcConfig);
+  localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
 
-pc = new RTCPeerConnection(rtcConfig);
+  pc.ontrack = (event) => {
+    remoteVideo.srcObject = event.streams[0];
+  };
 
-localStream.getTracks().forEach(track=>{
-pc.addTrack(track,localStream);
-});
+  const localCandidates = collection(db, "rooms", roomId, `${role}_candidates`);
+  const remoteRole = role === "caller" ? "callee" : "caller";
+  const remoteCandidates = collection(db, "rooms", roomId, `${remoteRole}_candidates`);
 
-pc.ontrack = event=>{
-remoteVideo.srcObject = event.streams[0];
-};
+  pc.onicecandidate = async (event) => {
+    if (event.candidate && active && roomId) {
+      await addDoc(localCandidates, event.candidate.toJSON());
+    }
+  };
 
-const localCandidates = collection(
-db,
-"rooms",
-roomId,
-`${role}_candidates`
-);
+  unsubCandidates = onSnapshot(remoteCandidates, (snap) => {
+    snap.docChanges().forEach(async (change) => {
+      if (change.type === "added" && pc) {
+        try {
+          await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
+        } catch (err) {
+          console.error("ICE Error:", err);
+        }
+      }
+    });
+  });
 
-const remoteRole = role==="caller" ? "callee":"caller";
+  const roomRef = doc(db, "rooms", roomId);
 
-const remoteCandidates = collection(
-db,
-"rooms",
-roomId,
-`${remoteRole}_candidates`
-);
+  if (isCaller) {
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await setDoc(roomRef, { offer: { type: offer.type, sdp: offer.sdp } }, { merge: true });
 
-pc.onicecandidate = async event=>{
-
-if(event.candidate && active && roomId) {
-
-await addDoc(
-localCandidates,
-event.candidate.toJSON()
-);
-
+    unsubAnswer = onSnapshot(roomRef, async (snap) => {
+      const data = snap.data();
+      if (data?.answer && pc && !pc.currentRemoteDescription) {
+        await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+        if (unsubAnswer) { unsubAnswer(); unsubAnswer = null; }
+      }
+    });
+  } else {
+    unsubOffer = onSnapshot(roomRef, async (snap) => {
+      const data = snap.data();
+      if (data?.offer && pc && !pc.currentRemoteDescription) {
+        await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await setDoc(roomRef, { answer: { type: answer.type, sdp: answer.sdp } }, { merge: true });
+        if (unsubOffer) { unsubOffer(); unsubOffer = null; }
+      }
+    });
+  }
 }
-
-};
-
-unsubCandidates = onSnapshot(
-remoteCandidates,
-snap=>{
-
-snap.docChanges().forEach(async change=>{
-
-if(change.type==="added" && pc) {
-
-try {
-
-await pc.addIceCandidate(
-new RTCIceCandidate(change.doc.data())
-);
-
-} catch(error) {
-
-console.error("ICE Error:",error);
-
-}
-
-}
-
-});
-
-}
-);
-
-const roomRef = doc(db,"rooms",roomId);
-
-
-// CALLER
-
-if(isCaller) {
-
-const offer = await pc.createOffer();
-
-await pc.setLocalDescription(offer);
-
-await setDoc(
-roomRef,
-{
-offer:{
-type:offer.type,
-sdp:offer.sdp
-}
-},
-{merge:true}
-);
-
-unsubAnswer = onSnapshot(
-roomRef,
-async snap=>{
-
-const data = snap.data();
-
-if(
-data?.answer &&
-pc &&
-!pc.currentRemoteDescription
-) {
-
-await pc.setRemoteDescription(
-new RTCSessionDescription(data.answer)
-);
-
-if(unsubAnswer) {
-unsubAnswer();
-unsubAnswer = null;
-}
-
-}
-
-}
-);
-
-}
-
-// CALLEE
-
-else {
-
-unsubOffer = onSnapshot(
-roomRef,
-async snap=>{
-
-const data = snap.data();
-
-if(
-data?.offer &&
-pc &&
-!pc.currentRemoteDescription
-) {
-
-await pc.setRemoteDescription(
-new RTCSessionDescription(data.offer)
-);
-
-const answer = await pc.createAnswer();
-
-await pc.setLocalDescription(answer);
-
-await setDoc(
-roomRef,
-{
-answer:{
-type:answer.type,
-sdp:answer.sdp
-}
-},
-{merge:true}
-);
-
-if(unsubOffer) {
-unsubOffer();
-unsubOffer = null;
-}
-
-}
-
-}
-);
-
-}
-
-}
-
-
-// LISTEN MESSAGES
 
 function listenMessages() {
-
-const msgsCol = collection(
-db,
-"rooms",
-roomId,
-"messages"
-);
-
-unsubMsgs = onSnapshot(
-msgsCol,
-snap=>{
-
-snap.docChanges().forEach(change=>{
-
-if(change.type==="added") {
-
-const m = change.doc.data();
-
-if(m.sender !== role) {
-
-addMsg(
-`Stranger: ${m.text}`,
-"stranger"
-);
-
+  if (unsubMsgs) unsubMsgs();
+  const msgsCol = collection(db, "rooms", roomId, "messages");
+  unsubMsgs = onSnapshot(msgsCol, (snap) => {
+    snap.docChanges().forEach((change) => {
+      if (change.type === "added") {
+        const m = change.doc.data();
+        if (m.senderId && currentUser && m.senderId !== currentUser.uid) {
+          addMsg(`Stranger: ${m.text}`, "stranger");
+        }
+      }
+    });
+  });
 }
-
-}
-
-});
-
-}
-);
-
-}
-
-
-// SEND MESSAGE
 
 async function sendMessage() {
+  const text = msgInput.value.trim();
+  if (!text || !roomId || !active || !currentUser) return;
 
-const text = msgInput.value.trim();
+  msgInput.value = "";
+  addMsg(`You: ${text}`, "me");
 
-if(!text || !roomId || !active) return;
-
-msgInput.value = "";
-
-addMsg(`You: ${text}`,"me");
-
-try {
-
-await addDoc(
-collection(db,"rooms",roomId,"messages"),
-{
-sender:role,
-text,
-createdAt:serverTimestamp()
-}
-);
-
-} catch(error) {
-
-console.error(error);
-
-addMsg("Message could not be sent.","sys");
-
+  try {
+    await addDoc(collection(db, "rooms", roomId, "messages"), {
+      sender: role,
+      senderId: currentUser.uid,
+      text: text.slice(0, 1000),
+      createdAt: serverTimestamp()
+    });
+  } catch (error) {
+    console.error(error);
+    addMsg("Message could not be sent.", "sys");
+  }
 }
 
+async function reportStranger() {
+  if (!roomId || !currentUser) return;
+  const reason = prompt("Why are you reporting this user? (spam, abuse, etc.)");
+  if (!reason || !reason.trim()) return;
+
+  try {
+    await addDoc(collection(db, "reports"), {
+      roomId,
+      reporterId: currentUser.uid,
+      reason: reason.trim().slice(0, 300),
+      createdAt: serverTimestamp()
+    });
+    addMsg("Report submitted.", "sys");
+  } catch (error) {
+    console.error(error);
+    addMsg("Could not submit report.", "sys");
+  }
 }
 
+async function cleanup(resetButtons = true) {
+  active = false;
 
-// CLEANUP
+  if (unsubRoom) { unsubRoom(); unsubRoom = null; }
+  if (unsubMsgs) { unsubMsgs(); unsubMsgs = null; }
+  if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
+  if (unsubAnswer) { unsubAnswer(); unsubAnswer = null; }
+  if (unsubOffer) { unsubOffer(); unsubOffer = null; }
 
-async function cleanup(resetButtons=true) {
+  if (pc) { pc.close(); pc = null; }
 
-active = false;
+  if (roomId) {
+    try {
+      if (role === "caller") {
+        await deleteDoc(doc(db, "rooms", roomId));
+      } else {
+        await updateDoc(doc(db, "rooms", roomId), { status: "ended" });
+      }
+    } catch (_) {}
+  }
 
-if(unsubRoom) {
-unsubRoom();
-unsubRoom = null;
+  roomId = null;
+  role = null;
+  remoteVideo.srcObject = null;
+  msgInput.disabled = true;
+  sendBtn.disabled = true;
+  reportBtn.disabled = true;
+
+  if (localStream) {
+    localStream.getTracks().forEach((track) => track.stop());
+    localStream = null;
+    localVideo.srcObject = null;
+  }
+  videoSection.style.display = "none";
+
+  if (resetButtons) {
+    startBtn.disabled = false;
+    nextBtn.disabled = true;
+    stopBtn.disabled = true;
+    statusEl.textContent = "Status: Disconnected";
+  }
 }
 
-if(unsubMsgs) {
-unsubMsgs();
-unsubMsgs = null;
-}
-
-if(unsubCandidates) {
-unsubCandidates();
-unsubCandidates = null;
-}
-
-if(unsubAnswer) {
-unsubAnswer();
-unsubAnswer = null;
-}
-
-if(unsubOffer) {
-unsubOffer();
-unsubOffer = null;
-}
-
-if(pc) {
-pc.close();
-pc = null;
-}
-
-// Remove local waiting room
-
-if(roomId && role==="caller") {
-
-try {
-
-await deleteDoc(doc(db,"rooms",roomId));
-
-} catch(error) {
-
-console.error(error);
-
-}
-
-}
-
-roomId = null;
-role = null;
-
-remoteVideo.srcObject = null;
-
-msgInput.disabled = true;
-sendBtn.disabled = true;
-
-if(localStream) {
-
-localStream.getTracks().forEach(track=>{
-track.stop();
-});
-
-localStream = null;
-localVideo.srcObject = null;
-
-}
-
-videoSection.style.display = "none";
-
-if(resetButtons) {
-
-startBtn.disabled = false;
-nextBtn.disabled = true;
-stopBtn.disabled = true;
-
-statusEl.textContent = "Status: Disconnected";
-
-}
-
-}
-
-
-// BUTTON EVENTS
-
-startBtn.addEventListener("click",startChat);
-
-nextBtn.addEventListener("click",startChat);
-
-stopBtn.addEventListener("click",()=>{
-cleanup(true);
-});
-
-sendBtn.addEventListener("click",sendMessage);
-
-msgInput.addEventListener("keydown",event=>{
-
-if(event.key==="Enter") {
-sendMessage();
-}
-
-});
-
+startBtn.addEventListener("click", startChat);
+nextBtn.addEventListener("click", startChat);
+stopBtn.addEventListener("click", () => cleanup(true));
+reportBtn.addEventListener("click", reportStranger);
+sendBtn.addEventListener("click", sendMessage);
+msgInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(); });
 </script>
-
 </body>
 </html>
