@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,635 +5,232 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ORBIT — Connect Beyond Boundaries</title>
 <style>
-:root{
---bg:#f4f7ff;--surface:#fff;--surface2:#edf2ff;
---text:#17213b;--muted:#74809a;--primary:#526dfe;
---secondary:#08c9c1;--border:#e1e7f5;--danger:#e84b69;
-}
-body.dark{
---bg:#090d1b;--surface:#121a30;--surface2:#1a2540;
---text:#f1f5ff;--muted:#9ca9c8;--primary:#8293ff;
---secondary:#31dfd2;--border:#293653;--danger:#ff6680;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none!important}
-header{
-height:70px;display:flex;align-items:center;justify-content:space-between;
-padding:0 7%;border-bottom:1px solid var(--border);background:var(--surface)
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--primary)}
-.logo span{color:var(--secondary)}
-.theme-btn,.outline-btn{
-border:1px solid var(--border);background:var(--surface);
-color:var(--text);border-radius:12px;padding:10px 15px
-}
-main{max-width:1050px;margin:auto;padding:35px 20px}
-.hero{text-align:center;padding:60px 15px 35px}
-.eyebrow{
-display:inline-block;padding:8px 15px;border-radius:30px;
-color:var(--primary);background:var(--surface2);
-font-size:13px;font-weight:700;margin-bottom:20px
-}
-.hero h1{font-size:clamp(40px,8vw,72px);line-height:1.08;letter-spacing:-3px;margin-bottom:18px}
-.gradient{
-background:linear-gradient(110deg,var(--primary),var(--secondary));
-color:transparent;background-clip:text
-}
-.hero p{color:var(--muted);max-width:570px;margin:auto;line-height:1.7}
-.choice-grid{
-display:grid;grid-template-columns:1fr 1fr;gap:20px;
-max-width:760px;margin:30px auto
-}
-.choice{
-padding:27px;background:var(--surface);border:1px solid var(--border);
-border-radius:22px;box-shadow:0 15px 45px rgba(53,75,140,.10)
-}
-.symbol{font-size:35px;margin-bottom:16px}
-.choice h2{font-size:21px;margin-bottom:8px}
-.choice p{font-size:14px;color:var(--muted);line-height:1.6}
-.choice button{
-width:100%;padding:13px;margin-top:20px;border:0;
-border-radius:12px;background:var(--primary);color:white;font-weight:700
-}
-.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
-.panel{
-max-width:520px;margin:35px auto;background:var(--surface);
-border:1px solid var(--border);border-radius:22px;padding:28px;
-box-shadow:0 15px 45px rgba(53,75,140,.10)
-}
-.panel h2{margin-bottom:10px}
-.panel p{color:var(--muted);line-height:1.6;margin-bottom:20px}
-.field{
-width:100%;padding:14px;border:1px solid var(--border);
-background:var(--surface2);color:var(--text);border-radius:12px;
-outline:none;margin:8px 0 15px
-}
-.primary-btn{
-border:0;background:linear-gradient(110deg,var(--primary),#7189ff);
-color:white;padding:14px 20px;border-radius:12px;font-weight:750
-}
-.full{width:100%}
-.back-btn{background:none;border:0;color:var(--muted);margin-bottom:18px}
-.note{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.6}
-.online-pill{
-display:inline-flex;align-items:center;gap:7px;padding:8px 12px;
-border-radius:30px;background:var(--surface2);font-size:13px;font-weight:700
-}
-.online-dot{width:8px;height:8px;background:#18c783;border-radius:50%}
-.chat-layout{max-width:950px;margin:25px auto;padding:0 15px}
-.chat-top{
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;margin-bottom:18px;flex-wrap:wrap
-}
-.status{
-background:var(--surface);border:1px solid var(--border);
-padding:13px;border-radius:12px;color:var(--primary);
-margin-bottom:10px;font-size:14px
-}
-.typing{color:var(--secondary);font-size:13px;min-height:20px;margin:0 0 8px 4px}
-.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.video-card{
-background:var(--surface);border:1px solid var(--border);
-border-radius:15px;padding:8px;overflow:hidden
-}
-video{
-width:100%;aspect-ratio:16/10;background:#080b14;
-border-radius:10px;object-fit:cover
-}
-.video-label{font-size:12px;color:var(--muted);padding:5px}
-.video-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.video-controls button{
-flex:1;min-width:110px;padding:11px;border:1px solid var(--border);
-border-radius:11px;background:var(--surface);color:var(--text)
-}
-.video-controls button.off{background:var(--danger);color:white}
-.chat-box{
-height:300px;overflow-y:auto;padding:17px;background:var(--surface);
-border:1px solid var(--border);border-radius:15px;margin-bottom:12px
-}
-.message{
-padding:10px 13px;border-radius:12px;margin-bottom:9px;
-max-width:85%;overflow-wrap:anywhere;line-height:1.5;background:var(--surface2)
-}
-.message.mine{margin-left:auto;background:var(--primary);color:white}
-.message.system{
-margin:8px auto;text-align:center;background:transparent;
-color:var(--muted);font-size:13px
-}
-.emoji-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.emoji-row button{
-border:1px solid var(--border);background:var(--surface);
-border-radius:9px;padding:7px 10px
-}
-.send-row{display:flex;gap:8px}
-.send-row input{flex:1;min-width:0;margin:0}
-.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.action-row button{flex:1;min-width:90px}
-.danger-btn{background:var(--danger)}
-.secondary-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text)}
-@media(max-width:650px){
-header{padding:0 18px;height:65px}
-.choice-grid{grid-template-columns:1fr}
-.hero{padding-top:40px}
-.hero h1{letter-spacing:-2px}
-.video-grid{grid-template-columns:1fr}
-.panel{padding:21px}
-}
+:root{--bg:#f4f7ff;--surface:#fff;--surface2:#edf2ff;--text:#17213b;--muted:#74809a;--primary:#526dfe;--secondary:#08c9c1;--border:#e1e7f5;--danger:#e84b69}
+body.dark{--bg:#090d1b;--surface:#121a30;--surface2:#1a2540;--text:#f1f5ff;--muted:#9ca9c8;--primary:#8293ff;--secondary:#31dfd2;--border:#293653;--danger:#ff6680}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--border);background:var(--surface)}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--primary)}.logo span{color:var(--secondary)}
+.theme-btn,.outline-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 15px}
+main{max-width:1050px;margin:auto;padding:35px 20px}.hero{text-align:center;padding:60px 15px 35px}.eyebrow{display:inline-block;padding:8px 15px;border-radius:30px;color:var(--primary);background:var(--surface2);font-size:13px;font-weight:700;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,8vw,72px);line-height:1.08;letter-spacing:-3px;margin-bottom:18px}.gradient{background:linear-gradient(110deg,var(--primary),var(--secondary));color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:570px;margin:auto;line-height:1.7}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:30px auto}.choice{padding:27px;background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:0 15px 45px #354b8c1a}
+.symbol{font-size:35px;margin-bottom:16px}.choice h2{font-size:21px;margin-bottom:8px}.choice p{font-size:14px;color:var(--muted);line-height:1.6}.choice button{width:100%;padding:13px;margin-top:20px;border:0;border-radius:12px;background:var(--primary);color:white;font-weight:700}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}.panel{max-width:520px;margin:35px auto;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 15px 45px #354b8c1a}
+.panel h2{margin-bottom:10px}.panel p{color:var(--muted);line-height:1.6;margin-bottom:20px}.field{width:100%;padding:14px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;outline:none;margin:8px 0 15px}
+.primary-btn{border:0;background:linear-gradient(110deg,var(--primary),#7189ff);color:white;padding:14px 20px;border-radius:12px;font-weight:750}.full{width:100%}.back-btn{background:none;border:0;color:var(--muted);margin-bottom:18px}.note{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.6}
+.online-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:30px;background:var(--surface2);font-size:13px;font-weight:700}.online-dot{width:8px;height:8px;background:#18c783;border-radius:50%}
+.chat-layout{max-width:950px;margin:25px auto;padding:0 15px}.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.status{background:var(--surface);border:1px solid var(--border);padding:13px;border-radius:12px;color:var(--primary);margin-bottom:10px;font-size:14px;overflow-wrap:anywhere}
+.typing{color:var(--secondary);font-size:13px;min-height:20px;margin:0 0 8px 4px}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.video-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:8px;overflow:hidden}video{width:100%;aspect-ratio:16/10;background:#080b14;border-radius:10px;object-fit:cover}.video-label{font-size:12px;color:var(--muted);padding:5px}
+.video-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.video-controls button{flex:1;min-width:110px;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text)}.video-controls button.off{background:var(--danger);color:white}
+.chat-box{height:300px;overflow-y:auto;padding:17px;background:var(--surface);border:1px solid var(--border);border-radius:15px;margin-bottom:12px}
+.message{padding:10px 13px;border-radius:12px;margin-bottom:9px;max-width:85%;overflow-wrap:anywhere;line-height:1.5;background:var(--surface2)}.message.mine{margin-left:auto;background:var(--primary);color:white}.message.system{margin:8px auto;text-align:center;background:transparent;color:var(--muted);font-size:13px}
+.emoji-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.emoji-row button{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:7px 10px}
+.send-row{display:flex;gap:8px}.send-row input{flex:1;min-width:0;margin:0}.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.action-row button{flex:1;min-width:90px}.danger-btn{background:var(--danger)}.secondary-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+@media(max-width:650px){header{padding:0 18px;height:65px}.choice-grid{grid-template-columns:1fr}.hero{padding-top:40px}.hero h1{letter-spacing:-2px}.video-grid{grid-template-columns:1fr}.panel{padding:21px}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">OR<span>BIT</span></div>
-<div style="display:flex;align-items:center;gap:9px">
-<div class="online-pill"><span class="online-dot"></span><span id="onlineCount">0 online</span></div>
-<button class="theme-btn" id="themeBtn">🌙 Dark Mode</button>
-</div>
+ <div class="logo">OR<span>BIT</span></div>
+ <div style="display:flex;align-items:center;gap:9px"><div class="online-pill"><span class="online-dot"></span><span id="onlineCount">0 online</span></div><button class="theme-btn" id="themeBtn">🌙 Dark Mode</button></div>
 </header>
 
-<section id="homePage">
-<main>
-<div class="hero">
-<div class="eyebrow">✦ MEET SOMEONE NEW ✦</div>
-<h1>Connect Beyond<br><span class="gradient">Boundaries.</span></h1>
-<p>Meet new people around the world. Share interests and make new connections.</p>
-</div>
-<div class="choice-grid">
-<div class="choice">
-<div class="symbol">💬</div><h2>Text Chat</h2>
-<p>Meet a random stranger and enjoy an anonymous text conversation.</p>
-<button onclick="chooseMode('text')">Start Text Chat →</button>
-</div>
-<div class="choice">
-<div class="symbol">📹</div><h2>Video Chat</h2>
-<p>Talk face-to-face with a random person using video and text.</p>
-<button onclick="chooseMode('video')">Start Video Chat →</button>
-</div>
-</div>
-<div class="footer">ORBIT · Connect with the world 🌎</div>
-</main>
-</section>
+<section id="homePage"><main>
+ <div class="hero"><div class="eyebrow">✦ MEET SOMEONE NEW ✦</div><h1>Connect Beyond<br><span class="gradient">Boundaries.</span></h1><p>Meet new people around the world. Share interests and make new connections.</p></div>
+ <div class="choice-grid">
+  <div class="choice"><div class="symbol">💬</div><h2>Text Chat</h2><p>Meet a random stranger and enjoy an anonymous text conversation.</p><button onclick="chooseMode('text')">Start Text Chat →</button></div>
+  <div class="choice"><div class="symbol">📹</div><h2>Video Chat</h2><p>Talk face-to-face with a random person using video and text.</p><button onclick="chooseMode('video')">Start Video Chat →</button></div>
+ </div><div class="footer">ORBIT · Connect with the world 🌎</div>
+</main></section>
 
-<section id="loginPage" class="hidden">
-<div class="panel">
-<button class="back-btn" onclick="showPage('homePage')">← Back</button>
-<h2>Welcome to ORBIT</h2>
-<p>Choose your interest and continue as a guest.</p>
-<label for="interestInput">Choose your interest</label>
-<select id="interestInput" class="field">
-<option value="">Random — Any Interest</option>
-<option value="gaming">🎮 Gaming</option>
-<option value="music">🎵 Music</option>
-<option value="movies">🎬 Movies</option>
-<option value="technology">💻 Technology</option>
-<option value="friendship">🤝 Friendship</option>
-<option value="sports">⚽ Sports</option>
-<option value="travel">✈️ Travel</option>
-<option value="anime">🍥 Anime</option>
-<option value="art">🎨 Art</option>
-<option value="other">✨ Other</option>
-</select>
-<button class="primary-btn full" id="guestBtn">Continue as Guest</button>
-<p class="note">Use ORBIT respectfully. Do not share passwords, OTPs or private details.</p>
-</div>
-</section>
+<section id="loginPage" class="hidden"><div class="panel">
+ <button class="back-btn" onclick="showPage('homePage')">← Back</button><h2>Welcome to ORBIT</h2><p>Choose your interest and continue as a guest.</p>
+ <label for="interestInput">Choose your interest</label>
+ <select id="interestInput" class="field">
+  <option value="">Random — Any Interest</option><option value="gaming">🎮 Gaming</option><option value="music">🎵 Music</option><option value="movies">🎬 Movies</option><option value="technology">💻 Technology</option><option value="friendship">🤝 Friendship</option><option value="sports">⚽ Sports</option><option value="travel">✈️ Travel</option><option value="anime">🍥 Anime</option><option value="art">🎨 Art</option><option value="other">✨ Other</option>
+ </select><button class="primary-btn full" id="guestBtn">Continue as Guest</button>
+ <p class="note">Use ORBIT respectfully. Do not share passwords, OTPs or private details.</p>
+</div></section>
 
-<section id="chatPage" class="hidden">
-<div class="chat-layout">
-<div class="chat-top">
-<div>
-<div class="logo">OR<span>BIT</span></div>
-<p style="color:var(--muted);font-size:12px">Your conversation space</p>
-</div>
-<button class="outline-btn" onclick="goHome()">⌂ Home</button>
-</div>
-<div class="status" id="status">Connecting...</div>
-<div class="typing" id="typingIndicator"></div>
-<div id="videoArea" class="video-grid hidden">
-<div class="video-card"><video id="localVideo" autoplay muted playsinline></video><div class="video-label">You</div></div>
-<div class="video-card"><video id="remoteVideo" autoplay playsinline></video><div class="video-label">Stranger</div></div>
-</div>
-<div id="videoControls" class="video-controls hidden">
-<button id="cameraBtn">📷 Camera ON</button>
-<button id="micBtn">🎙️ Mic ON</button>
-</div>
-<div class="chat-box" id="chatBox"><div class="message system">Welcome to ORBIT!</div></div>
-<div class="emoji-row">
-<button data-emoji="👋">👋</button><button data-emoji="😊">😊</button>
-<button data-emoji="😂">😂</button><button data-emoji="❤️">❤️</button>
-<button data-emoji="🔥">🔥</button><button data-emoji="🎮">🎮</button>
-<button data-emoji="✨">✨</button>
-</div>
-<div class="send-row">
-<input id="messageInput" class="field" placeholder="Type your message..." disabled maxlength="2000">
-<button class="primary-btn" id="sendBtn" disabled>Send</button>
-</div>
-<div class="action-row">
-<button class="primary-btn" id="nextBtn" disabled>Next →</button>
-<button class="secondary-btn" id="stopBtn">Stop</button>
-<button class="danger-btn primary-btn" id="blockBtn" disabled>Block</button>
-<button class="danger-btn primary-btn" id="reportBtn" disabled>Report</button>
-</div>
-<p class="note">Protect your privacy. Never share passwords, OTPs or financial information.</p>
-</div>
-</section>
+<section id="chatPage" class="hidden"><div class="chat-layout">
+ <div class="chat-top"><div><div class="logo">OR<span>BIT</span></div><p style="color:var(--muted);font-size:12px">Your conversation space</p></div><button class="outline-btn" onclick="goHome()">⌂ Home</button></div>
+ <div class="status" id="status">Connecting...</div><div class="typing" id="typingIndicator"></div>
+ <div id="videoArea" class="video-grid hidden"><div class="video-card"><video id="localVideo" autoplay muted playsinline></video><div class="video-label">You</div></div><div class="video-card"><video id="remoteVideo" autoplay playsinline></video><div class="video-label">Stranger</div></div></div>
+ <div id="videoControls" class="video-controls hidden"><button id="cameraBtn">📷 Camera ON</button><button id="micBtn">🎙️ Mic ON</button></div>
+ <div class="chat-box" id="chatBox"><div class="message system">Welcome to ORBIT!</div></div>
+ <div class="emoji-row"><button data-emoji="👋">👋</button><button data-emoji="😊">😊</button><button data-emoji="😂">😂</button><button data-emoji="❤️">❤️</button><button data-emoji="🔥">🔥</button><button data-emoji="🎮">🎮</button><button data-emoji="✨">✨</button></div>
+ <div class="send-row"><input id="messageInput" class="field" placeholder="Type your message..." disabled maxlength="2000"><button class="primary-btn" id="sendBtn" disabled>Send</button></div>
+ <div class="action-row"><button class="primary-btn" id="nextBtn" disabled>Next →</button><button class="secondary-btn" id="stopBtn">Stop</button><button class="danger-btn primary-btn" id="blockBtn" disabled>Block</button><button class="danger-btn primary-btn" id="reportBtn" disabled>Report</button></div>
+ <p class="note">Protect your privacy. Never share passwords, OTPs or financial information.</p>
+</div></section>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-getFirestore,collection,addDoc,doc,setDoc,updateDoc,deleteDoc,
-onSnapshot,query,where,limit,serverTimestamp,runTransaction,
-getDocs,getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
-authDomain:"orbit-92300.firebaseapp.com",
-projectId:"orbit-92300",
-storageBucket:"orbit-92300.firebasestorage.app",
-messagingSenderId:"767169788195",
-appId:"1:767169788195:web:ce579905e101e651127496",
-measurementId:"G-XE8N1NYPYQ"
+ apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
+ authDomain:"orbit-92300.firebaseapp.com",
+ projectId:"orbit-92300",
+ storageBucket:"orbit-92300.firebasestorage.app",
+ messagingSenderId:"767169788195",
+ appId:"1:767169788195:web:ce579905e101e651127496",
+ measurementId:"G-XE8N1NYPYQ"
 };
-
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-const auth=getAuth(app);
-const rooms=collection(db,"rooms");
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),rooms=collection(db,"rooms");
 const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
 const $=id=>document.getElementById(id);
+let currentUser=null,selectedMode="text",selectedInterest="",roomId=null,myRole=null,partnerId=null,pc=null,localStream=null;
+let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null,presenceUnsub=null,heartbeatTimer=null,typingTimer=null;
+let active=false,generation=0,creatingOffer=false,remoteDescriptionReady=false,pendingCandidates=[],listeningMessageRoom=null,isTyping=false,cameraEnabled=true,micEnabled=true;
 
-let currentUser=null,selectedMode="text",selectedInterest="";
-let roomId=null,myRole=null,partnerId=null,pc=null,localStream=null;
-let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null;
-let presenceUnsub=null,heartbeatTimer=null,typingTimer=null;
-let active=false,generation=0,creatingOffer=false;
-let remoteDescriptionReady=false,pendingCandidates=[];
-let listeningMessageRoom=null,isTyping=false;
-let cameraEnabled=true,micEnabled=true;
-
-function setTheme(dark){
-document.body.classList.toggle("dark",dark);
-$("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
-localStorage.setItem("orbit-theme",dark?"dark":"light");
-}
-setTheme(localStorage.getItem("orbit-theme")==="dark");
+function setTheme(dark){document.body.classList.toggle("dark",dark);$("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";try{localStorage.setItem("orbit-theme",dark?"dark":"light")}catch(e){}}
+try{setTheme(localStorage.getItem("orbit-theme")==="dark")}catch(e){setTheme(false)}
 $("themeBtn").onclick=()=>setTheme(!document.body.classList.contains("dark"));
-
-window.showPage=page=>{
-["homePage","loginPage","chatPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));
-};
-window.chooseMode=mode=>{selectedMode=mode;showPage("loginPage");};
-window.goHome=async()=>{await stopChat();showPage("homePage");};
+window.showPage=page=>["homePage","loginPage","chatPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));
+window.chooseMode=mode=>{selectedMode=mode;showPage("loginPage")};
+window.goHome=async()=>{await stopChat("You left the chat.");showPage("homePage")};
 
 function startPresence(){
-if(!currentUser)return;
-const ref=doc(db,"presence",currentUser.uid);
-const update=()=>setDoc(ref,{uid:currentUser.uid,updatedAt:serverTimestamp()},{merge:true}).catch(console.warn);
-update();
-heartbeatTimer=setInterval(update,30000);
-presenceUnsub=onSnapshot(collection(db,"presence"),snap=>{
-let count=0,now=Date.now();
-snap.forEach(item=>{
-const t=item.data().updatedAt?.toMillis?.()||0;
-if(t&&now-t<90000)count++;
-});
-$("onlineCount").textContent=count+" online";
-},console.warn);
+ if(!currentUser)return;
+ const ref=doc(db,"presence",currentUser.uid);
+ const update=()=>setDoc(ref,{uid:currentUser.uid,updatedAt:serverTimestamp()},{merge:true}).catch(e=>console.warn("Presence update:",e));
+ update();heartbeatTimer=setInterval(update,30000);
+ presenceUnsub=onSnapshot(collection(db,"presence"),snap=>{let count=0,now=Date.now();snap.forEach(item=>{const t=item.data().updatedAt?.toMillis?.()||0;if(t&&now-t<90000)count++});$("onlineCount").textContent=count+" online"},e=>console.warn("Presence listener:",e));
 }
-
 async function loginGuest(){
-try{
-$("guestBtn").disabled=true;
-selectedInterest=$("interestInput").value.trim().toLowerCase();
-const result=await signInAnonymously(auth);
-currentUser=result.user;
-showPage("chatPage");
-startPresence();
-prepareChatPage();
-}catch(error){alert("Guest login failed: "+error.message);}
-finally{$("guestBtn").disabled=false;}
+ $("guestBtn").disabled=true;$("status").textContent="Signing in...";
+ try{selectedInterest=$("interestInput").value.trim().toLowerCase();const result=await signInAnonymously(auth);currentUser=result.user;showPage("chatPage");startPresence();prepareChatPage()}
+ catch(error){alert("Guest login failed: "+error.message);console.error(error)}
+ finally{$("guestBtn").disabled=false}
 }
 $("guestBtn").onclick=loginGuest;
 
-function systemMessage(text){
-const el=document.createElement("div");
-el.className="message system";el.textContent=text;
-$("chatBox").appendChild(el);$("chatBox").scrollTop=$("chatBox").scrollHeight;
-}
-function addMessage(text,mine){
-const el=document.createElement("div");
-el.className="message "+(mine?"mine":"");
-el.textContent=text;$("chatBox").appendChild(el);
-$("chatBox").scrollTop=$("chatBox").scrollHeight;
-}
-function setChatControls(on){
-["messageInput","sendBtn","nextBtn","reportBtn","blockBtn"].forEach(id=>$(id).disabled=!on);
-}
-function prepareChatPage(){
-$("chatBox").innerHTML="";setChatControls(false);
-$("videoArea").classList.toggle("hidden",selectedMode!=="video");
-$("videoControls").classList.toggle("hidden",selectedMode!=="video");
-systemMessage("Welcome! Finding someone...");
-startChat();
-}
+function systemMessage(message){const el=document.createElement("div");el.className="message system";el.textContent=message;$("chatBox").appendChild(el);$("chatBox").scrollTop=$("chatBox").scrollHeight}
+function addMessage(message,mine){const el=document.createElement("div");el.className="message "+(mine?"mine":"");el.textContent=message;$("chatBox").appendChild(el);$("chatBox").scrollTop=$("chatBox").scrollHeight}
+function setChatControls(on){["messageInput","sendBtn","nextBtn","reportBtn","blockBtn"].forEach(id=>$(id).disabled=!on)}
+function prepareChatPage(){$("chatBox").innerHTML="";setChatControls(false);$("videoArea").classList.toggle("hidden",selectedMode!=="video");$("videoControls").classList.toggle("hidden",selectedMode!=="video");systemMessage("Welcome! Finding someone...");startChat()}
 
 async function isBlockedEitherWay(otherUid){
-if(!otherUid)return true;
-const refs=[
-doc(db,"users",currentUser.uid,"blocked",otherUid),
-doc(db,"users",otherUid,"blocked",currentUser.uid)
-];
-const results=await Promise.all(refs.map(getDoc));
-return results.some(r=>r.exists());
+ if(!otherUid)return true;
+ const checks=await Promise.all([getDoc(doc(db,"users",currentUser.uid,"blocked",otherUid)),getDoc(doc(db,"users",otherUid,"blocked",currentUser.uid))]);
+ return checks.some(s=>s.exists());
 }
-
 async function startChat(){
-if(!currentUser||active)return;
-const myGeneration=++generation;active=true;
-roomId=null;myRole=null;partnerId=null;creatingOffer=false;
-remoteDescriptionReady=false;pendingCandidates=[];
-setChatControls(false);$("typingIndicator").textContent="";
-$("status").textContent="🔍 Searching for a stranger...";
-
-try{
-if(selectedMode==="video"){
-$("videoArea").classList.remove("hidden");
-$("videoControls").classList.remove("hidden");
-localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-$("localVideo").srcObject=localStream;
-cameraEnabled=true;micEnabled=true;updateMediaButtons();
-}else{
-$("videoArea").classList.add("hidden");
-$("videoControls").classList.add("hidden");
+ if(!currentUser||active)return;
+ const myGeneration=++generation;active=true;roomId=null;myRole=null;partnerId=null;creatingOffer=false;remoteDescriptionReady=false;pendingCandidates=[];
+ setChatControls(false);$("typingIndicator").textContent="";$("status").textContent="🔍 Searching for a stranger...";
+ try{
+  if(selectedMode==="video"){
+   if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera/microphone unavailable. Open this page in Chrome or use HTTPS.");
+   localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$("localVideo").srcObject=localStream;cameraEnabled=true;micEnabled=true;updateMediaButtons();
+  }else{$("videoArea").classList.add("hidden");$("videoControls").classList.add("hidden")}
+  if(myGeneration!==generation||!active)return;
+  let matched=false;
+  // Query only by status to avoid requiring a composite Firestore index; filter other fields locally.
+  const waitingSnap=await getDocs(query(rooms,where("status","==","waiting"),limit(100)));
+  const candidates=waitingSnap.docs.filter(d=>{const x=d.data();return x.callerId!==currentUser.uid&&x.mode===selectedMode&&(!selectedInterest||!x.interest||x.interest===selectedInterest)}).sort(()=>Math.random()-.5);
+  for(const candidate of candidates){
+   if(!active||myGeneration!==generation)return;
+   const other=candidate.data().callerId;if(!other||await isBlockedEitherWay(other))continue;
+   const claimed=await runTransaction(db,async tx=>{const ref=doc(db,"rooms",candidate.id),latest=await tx.get(ref);if(!latest.exists())return false;const data=latest.data();if(data.status!=="waiting"||data.mode!==selectedMode||data.callerId===currentUser.uid)return false;tx.update(ref,{status:"connected",calleeId:currentUser.uid,connectedAt:serverTimestamp()});return true});
+   if(claimed){roomId=candidate.id;myRole="callee";partnerId=other;matched=true;break}
+  }
+  if(!active||myGeneration!==generation)return;
+  if(!matched){const created=await addDoc(rooms,{callerId:currentUser.uid,calleeId:null,status:"waiting",mode:selectedMode,interest:selectedInterest,createdAt:serverTimestamp(),typingCaller:false,typingCallee:false});roomId=created.id;myRole="caller"}
+  watchRoom(roomId,myGeneration);
+  $("status").textContent=matched?"🎉 Stranger found! Connecting...":"⏳ Waiting for a stranger...";
+ }catch(error){
+  console.error("ORBIT startChat error:",error);
+  active=false;setChatControls(false);
+  $("status").textContent="Unable to connect: "+(error.code?error.code+" — ":"")+error.message;
+  systemMessage("Connection failed. Check Firebase Authentication and Firestore Rules, then try again.");
+  stopMediaOnly();
+ }
 }
-
-if(myGeneration!==generation||!active)return;
-let matched=false;
-
-for(const sameInterest of [true,false]){
-if(sameInterest&&!selectedInterest)continue;
-let q=query(rooms,where("status","==","waiting"),where("mode","==",selectedMode),limit(40));
-if(sameInterest)q=query(rooms,where("status","==","waiting"),where("mode","==",selectedMode),where("interest","==",selectedInterest),limit(40));
-
-const snap=await getDocs(q);
-const candidates=snap.docs.filter(d=>d.data().callerId!==currentUser.uid).sort(()=>Math.random()-.5);
-
-for(const candidate of candidates){
-if(!active||myGeneration!==generation)return;
-const other=candidate.data().callerId;
-if(!other||await isBlockedEitherWay(other))continue;
-
-try{
-const claimed=await runTransaction(db,async tx=>{
-const latest=await tx.get(doc(db,"rooms",candidate.id));
-if(!latest.exists())return false;
-const data=latest.data();
-if(data.status!=="waiting"||data.mode!==selectedMode||data.callerId===currentUser.uid)return false;
-if(sameInterest&&data.interest!==selectedInterest)return false;
-tx.update(doc(db,"rooms",candidate.id),{status:"connected",calleeId:currentUser.uid,connectedAt:serverTimestamp()});
-return true;
-});
-if(claimed){roomId=candidate.id;myRole="callee";partnerId=other;matched=true;break;}
-}catch(e){console.warn(e);}
-}
-if(matched)break;
-}
-if(!active||myGeneration!==generation)return;
-
-if(!matched){
-const created=await addDoc(rooms,{
-callerId:currentUser.uid,calleeId:null,status:"waiting",
-mode:selectedMode,interest:selectedInterest,createdAt:serverTimestamp(),
-typingCaller:false,typingCallee:false
-});
-roomId=created.id;myRole="caller";
-}
-watchRoom(roomId,myGeneration);
-$("status").textContent=matched?"🎉 Stranger found! Connecting...":"⏳ Waiting for a stranger...";
-}catch(error){
-console.error(error);$("status").textContent="Unable to start: "+error.message;
-await stopChat();
-}
-}
-
 function watchRoom(id,gen){
-if(roomUnsub)roomUnsub();
-roomUnsub=onSnapshot(doc(db,"rooms",id),async snap=>{
-if(!active||gen!==generation)return;
-if(!snap.exists()){await stopChat();systemMessage("Room ended.");return;}
-const data=snap.data();
-if(data.status==="ended"){await stopChat();systemMessage("Stranger disconnected.");return;}
-if(data.status==="connected"){
-partnerId=myRole==="caller"?data.calleeId:data.callerId;
-$("status").textContent="🟢 Connected to a stranger!";
-setChatControls(true);
-listenMessages(id);
-$("typingIndicator").textContent=(myRole==="caller"?data.typingCallee:data.typingCaller)?"Stranger is typing...":"";
-if(selectedMode==="video"){
-if(myRole==="caller")createOffer(id);
-else createAnswerIfReady(id,data);
+ if(roomUnsub)roomUnsub();
+ roomUnsub=onSnapshot(doc(db,"rooms",id),async snap=>{
+  if(!active||gen!==generation)return;
+  if(!snap.exists()){await stopChat("Room no longer exists.");return}
+  const data=snap.data();
+  if(data.status==="ended"){await stopChat("Stranger disconnected.");return}
+  if(data.status==="connected"){
+   partnerId=myRole==="caller"?data.calleeId:data.callerId;
+   $("status").textContent="🟢 Connected to a stranger!";setChatControls(true);listenMessages(id);
+   $("typingIndicator").textContent=(myRole==="caller"?data.typingCallee:data.typingCaller)?"Stranger is typing...":"";
+   if(selectedMode==="video"){if(myRole==="caller")createOffer(id);else createAnswerIfReady(id,data)}
+  }
+ },error=>{$("status").textContent="Room listener error: "+error.message;console.error(error)});
 }
-}
-},error=>{$("status").textContent="Room error: "+error.message;});
-}
-
 function listenMessages(id){
-if(listeningMessageRoom===id&&messageUnsub)return;
-if(messageUnsub)messageUnsub();
-listeningMessageRoom=id;
-messageUnsub=onSnapshot(collection(db,"rooms",id,"messages"),snap=>{
-snap.docChanges().forEach(change=>{
-if(change.type!=="added")return;
-const data=change.doc.data();
-if(data.senderId!==currentUser.uid)addMessage(data.text||"",false);
-});
-},error=>systemMessage("Message error: "+error.message));
+ if(listeningMessageRoom===id&&messageUnsub)return;
+ if(messageUnsub)messageUnsub();listeningMessageRoom=id;
+ messageUnsub=onSnapshot(query(collection(db,"rooms",id,"messages")),snap=>snap.docChanges().forEach(change=>{if(change.type==="added"){const data=change.doc.data();if(data.senderId!==currentUser.uid)addMessage(data.text||"",false)}}),error=>systemMessage("Message error: "+error.message));
 }
-
 async function sendMessage(text){
-if(!roomId||!active||!text.trim())return;
-const id=roomId,msg=text.trim();
-try{
-await addDoc(collection(db,"rooms",id,"messages"),{
-senderId:currentUser.uid,text:msg,createdAt:serverTimestamp()
-});
-if(roomId===id)addMessage(msg,true);
-}catch(error){systemMessage("Message failed: "+error.message);}
+ if(!roomId||!active||!text.trim())return;
+ const id=roomId,msg=text.trim();
+ try{await addDoc(collection(db,"rooms",id,"messages"),{senderId:currentUser.uid,text:msg,createdAt:serverTimestamp()});if(roomId===id)addMessage(msg,true)}
+ catch(error){systemMessage("Message failed: "+error.message);console.error(error)}
 }
-$("sendBtn").onclick=()=>{
-const input=$("messageInput"),value=input.value.trim();
-if(value){input.value="";sendMessage(value);}
-};
-$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendBtn").click();});
-
-async function writeTyping(value){
-if(!roomId||!active||!myRole)return;
-const field=myRole==="caller"?"typingCaller":"typingCallee";
-try{await updateDoc(doc(db,"rooms",roomId),{[field]:value});}catch(e){console.warn(e);}
-}
-$("messageInput").addEventListener("input",()=>{
-if(!active||!roomId)return;
-if(!isTyping){isTyping=true;writeTyping(true);}
-clearTimeout(typingTimer);
-typingTimer=setTimeout(()=>{isTyping=false;writeTyping(false);},1200);
-});
-document.querySelectorAll("[data-emoji]").forEach(button=>{
-button.onclick=()=>{
-const input=$("messageInput");
-input.value+=button.dataset.emoji;input.focus();
-input.dispatchEvent(new Event("input"));
-};
-});
+$("sendBtn").onclick=()=>{const input=$("messageInput"),value=input.value.trim();if(value){input.value="";sendMessage(value)}};
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendBtn").click()});
+async function writeTyping(value){if(!roomId||!myRole)return;const field=myRole==="caller"?"typingCaller":"typingCallee";try{await updateDoc(doc(db,"rooms",roomId),{[field]:value})}catch(e){console.warn(e)}}
+$("messageInput").addEventListener("input",()=>{if(!active||!roomId)return;if(!isTyping){isTyping=true;writeTyping(true)}clearTimeout(typingTimer);typingTimer=setTimeout(()=>{isTyping=false;writeTyping(false)},1200)});
+document.querySelectorAll("[data-emoji]").forEach(button=>button.onclick=()=>{const input=$("messageInput");input.value+=button.dataset.emoji;input.focus();input.dispatchEvent(new Event("input"))});
 
 async function createPeer(){
-if(pc)return pc;
-pc=new RTCPeerConnection(rtcConfig);
-if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
-pc.ontrack=e=>{$("remoteVideo").srcObject=e.streams[0];};
-pc.onicecandidate=async e=>{
-if(!e.candidate||!roomId)return;
-const sub=myRole==="caller"?"callerCandidates":"calleeCandidates";
-try{await addDoc(collection(db,"rooms",roomId,sub),e.candidate.toJSON());}catch(err){console.error(err);}
-};
-pc.onconnectionstatechange=()=>{
-if(!pc)return;
-if(pc.connectionState==="connected")$("status").textContent="🟢 Video connected!";
-if(pc.connectionState==="failed")$("status").textContent="Video connection failed. Try Next.";
-};
-return pc;
+ if(pc)return pc;
+ pc=new RTCPeerConnection(rtcConfig);
+ if(localStream)localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
+ pc.ontrack=e=>{if(e.streams?.[0])$("remoteVideo").srcObject=e.streams[0]};
+ pc.onicecandidate=async e=>{if(!e.candidate||!roomId)return;const sub=myRole==="caller"?"callerCandidates":"calleeCandidates";try{await addDoc(collection(db,"rooms",roomId,sub),e.candidate.toJSON())}catch(err){console.error("ICE candidate:",err)}};
+ pc.onconnectionstatechange=()=>{if(!pc)return;if(pc.connectionState==="connected")$("status").textContent="🟢 Video connected!";if(pc.connectionState==="failed")$("status").textContent="Video connection failed. Press Next to retry."};
+ return pc;
 }
 async function createOffer(id){
-if(creatingOffer||!active)return;
-creatingOffer=true;
-try{
-const peer=await createPeer(),offer=await peer.createOffer();
-await peer.setLocalDescription(offer);
-await updateDoc(doc(db,"rooms",id),{offer:{type:offer.type,sdp:offer.sdp}});
-listenForAnswer(id);listenForCandidates(id,"calleeCandidates");
-}catch(e){console.error(e);$("status").textContent="Video setup failed.";}
+ if(creatingOffer||!active)return;creatingOffer=true;
+ try{const peer=await createPeer(),offer=await peer.createOffer();await peer.setLocalDescription(offer);await updateDoc(doc(db,"rooms",id),{offer:{type:offer.type,sdp:offer.sdp}});listenForAnswer(id);listenForCandidates(id,"calleeCandidates")}
+ catch(e){console.error("Create offer:",e);$("status").textContent="Video setup failed: "+e.message}
 }
 async function createAnswerIfReady(id,data){
-if(!data.offer||pc||!active)return;
-try{
-const peer=await createPeer();
-await peer.setRemoteDescription(new RTCSessionDescription(data.offer));
-remoteDescriptionReady=true;await flushCandidates();
-const answer=await peer.createAnswer();
-await peer.setLocalDescription(answer);
-await updateDoc(doc(db,"rooms",id),{answer:{type:answer.type,sdp:answer.sdp}});
-listenForCandidates(id,"callerCandidates");
-}catch(e){console.error(e);$("status").textContent="Video connection error.";}
+ if(!data.offer||pc||!active)return;
+ try{const peer=await createPeer();await peer.setRemoteDescription(new RTCSessionDescription(data.offer));remoteDescriptionReady=true;await flushCandidates();const answer=await peer.createAnswer();await peer.setLocalDescription(answer);await updateDoc(doc(db,"rooms",id),{answer:{type:answer.type,sdp:answer.sdp}});listenForCandidates(id,"callerCandidates")}
+ catch(e){console.error("Create answer:",e);$("status").textContent="Video connection error: "+e.message}
 }
 function listenForAnswer(id){
-if(answerUnsub)answerUnsub();
-answerUnsub=onSnapshot(doc(db,"rooms",id),async snap=>{
-if(!snap.exists()||!active||!pc)return;
-const data=snap.data();
-if(data.answer&&!pc.currentRemoteDescription){
-try{await pc.setRemoteDescription(new RTCSessionDescription(data.answer));remoteDescriptionReady=true;await flushCandidates();}catch(e){console.error(e);}
-}
-});
+ if(answerUnsub)answerUnsub();
+ answerUnsub=onSnapshot(doc(db,"rooms",id),async snap=>{if(!snap.exists()||!active||!pc)return;const data=snap.data();if(data.answer&&!pc.currentRemoteDescription){try{await pc.setRemoteDescription(new RTCSessionDescription(data.answer));remoteDescriptionReady=true;await flushCandidates()}catch(e){console.error(e)}}});
 }
 function listenForCandidates(id,sub){
-if(candidateUnsub)candidateUnsub();
-candidateUnsub=onSnapshot(collection(db,"rooms",id,sub),snap=>{
-snap.docChanges().forEach(async change=>{
-if(change.type!=="added")return;
-try{
-const candidate=new RTCIceCandidate(change.doc.data());
-if(remoteDescriptionReady&&pc)await pc.addIceCandidate(candidate);
-else pendingCandidates.push(candidate);
-}catch(e){console.error(e);}
-});
-});
+ if(candidateUnsub)candidateUnsub();
+ candidateUnsub=onSnapshot(collection(db,"rooms",id,sub),snap=>snap.docChanges().forEach(async change=>{if(change.type!=="added")return;try{const candidate=new RTCIceCandidate(change.doc.data());if(remoteDescriptionReady&&pc)await pc.addIceCandidate(candidate);else pendingCandidates.push(candidate)}catch(e){console.error(e)}}),e=>console.error("Candidate listener:",e));
 }
-async function flushCandidates(){
-if(!pc||!remoteDescriptionReady)return;
-const list=[...pendingCandidates];pendingCandidates=[];
-for(const c of list){try{await pc.addIceCandidate(c);}catch(e){console.error(e);}}
+async function flushCandidates(){if(!pc||!remoteDescriptionReady)return;const list=[...pendingCandidates];pendingCandidates=[];for(const c of list){try{await pc.addIceCandidate(c)}catch(e){console.error(e)}}}
+function updateMediaButtons(){$("cameraBtn").textContent=cameraEnabled?"📷 Camera ON":"📷 Camera OFF";$("micBtn").textContent=micEnabled?"🎙️ Mic ON":"🎙️ Mic OFF";$("cameraBtn").classList.toggle("off",!cameraEnabled);$("micBtn").classList.toggle("off",!micEnabled)}
+$("cameraBtn").onclick=()=>{if(!localStream)return;cameraEnabled=!cameraEnabled;localStream.getVideoTracks().forEach(t=>t.enabled=cameraEnabled);updateMediaButtons()};
+$("micBtn").onclick=()=>{if(!localStream)return;micEnabled=!micEnabled;localStream.getAudioTracks().forEach(t=>t.enabled=micEnabled);updateMediaButtons()};
+
+function stopMediaOnly(){if(pc){pc.ontrack=null;pc.onicecandidate=null;pc.close();pc=null}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}$("localVideo").srcObject=null;$("remoteVideo").srcObject=null}
+async function stopChat(message="Disconnected."){
+ generation++;active=false;clearTimeout(typingTimer);if(isTyping){isTyping=false;writeTyping(false)}
+ if(roomUnsub){roomUnsub();roomUnsub=null}if(messageUnsub){messageUnsub();messageUnsub=null}listeningMessageRoom=null;
+ if(candidateUnsub){candidateUnsub();candidateUnsub=null}if(answerUnsub){answerUnsub();answerUnsub=null}
+ stopMediaOnly();const old=roomId;roomId=null;partnerId=null;myRole=null;creatingOffer=false;remoteDescriptionReady=false;pendingCandidates=[];
+ setChatControls(false);$("typingIndicator").textContent="";cameraEnabled=true;micEnabled=true;updateMediaButtons();
+ if(old){try{await updateDoc(doc(db,"rooms",old),{status:"ended",endedAt:serverTimestamp()})}catch(e){console.warn("Room cleanup:",e)}}
+ $("status").textContent=message;
 }
+$("nextBtn").onclick=async()=>{await stopChat("Searching for next stranger...");$("chatBox").innerHTML="";systemMessage("Finding your next stranger...");await startChat()};
+$("stopBtn").onclick=async()=>{await stopChat("You stopped the chat.");systemMessage("You stopped the chat.")};
+$("blockBtn").onclick=async()=>{if(!partnerId||!roomId)return;if(!confirm("Block this stranger?"))return;try{await setDoc(doc(db,"users",currentUser.uid,"blocked",partnerId),{blockedUid:partnerId,createdAt:serverTimestamp()});await stopChat("User blocked.");systemMessage("User blocked.")}catch(e){alert("Block failed: "+e.message)}};
+$("reportBtn").onclick=async()=>{if(!roomId||!partnerId)return;if(!confirm("Report this conversation?"))return;try{await addDoc(collection(db,"reports"),{roomId,reporterId:currentUser.uid,reportedUserId:partnerId,reason:"User report",createdAt:serverTimestamp()})}catch(e){alert("Report failed: "+e.message);return}await stopChat("Report submitted. Thank you.");systemMessage("Report submitted. Thank you.")};
 
-function updateMediaButtons(){
-$("cameraBtn").textContent=cameraEnabled?"📷 Camera ON":"📷 Camera OFF";
-$("micBtn").textContent=micEnabled?"🎙️ Mic ON":"🎙️ Mic OFF";
-$("cameraBtn").classList.toggle("off",!cameraEnabled);
-$("micBtn").classList.toggle("off",!micEnabled);
-}
-$("cameraBtn").onclick=()=>{
-if(!localStream)return;
-cameraEnabled=!cameraEnabled;
-localStream.getVideoTracks().forEach(t=>t.enabled=cameraEnabled);
-updateMediaButtons();
-};
-$("micBtn").onclick=()=>{
-if(!localStream)return;
-micEnabled=!micEnabled;
-localStream.getAudioTracks().forEach(t=>t.enabled=micEnabled);
-updateMediaButtons();
-};
-
-$("blockBtn").onclick=async()=>{
-if(!partnerId||!roomId)return;
-if(!confirm("Block this stranger?"))return;
-try{
-await setDoc(doc(db,"users",currentUser.uid,"blocked",partnerId),{
-blockedUid:partnerId,createdAt:serverTimestamp()
-});
-await stopChat();systemMessage("User blocked.");
-}catch(e){alert("Block failed: "+e.message);}
-};
-
-async function stopChat(){
-generation++;active=false;clearTimeout(typingTimer);
-if(isTyping){isTyping=false;writeTyping(false);}
-if(roomUnsub){roomUnsub();roomUnsub=null;}
-if(messageUnsub){messageUnsub();messageUnsub=null;}
-listeningMessageRoom=null;
-if(candidateUnsub){candidateUnsub();candidateUnsub=null;}
-if(answerUnsub){answerUnsub();answerUnsub=null;}
-if(pc){pc.ontrack=null;pc.onicecandidate=null;pc.close();pc=null;}
-if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}
-$("localVideo").srcObject=null;$("remoteVideo").srcObject=null;
-const old=roomId;roomId=null;partnerId=null;myRole=null;
-creatingOffer=false;remoteDescriptionReady=false;pendingCandidates=[];
-setChatControls(false);$("typingIndicator").textContent="";
-cameraEnabled=true;micEnabled=true;updateMediaButtons();
-if(old){
-try{await updateDoc(doc(db,"rooms",old),{status:"ended",endedAt:serverTimestamp()});}
-catch(e){console.warn("Cleanup:",e);}
-}
-$("status").textContent="Disconnected.";
-}
-
-$("nextBtn").onclick=async()=>{
-await stopChat();$("chatBox").innerHTML="";
-systemMessage("Finding your next stranger...");await startChat();
-};
-$("stopBtn").onclick=async()=>{
-await stopChat();systemMessage("You stopped the chat.");
-};
-$("reportBtn").onclick=async()=>{
-if(!roomId||!partnerId)return;
-if(!confirm("Report this conversation?"))return;
-try{
-await addDoc(collection(db,"reports"),{
-roomId,reporterId:currentUser.uid,reportedUserId:partnerId,
-reason:"User report",createdAt:serverTimestamp()
-});
-}catch(e){alert("Report failed: "+e.message);}
-await stopChat();systemMessage("Report submitted. Thank you.");
-};
-
-window.addEventListener("beforeunload",()=>{
-if(heartbeatTimer)clearInterval(heartbeatTimer);
-if(currentUser)deleteDoc(doc(db,"presence",currentUser.uid)).catch(()=>{});
-});
+window.addEventListener("beforeunload",()=>{if(heartbeatTimer)clearInterval(heartbeatTimer);if(currentUser){setDoc(doc(db,"presence",currentUser.uid),{updatedAt:serverTimestamp()},{merge:true}).catch(()=>{})}});
 </script>
 </body>
 </html>
