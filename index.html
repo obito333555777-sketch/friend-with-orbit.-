@@ -3,125 +3,319 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ORBIT - Connect Beyond Boundaries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT | Connect Beyond Boundaries</title>
+
 <style>
 *{box-sizing:border-box}
 :root{
- --purple:#8067e9;--blue:#69a9f5;--pink:#ef9cc9;
- --ink:#373251;--muted:#918ba9;
+ --gold:#dfbd77;
+ --purple:#8064db;
+ --dark:#17152e;
+ --ink:#292440;
+ --muted:#9690a9;
 }
 body{
- margin:0;min-height:100vh;font-family:Arial,sans-serif;
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
  color:var(--ink);
- background:linear-gradient(135deg,#e6f1ff,#f0eaff,#ffeaf5);
+ background:
+ radial-gradient(circle at 10% 10%,#55417a 0,transparent 35%),
+ linear-gradient(135deg,#111329,#292044,#40305d);
 }
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+
 header{
- height:75px;padding:0 7%;display:flex;align-items:center;
- justify-content:space-between;background:#ffffffa8;
- backdrop-filter:blur(15px);border-bottom:1px solid white;
+ height:75px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#17152beF;
+ border-bottom:1px solid #dfbd7744;
+ position:sticky;
+ top:0;
+ z-index:5;
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#8067e9}
-.logo span{color:#ee99c8}
-.wrap{max-width:1000px;margin:35px auto;padding:15px}
+.logo{
+ color:var(--gold);
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+.logo span{color:white}
+.wrap{
+ max-width:1050px;
+ margin:35px auto;
+ padding:15px;
+}
 .card{
- background:#ffffffdc;border:1px solid white;border-radius:25px;
- padding:25px;box-shadow:0 15px 45px #7769a51c;
+ background:#fffdfb;
+ border:1px solid #dfbd77;
+ border-radius:28px;
+ padding:25px;
+ box-shadow:0 20px 60px #0004;
 }
-.welcome{text-align:center;padding:45px 20px}
-h1{font-size:35px;margin:10px 0}
-.subtitle{color:var(--muted);line-height:1.7}
+.welcome{
+ text-align:center;
+ padding:55px 25px;
+}
+.royal-symbol{
+ width:95px;
+ height:95px;
+ margin:0 auto 24px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:55px;
+ color:var(--gold);
+ background:linear-gradient(145deg,#17152e,#574080);
+ border:2px solid var(--gold);
+ box-shadow:0 10px 30px #8064db55;
+}
+h1{
+ font-size:36px;
+ margin:12px 0;
+ color:#29213f;
+}
+.subtitle{
+ color:var(--muted);
+ line-height:1.7;
+}
+.gold-line{
+ width:110px;
+ height:3px;
+ margin:20px auto;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
 .choices{
- display:grid;grid-template-columns:1fr 1fr;gap:18px;
- max-width:650px;margin:30px auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+ max-width:680px;
+ margin:40px auto 30px;
 }
 .choice{
- border:1px solid white;border-radius:22px;padding:30px 15px;
- background:linear-gradient(145deg,#e7edff,#f4eaff);
- color:#6658b5;font-weight:bold;font-size:18px;
- transition:.2s;
+ min-height:260px;
+ border:1px solid var(--gold);
+ border-radius:25px;
+ padding:25px 12px;
+ background:linear-gradient(145deg,#252044,#49356e);
+ color:white;
+ transition:.3s;
+ box-shadow:0 12px 30px #30234c30;
 }
-.choice:nth-child(2){background:linear-gradient(145deg,#ffe8f3,#eee8ff)}
-.choice:hover{transform:translateY(-4px)}
-.choice .emoji{font-size:38px;display:block;margin-bottom:12px}
-.primary{
- background:linear-gradient(110deg,var(--purple),var(--blue));
- color:white;border:0;border-radius:13px;padding:14px;
- font-weight:bold;width:100%;margin-top:10px;
+.choice:nth-child(2){
+ background:linear-gradient(145deg,#29334f,#57406f);
 }
-.secondary{
- background:#eeeaff;color:#7565c9;border:0;
- border-radius:13px;padding:14px;width:100%;margin-top:10px;
+.choice:hover{
+ transform:translateY(-7px);
+ box-shadow:0 18px 35px #7652d855;
+}
+.royal-icon{
+ width:78px;
+ height:78px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ margin:0 auto 20px;
+ color:var(--gold);
+ font-size:43px;
+}
+.choice strong{
+ display:block;
+ color:#f4d68f;
+ font-size:20px;
+}
+.choice p{color:#ddd5ed;font-size:14px}
+.enter-text{
+ display:block;
+ color:var(--gold);
+ font-size:10px;
  font-weight:bold;
+ letter-spacing:1px;
+ margin-top:22px;
 }
-.auth{max-width:430px;margin:35px auto}
-.auth h2{text-align:center}
+.info{
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+}
+.auth{
+ max-width:440px;
+ margin:35px auto;
+}
+.auth h2{text-align:center;color:#29213f}
+.back{
+ border:0;
+ background:transparent;
+ color:var(--purple);
+ padding:8px 0;
+}
 input{
- width:100%;padding:14px;margin:8px 0;border-radius:12px;
- border:1px solid #e5e1f2;background:#faf9ff;outline:none;
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border-radius:12px;
+ border:1px solid #ded8ed;
+ background:#faf9ff;
+ outline:none;
+ color:#292440;
 }
 input:focus{border-color:var(--purple)}
-.back{background:transparent;border:0;color:#7768ca;padding:8px 0}
-.info{text-align:center;color:var(--muted);font-size:13px}
-.chat-layout{display:grid;grid-template-columns:270px 1fr;gap:16px}
-.panel{background:#ffffffdf;border:1px solid white;border-radius:20px;padding:20px}
-.chatbox{min-height:470px;display:flex;flex-direction:column}
-.messages{
- height:330px;overflow-y:auto;display:flex;flex-direction:column;
- gap:9px;padding:12px 0;
+.primary{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ margin-top:10px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(110deg,#7652d8,#423a83);
 }
-.msg{padding:11px 14px;border-radius:15px;background:#eeeaff;
- max-width:85%;overflow-wrap:anywhere;font-size:14px}
-.msg.mine{align-self:flex-end;background:#8879ed;color:white}
-.msg small{display:block;font-size:10px;margin-bottom:5px;opacity:.7}
+.secondary{
+ width:100%;
+ padding:14px;
+ border:1px solid #dfbd77;
+ border-radius:12px;
+ margin-top:10px;
+ color:#6653a5;
+ background:#f4efff;
+ font-weight:bold;
+}
+.tabs{
+ display:flex;
+ gap:10px;
+ margin-bottom:15px;
+}
+.tabs button{
+ flex:1;
+ padding:13px;
+ border:1px solid var(--gold);
+ border-radius:12px;
+ background:#fff;
+ color:#6653a5;
+}
+.tabs button.active{
+ background:#49356e;
+ color:white;
+}
+.chat-layout{
+ display:grid;
+ grid-template-columns:270px 1fr;
+ gap:15px;
+}
+.panel{
+ background:#fffdfb;
+ border:1px solid var(--gold);
+ border-radius:20px;
+ padding:18px;
+ min-width:0;
+}
+.chatbox{
+ min-height:480px;
+ display:flex;
+ flex-direction:column;
+}
+.messages{
+ height:340px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ padding:12px 0;
+}
+.msg{
+ max-width:85%;
+ padding:12px;
+ border-radius:15px;
+ background:#eeeaff;
+ overflow-wrap:anywhere;
+ font-size:14px;
+}
+.msg.mine{
+ align-self:flex-end;
+ background:#6551b1;
+ color:white;
+}
+.msg small{
+ display:block;
+ font-size:10px;
+ margin-bottom:5px;
+ opacity:.7;
+}
 .person,.groupitem{
- padding:13px;background:#f0edff;border-radius:12px;
- margin:8px 0;cursor:pointer;
+ padding:13px;
+ background:#f0edff;
+ border-radius:12px;
+ margin:8px 0;
+ cursor:pointer;
+ overflow-wrap:anywhere;
 }
 .person:hover,.groupitem:hover{background:#e3ddff}
-.sendrow{display:flex;gap:8px}
+.sendrow{
+ display:flex;
+ gap:8px;
+ margin-top:auto;
+}
 .sendrow input{flex:1;min-width:0}
-.sendrow button{width:55px;border:0;border-radius:12px;background:#8067e9;color:white}
-.tabs{display:flex;gap:10px;margin-bottom:15px}
-.tabs button{flex:1;border:0;border-radius:12px;padding:13px;background:#fff;color:#7565c9}
-.tabs button.active{background:#8067e9;color:white}
+.sendrow button{
+ width:55px;
+ border:0;
+ border-radius:12px;
+ background:#6551b1;
+ color:white;
+}
 @media(max-width:650px){
  .choices{gap:10px}
- .choice{padding:23px 8px;font-size:15px}
- h1{font-size:28px}
+ .choice{min-height:230px;padding:20px 7px}
+ .choice strong{font-size:16px}
+ .enter-text{font-size:9px}
+ h1{font-size:29px}
  .chat-layout{grid-template-columns:1fr}
- .chatbox{min-height:400px}
  .messages{height:280px}
+ .welcome{padding:35px 13px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">✦ ORBIT<span>.</span></div>
- <div id="headerUser" style="font-size:13px;color:#918ba9">Your space to connect</div>
+ <div id="headerUser" style="color:#dfbd77;font-size:13px"></div>
 </header>
 
 <main class="wrap">
 
-<!-- WELCOME -->
+<!-- HOME -->
 <section id="welcome" class="card welcome">
- <div style="font-size:48px">🌌</div>
+ <div class="royal-symbol">✦</div>
  <h1>Welcome to ORBIT</h1>
- <p class="subtitle">Connect beyond boundaries.<br>Choose your way to communicate.</p>
+ <div class="gold-line"></div>
+ <p class="subtitle">Choose your way to communicate.</p>
+
  <div class="choices">
   <button class="choice" onclick="chooseMode('private')">
-   <span class="emoji">💬</span>Private Chat
-   <p class="subtitle">One-to-one conversations</p>
+   <span class="royal-icon">♛</span>
+   <strong>Private Chat</strong>
+   <p>One-to-one conversations</p>
+   <span class="enter-text">ENTER PRIVATE SPACE →</span>
   </button>
+
   <button class="choice" onclick="chooseMode('group')">
-   <span class="emoji">👥</span>Group Chat
-   <p class="subtitle">Connect together</p>
+   <span class="royal-icon">♕</span>
+   <strong>Group Chat</strong>
+   <p>Connect together</p>
+   <span class="enter-text">ENTER GROUP SPACE →</span>
   </button>
  </div>
- <p class="info">A beautiful space for every conversation ✨</p>
+
+ <p class="info">✧ YOUR WORLD. YOUR CONNECTION. ✧</p>
 </section>
 
 <!-- LOGIN OPTIONS -->
@@ -129,19 +323,19 @@ input:focus{border-color:var(--purple)}
  <button class="back" onclick="goWelcome()">← Back</button>
  <h2 id="authHeading">Continue to ORBIT</h2>
  <p class="info" id="selectedText"></p>
- <button class="primary" id="guestBtn">👤 Continue as Guest</button>
- <button class="secondary" id="googleBtn">🔵 Continue with Google</button>
- <button class="secondary" onclick="showEmail()">📧 Email Login / Register</button>
- <p class="info">Choose an option to continue.</p>
+
+ <button class="primary" id="guestBtn">Continue as Guest</button>
+ <button class="secondary" id="googleBtn">Continue with Google</button>
+ <button class="secondary" onclick="showEmail()">Email Login / Register</button>
 </section>
 
 <!-- EMAIL -->
 <section id="emailPage" class="card auth hidden">
  <button class="back" onclick="showOptions()">← Back</button>
- <h2>Welcome back 💜</h2>
- <input id="name" placeholder="Your name (for new account)">
+ <h2>Welcome Back</h2>
+ <input id="name" placeholder="Your name (for registration)">
  <input id="email" type="email" placeholder="Email address">
- <input id="password" type="password" placeholder="Password">
+ <input id="password" type="password" placeholder="Password (6+ characters)">
  <button class="primary" id="loginBtn">Login</button>
  <button class="secondary" id="registerBtn">Create Account</button>
  <p id="authError" class="info"></p>
@@ -149,18 +343,21 @@ input:focus{border-color:var(--purple)}
 
 <!-- CHAT -->
 <section id="chatPage" class="hidden">
+
  <div class="tabs">
-  <button id="privateTab" onclick="changeMode('private')">💬 Private Chat</button>
-  <button id="groupTab" onclick="changeMode('group')">👥 Group Chat</button>
+  <button id="privateTab" onclick="changeMode('private')">♛ Private Chat</button>
+  <button id="groupTab" onclick="changeMode('group')">♕ Group Chat</button>
  </div>
 
  <section id="privateArea" class="chat-layout">
+
   <aside class="panel">
-   <h3>People 🌸</h3>
+   <h3>People</h3>
    <input id="search" placeholder="Search people">
    <button class="primary" onclick="searchUsers()">Search</button>
    <div id="users"></div>
   </aside>
+
   <section class="panel chatbox">
    <h3 id="privateTitle">Select a person</h3>
    <div class="messages" id="privateMessages"></div>
@@ -169,15 +366,18 @@ input:focus{border-color:var(--purple)}
     <button onclick="sendPrivate()">➤</button>
    </div>
   </section>
+
  </section>
 
  <section id="groupArea" class="chat-layout hidden">
+
   <aside class="panel">
-   <h3>Groups 💜</h3>
+   <h3>My Groups</h3>
    <input id="newGroup" placeholder="New group name">
    <button class="primary" onclick="createGroup()">+ Create Group</button>
    <div id="groups"></div>
   </aside>
+
   <section class="panel chatbox">
    <h3 id="groupTitle">Select a group</h3>
    <div class="messages" id="groupMessages"></div>
@@ -186,23 +386,37 @@ input:focus{border-color:var(--purple)}
     <button onclick="sendGroup()">➤</button>
    </div>
   </section>
+
  </section>
+
  <button class="secondary" onclick="logout()">Logout</button>
 </section>
+
 </main>
 
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,signInAnonymously,signOut,
-GoogleAuthProvider,signInWithPopup}
-from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,collection,query,
-orderBy,limit,getDocs,addDoc,onSnapshot,serverTimestamp}
-from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signInAnonymously,signOut,
+ GoogleAuthProvider,signInWithPopup
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,doc,setDoc,getDoc,collection,query,
+ orderBy,limit,getDocs,addDoc,onSnapshot,
+ where,serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
 
 const firebaseConfig={
- apiKey:"PASTE_YOUR_EXACT_API_KEY",
+ apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
  authDomain:"orbit-92300.firebaseapp.com",
  projectId:"orbit-92300",
  storageBucket:"orbit-92300.firebasestorage.app",
@@ -216,32 +430,37 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 const googleProvider=new GoogleAuthProvider();
 
-let me=null,profile=null,mode="private";
-let selected=null,group=null;
-let stopPrivate=null,stopGroup=null,stopGroups=null;
+let me=null;
+let profile=null;
+let mode="private";
+let selected=null;
+let group=null;
+
+let stopPrivate=null;
+let stopGroup=null;
+let stopGroups=null;
 
 const el=id=>document.getElementById(id);
-const show=id=>{
- ["welcome","authOptions","emailPage","chatPage"].forEach(x=>el(x).classList.add("hidden"));
+
+function show(id){
+ ["welcome","authOptions","emailPage","chatPage"]
+ .forEach(x=>el(x).classList.add("hidden"));
  el(id).classList.remove("hidden");
-};
+}
 
 window.chooseMode=m=>{
  mode=m;
- el("authHeading").textContent=m==="private"?"💬 Private Chat":"👥 Group Chat";
- el("selectedText").textContent="You selected "+(m==="private"?"Private Chat":"Group Chat");
+ el("authHeading").textContent=
+ m==="private"?"♛ Private Chat":"♕ Group Chat";
+ el("selectedText").textContent=
+ "You selected "+(m==="private"?"Private Chat":"Group Chat");
  show("authOptions");
 };
+
 window.goWelcome=()=>show("welcome");
 window.showOptions=()=>show("authOptions");
 window.showEmail=()=>show("emailPage");
 
-function openApp(){
- show("chatPage");
- el("headerUser").textContent="Hi, "+profile.name+" ✨";
- changeMode(mode);
- loadGroups();
-}
 window.changeMode=m=>{
  mode=m;
  el("privateArea").classList.toggle("hidden",m!=="private");
@@ -250,167 +469,318 @@ window.changeMode=m=>{
  el("groupTab").classList.toggle("active",m==="group");
 };
 
+function openApp(){
+ show("chatPage");
+ el("headerUser").textContent="✦ "+profile.name;
+ changeMode(mode);
+ loadGroups();
+}
+
+/* AUTHENTICATION */
+
 el("guestBtn").onclick=async()=>{
  try{
   await signInAnonymously(auth);
  }catch(e){alert(e.message)}
 };
+
 el("googleBtn").onclick=async()=>{
  try{
   await signInWithPopup(auth,googleProvider);
  }catch(e){alert(e.message)}
 };
+
 el("loginBtn").onclick=async()=>{
  try{
-  await signInWithEmailAndPassword(auth,el("email").value.trim(),el("password").value);
- }catch(e){el("authError").textContent=e.message}
+  await signInWithEmailAndPassword(
+   auth,
+   el("email").value.trim(),
+   el("password").value
+  );
+ }catch(e){
+  el("authError").textContent=e.message;
+ }
 };
+
 el("registerBtn").onclick=async()=>{
  try{
   const name=el("name").value.trim();
+  const email=el("email").value.trim();
+  const password=el("password").value;
+
   if(!name)throw Error("Enter your name");
-  const r=await createUserWithEmailAndPassword(auth,el("email").value.trim(),el("password").value);
-  await setDoc(doc(db,"users",r.user.uid),{
-   uid:r.user.uid,name,email:r.user.email
+
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await setDoc(doc(db,"users",result.user.uid),{
+   uid:result.user.uid,
+   name,
+   email
   });
- }catch(e){el("authError").textContent=e.message}
+
+ }catch(e){
+  el("authError").textContent=e.message;
+ }
 };
+
+/* USER SESSION */
 
 onAuthStateChanged(auth,async user=>{
  me=user;
- if(!user)return;
+
+ if(!user){
+  profile=null;
+  el("headerUser").textContent="";
+  show("welcome");
+  return;
+ }
+
  try{
   const ref=doc(db,"users",user.uid);
   const snap=await getDoc(ref);
-  if(snap.exists())profile=snap.data();
-  else{
+
+  if(snap.exists()){
+   profile=snap.data();
+  }else{
    profile={
     uid:user.uid,
-    name:user.displayName||(user.isAnonymous?"Guest":user.email||"User"),
+    name:user.displayName||
+      (user.isAnonymous?"Guest":user.email||"User"),
     email:user.email||""
    };
-   if(!user.isAnonymous)await setDoc(ref,profile);
+   await setDoc(ref,profile);
   }
+
   openApp();
- }catch(e){alert("Profile error: "+e.message)}
+
+ }catch(e){
+  alert("Profile error: "+e.message);
+ }
 });
 
+/* PRIVATE USER SEARCH */
+
 window.searchUsers=async()=>{
- if(me.isAnonymous)return alert("Register or Google Login to find users.");
+ if(!me)return;
+
  const term=el("search").value.trim().toLowerCase();
- el("users").innerHTML="Searching...";
+
+ el("users").textContent="Searching...";
+
  try{
-  const snap=await getDocs(query(collection(db,"users"),orderBy("name"),limit(100)));
+  const snap=await getDocs(
+   query(collection(db,"users"),orderBy("name"),limit(100))
+  );
+
   el("users").innerHTML="";
+
   snap.forEach(d=>{
    const u=d.data();
-   if(u.uid!==me.uid&&u.name?.toLowerCase().includes(term)){
+
+   if(u.uid!==me.uid &&
+      u.name?.toLowerCase().includes(term)){
+
     const item=document.createElement("div");
     item.className="person";
-    item.textContent="👤 "+u.name;
+    item.textContent="♙ "+u.name;
     item.onclick=()=>openPrivate(u);
+
     el("users").appendChild(item);
    }
   });
- }catch(e){el("users").textContent=e.message}
+
+  if(!el("users").children.length){
+   el("users").textContent="No users found.";
+  }
+
+ }catch(e){
+  el("users").textContent=e.message;
+ }
 };
 
+/* PRIVATE CHAT */
+
 function openPrivate(u){
- if(me.isAnonymous)return alert("Guest chat is not enabled. Please sign in.");
+ if(me.isAnonymous){
+  alert("Please use Google or Email login for private chat.");
+  return;
+ }
+
  selected=u;
- el("privateTitle").textContent="💬 "+u.name;
+ el("privateTitle").textContent="♛ "+u.name;
+
  if(stopPrivate)stopPrivate();
+
  const room=[me.uid,u.uid].sort().join("_");
- stopPrivate=onSnapshot(query(collection(db,"privateChats",room,"messages"),orderBy("createdAt")),snap=>{
-  el("privateMessages").innerHTML="";
-  snap.forEach(d=>renderMessage(el("privateMessages"),d.data()));
- });
+
+ stopPrivate=onSnapshot(
+  query(
+   collection(db,"privateChats",room,"messages"),
+   orderBy("createdAt")
+  ),
+  snap=>{
+   el("privateMessages").innerHTML="";
+   snap.forEach(d=>renderMessage(
+    el("privateMessages"),d.data()
+   ));
+  },
+  e=>alert("Chat error: "+e.message)
+ );
 }
+
 function renderMessage(parent,m){
  const div=document.createElement("div");
  div.className="msg"+(m.senderId===me.uid?" mine":"");
+
  const small=document.createElement("small");
  small.textContent=m.senderName||"User";
- const text=document.createElement("span");
- text.textContent=m.text||"";
- div.append(small,text);
+
+ const content=document.createElement("span");
+ content.textContent=m.text||"";
+
+ div.append(small,content);
  parent.appendChild(div);
  parent.scrollTop=parent.scrollHeight;
 }
+
 window.sendPrivate=async()=>{
  if(!selected)return alert("Select a person first.");
+
  const text=el("privateInput").value.trim();
  if(!text)return;
+
  const room=[me.uid,selected.uid].sort().join("_");
+
  try{
-  await addDoc(collection(db,"privateChats",room,"messages"),{
-   senderId:me.uid,senderName:profile.name,
-   text:text.slice(0,2000),createdAt:serverTimestamp()
-  });
+  await addDoc(
+   collection(db,"privateChats",room,"messages"),
+   {
+    senderId:me.uid,
+    senderName:profile.name,
+    text:text.slice(0,2000),
+    createdAt:serverTimestamp()
+   }
+  );
+
   el("privateInput").value="";
- }catch(e){alert(e.message)}
+
+ }catch(e){
+  alert(e.message);
+ }
 };
+
+/* GROUP CHAT */
+
 function loadGroups(){
- if(me.isAnonymous)return;
  if(stopGroups)stopGroups();
- stopGroups=onSnapshot(query(collection(db,"groups"),orderBy("createdAt","desc")),snap=>{
-  el("groups").innerHTML="";
-  snap.forEach(d=>{
-   const g={id:d.id,...d.data()};
-   const item=document.createElement("div");
-   item.className="groupitem";
-   item.textContent="👥 "+g.name;
-   item.onclick=()=>openGroup(g);
-   el("groups").appendChild(item);
-  });
- });
+
+ stopGroups=onSnapshot(
+  query(
+   collection(db,"groups"),
+   where("members","array-contains",me.uid)
+  ),
+  snap=>{
+   el("groups").innerHTML="";
+
+   snap.forEach(d=>{
+    const g={id:d.id,...d.data()};
+
+    const item=document.createElement("div");
+    item.className="groupitem";
+    item.textContent="♕ "+g.name;
+    item.onclick=()=>openGroup(g);
+
+    el("groups").appendChild(item);
+   });
+  },
+  e=>alert("Group error: "+e.message)
+ );
 }
+
 window.createGroup=async()=>{
- if(me.isAnonymous)return alert("Sign in to create a group.");
+ if(me.isAnonymous){
+  alert("Please sign in with Google or Email to create a group.");
+  return;
+ }
+
  const name=el("newGroup").value.trim();
- if(!name)return;
+ if(!name)return alert("Enter group name.");
+
  try{
   await addDoc(collection(db,"groups"),{
-   name:name.slice(0,50),createdBy:me.uid,
-   members:[me.uid],createdAt:serverTimestamp()
+   name:name.slice(0,50),
+   createdBy:me.uid,
+   members:[me.uid],
+   createdAt:serverTimestamp()
   });
+
   el("newGroup").value="";
- }catch(e){alert(e.message)}
+
+ }catch(e){
+  alert(e.message);
+ }
 };
-async function openGroup(g){
+
+function openGroup(g){
  group=g;
- el("groupTitle").textContent="👥 "+g.name;
+ el("groupTitle").textContent="♕ "+g.name;
+
  if(stopGroup)stopGroup();
- stopGroup=onSnapshot(query(collection(db,"groups",g.id,"messages"),orderBy("createdAt")),snap=>{
-  el("groupMessages").innerHTML="";
-  snap.forEach(d=>renderMessage(el("groupMessages"),d.data()));
- });
- try{
-  if(!g.members?.includes(me.uid)){
-   await setDoc(doc(db,"groups",g.id),{
-    members:[...(g.members||[]),me.uid]
-   },{merge:true});
-  }
- }catch(e){alert(e.message)}
+
+ stopGroup=onSnapshot(
+  query(
+   collection(db,"groups",g.id,"messages"),
+   orderBy("createdAt")
+  ),
+  snap=>{
+   el("groupMessages").innerHTML="";
+   snap.forEach(d=>renderMessage(
+    el("groupMessages"),d.data()
+   ));
+  },
+  e=>alert("Group chat error: "+e.message)
+ );
 }
+
 window.sendGroup=async()=>{
  if(!group)return alert("Select a group first.");
+
  const text=el("groupInput").value.trim();
  if(!text)return;
+
  try{
-  await addDoc(collection(db,"groups",group.id,"messages"),{
-   senderId:me.uid,senderName:profile.name,
-   text:text.slice(0,2000),createdAt:serverTimestamp()
-  });
+  await addDoc(
+   collection(db,"groups",group.id,"messages"),
+   {
+    senderId:me.uid,
+    senderName:profile.name,
+    text:text.slice(0,2000),
+    createdAt:serverTimestamp()
+   }
+  );
+
   el("groupInput").value="";
- }catch(e){alert(e.message)}
+
+ }catch(e){
+  alert(e.message);
+ }
 };
+
+/* LOGOUT */
+
 window.logout=async()=>{
  if(stopPrivate)stopPrivate();
  if(stopGroup)stopGroup();
  if(stopGroups)stopGroups();
+
+ selected=null;
+ group=null;
+
  await signOut(auth);
 };
+
 </script>
 </body>
 </html>
