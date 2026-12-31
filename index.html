@@ -209,13 +209,15 @@ footer{text-align:center;padding:20px;color:#aebbd3}
 
 // Replace these values with your Firebase project details.
 
+
 const firebaseConfig = {
- apiKey: "YOUR_API_KEY",
- authDomain: "YOUR_PROJECT.firebaseapp.com",
- projectId: "YOUR_PROJECT_ID",
- storageBucket: "YOUR_PROJECT.firebasestorage.app",
- messagingSenderId: "YOUR_SENDER_ID",
- appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
+  authDomain: "orbit-92300.firebaseapp.com",
+  projectId: "orbit-92300",
+  storageBucket: "orbit-92300.firebasestorage.app",
+  messagingSenderId: "767169788195",
+  appId: "1:767169788195:web:ce579905e101e651127496",
+  measurementId: "G-XE8N1NYPYQ"
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -223,6 +225,7 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 const storage = firebase.storage();
+
 
 let currentUser = null;
 let currentRoom = null;
