@@ -3,260 +3,230 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ORBIT - Connect Beyond</title>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 :root{
- --navy:#10294d;--blue:#1c4777;--gold:#e5b957;
- --bg:#eef3fa;--white:#fff;--muted:#718096;
+ --navy:#071a35;--blue:#2585dc;--gold:#e8bd61;
+ --pink:#e85b9b;--bg:#f1f5fb;--white:#fff;
+ --muted:#8492a5;--border:#dfe6ef;
 }
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--navy)}
-button,input{font:inherit}
-button{cursor:pointer;border:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17243a}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
-header{
- background:var(--navy);color:white;padding:15px 20px;
- display:flex;align-items:center;justify-content:space-between;
- position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002
+#home{
+ min-height:100vh;background:linear-gradient(135deg,#061326,#173b68);
+ display:flex;justify-content:center;align-items:center;padding:20px
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:4px}
-.gold{color:var(--gold)}
-.container{max-width:1000px;margin:25px auto;padding:15px}
-.panel{
- background:white;padding:22px;border-radius:18px;
- box-shadow:0 6px 24px #10294d0c;margin-bottom:18px
+.auth-card{
+ width:100%;max-width:420px;background:white;border-radius:22px;
+ padding:28px;box-shadow:0 15px 45px #0004
 }
-h2{margin-bottom:14px}
-h3{margin-bottom:8px}
-p{line-height:1.5}
-input{
- width:100%;padding:13px;margin:7px 0;
- border:1px solid #d6dfeb;border-radius:10px;outline:none
+.logo{
+ width:68px;height:68px;border:3px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold);font-size:34px;margin:auto
 }
-input:focus{border-color:var(--blue)}
+.brand{text-align:center;margin:14px 0 24px}
+.brand h1{color:var(--navy);letter-spacing:5px;margin:0}
+.brand p{color:var(--muted);font-size:12px;letter-spacing:2px}
+.field{
+ width:100%;padding:13px;border:1px solid #d4dce8;
+ border-radius:10px;margin:7px 0 13px;background:white
+}
 .btn{
- background:var(--navy);color:white;padding:12px 17px;
- border-radius:10px;margin:4px;font-weight:600
+ width:100%;padding:13px;border:0;border-radius:10px;
+ margin:5px 0;font-weight:bold
 }
-.btn.goldbtn{background:var(--gold);color:var(--navy)}
-.btn.light{background:#e8eef7;color:var(--navy)}
-.btn.danger{background:#ad3441;color:white}
-.full{width:100%}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.outline{background:white;color:var(--navy);border:1px solid #cbd5e1}
+.small{width:auto;padding:8px 12px;font-size:12px}
 .center{text-align:center}
-.small{font-size:13px;color:var(--muted);margin-top:7px}
-.auth{max-width:430px;margin:45px auto;padding:30px}
-.auth .logo{font-size:43px;margin-bottom:12px;color:var(--navy)}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:14px
+.muted{font-size:13px;color:var(--muted)}
+#app{min-height:100vh}
+.topbar{
+ height:72px;background:var(--navy);color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;position:sticky;top:0;z-index:10
 }
-.room,.friend,.member{
- background:#f2f5fa;border:1px solid #e0e7f0;
- padding:18px;border-radius:15px;cursor:pointer;
- transition:.2s
+.topbrand{font-size:27px;font-weight:bold;letter-spacing:4px;color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions button{
+ border:0;border-radius:10px;padding:11px 14px;
+ background:#193b66;color:white
 }
-.room:hover,.friend:hover{transform:translateY(-3px);border-color:var(--gold)}
-.top-actions{display:flex;align-items:center;gap:12px}
-.bell{position:relative;background:transparent;color:white;font-size:24px}
-.count{
- position:absolute;top:-8px;right:-10px;background:#e04450;
- border-radius:20px;padding:3px 6px;font-size:11px
+#badge{background:#d94a4a;padding:2px 6px;border-radius:20px;font-size:11px}
+.layout{display:flex;max-width:1250px;margin:auto;min-height:calc(100vh - 72px)}
+.sidebar{
+ width:225px;background:white;border-right:1px solid var(--border);
+ padding:18px 12px
 }
-#notificationBox{
- position:absolute;right:10px;top:62px;width:min(350px,94vw);
- background:white;color:var(--navy);padding:15px;
- border-radius:13px;box-shadow:0 5px 25px #0003;
- max-height:400px;overflow:auto
+.nav{
+ display:block;width:100%;padding:14px;border:0;border-radius:10px;
+ text-align:left;background:white;color:#26374e;margin-bottom:7px
 }
-.note{padding:12px;border-bottom:1px solid #e5eaf1;cursor:pointer}
-.note:hover{background:#f1f5fa}
-.chat-layout{height:calc(100dvh - 70px);display:flex;flex-direction:column}
-.chat-head{
- background:var(--navy);color:white;padding:14px;
- display:flex;justify-content:space-between;align-items:center
+.nav:hover,.nav.active{background:#eaf0f8;color:var(--navy);font-weight:bold}
+.content{flex:1;min-width:0;padding:25px}
+.heading{color:var(--navy);font-size:26px;margin:0 0 8px}
+.subheading{color:var(--muted);margin:0 0 23px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{
+ background:white;border:1px solid var(--border);border-radius:18px;
+ padding:22px;box-shadow:0 3px 12px #102b5008
 }
-.messages{
- flex:1;overflow-y:auto;padding:15px;background:#edf2f9;
- display:flex;flex-direction:column;gap:10px
+.action-card{cursor:pointer;transition:.2s}
+.action-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.big-card{min-height:245px;display:flex;flex-direction:column;justify-content:center;padding:28px}
+.big-card .action-icon{font-size:43px}
+.big-card h3{font-size:24px;color:var(--navy);margin:12px 0}
+.big-card p{color:var(--muted);line-height:1.5}
+.open-label{color:#a67c25;font-weight:bold;margin-top:15px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:white;border:1px solid var(--border);border-radius:12px;padding:12px
 }
+.user-row{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+ width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+ background:#eaf0f8;color:var(--blue);font-weight:bold;flex-shrink:0
+}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.room{
+ background:white;border:1px solid var(--border);border-radius:12px;
+ padding:17px;text-align:left;color:var(--navy);font-weight:bold
+}
+.room:hover{border-color:var(--gold);background:#fffdf7}
+.chatbox{
+ height:68vh;min-height:390px;background:white;border:1px solid var(--border);
+ border-radius:15px;display:flex;flex-direction:column;overflow:hidden
+}
+.chathead{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:13px 15px;background:#f8fafd;border-bottom:1px solid var(--border)
+}
+.messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 .bubble{
- max-width:82%;padding:11px 14px;border-radius:15px;
- background:white;align-self:flex-start;overflow-wrap:anywhere
+ max-width:82%;align-self:flex-start;background:#eaf0f8;
+ padding:11px 13px;border-radius:13px;overflow-wrap:anywhere
 }
-.mine{align-self:flex-end;background:#dce9fb}
-.bubble img{max-width:220px;width:100%;border-radius:10px;margin-top:6px}
-.sender{font-size:12px;font-weight:bold;color:#a77a21;margin-bottom:4px}
-.chat-input{
- display:flex;gap:7px;padding:10px;background:white;align-items:center
+.bubble.mine{align-self:flex-end;background:#173b68;color:white}
+.bubble img{display:block;max-width:220px;max-height:240px;border-radius:9px;margin-top:7px}
+.bubble small{display:block;font-size:10px;opacity:.7;margin-top:6px}
+.sendbar{
+ display:flex;align-items:center;gap:7px;padding:10px;
+ border-top:1px solid var(--border)
 }
-.chat-input input{margin:0;min-width:0}
-.chat-input label{cursor:pointer;font-size:22px}
-.member-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.member{padding:10px;font-size:13px}
-.status{color:#218b5b;font-size:12px}
-@media(max-width:550px){
- .container{padding:10px}
- .panel{padding:16px}
- .auth{margin:30px auto}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .room{padding:13px 9px;min-height:105px}
- .room h3{font-size:15px}
- .chat-input{gap:4px}
- .chat-input .btn{padding:10px}
+.sendbar input[type=text]{flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:9px}
+.sendbar button{background:var(--navy);color:white;border:0;border-radius:9px;padding:12px}
+.sendbar label{display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;padding:11px;cursor:pointer}
+.delete-message,.friend-request-btn{
+ display:block;margin-top:8px;border:0;border-radius:7px;
+ padding:6px 9px;font-size:11px;cursor:pointer
+}
+.delete-message{background:#fce8e8;color:#b42318}
+.friend-request-btn{background:#fff5dc;color:#173b68;border:1px solid #e8bd61}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.profile-photo{
+ width:115px;height:115px;border-radius:50%;object-fit:cover;
+ border:4px solid var(--gold);background:#eaf0f8
+}
+@media(max-width:700px){
+ .layout{display:block}
+ .sidebar{width:100%;display:flex;overflow-x:auto;padding:8px;border-bottom:1px solid var(--border)}
+ .nav{width:auto;white-space:nowrap;margin:0 3px;padding:11px}
+ .content{padding:15px}
+ .cards{grid-template-columns:1fr;gap:14px}
+ .big-card{min-height:190px}
+ .topbar{padding:0 12px}
+ .topbrand{font-size:21px}
+ .chatbox{height:70vh}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">ORBIT<span class="gold">.</span></div>
- <div class="top-actions">
-  <button id="bellBtn" class="bell hidden" onclick="toggleNotifications()">
-   🔔<span id="notificationCount" class="count hidden">0</span>
-  </button>
-  <button id="logoutBtn" class="btn light hidden" onclick="logout()">Logout</button>
- </div>
- <div id="notificationBox" class="hidden"></div>
-</header>
+<section id="home">
+ <div class="auth-card">
+  <div class="logo">◎</div>
+  <div class="brand"><h1>ORBIT</h1><p>CONNECT BEYOND</p></div>
 
-<!-- HOME -->
-<section id="home" class="container">
- <div class="panel auth center">
-  <div class="logo">ORBIT<span class="gold">.</span></div>
-  <p>Connect Beyond Boundaries</p>
-  <br>
-  <button class="btn full" onclick="showGuestForm()">Continue as Guest</button>
-  <button class="btn goldbtn full" onclick="showAuth('register')">Create Account</button>
-  <button class="btn full" onclick="googleLogin()">Continue with Google</button>
-  <button class="btn light full" onclick="showAuth('login')">Login</button>
-  <p class="small">Create an account to use friend requests and private messaging.</p>
- </div>
-</section>
-
-<!-- GUEST NAME -->
-<section id="guestPage" class="container hidden">
- <div class="panel auth">
-  <h2>Welcome to ORBIT</h2>
-  <p>Enter your display name to continue as guest.</p>
-  <input id="guestName" placeholder="Your name" maxlength="40">
-  <button class="btn goldbtn full" onclick="guestLogin()">Continue</button>
-  <button class="btn light full" onclick="showHome()">Back</button>
- </div>
-</section>
-
-<!-- AUTH -->
-<section id="authSection" class="container hidden">
- <div class="panel auth">
-  <h2 id="authTitle">Login</h2>
-  <input id="nameInput" placeholder="Your name" class="hidden" maxlength="40">
-  <input id="emailInput" type="email" placeholder="Email address">
-  <input id="passwordInput" type="password" placeholder="Password">
-  <button class="btn light full" onclick="togglePassword()">Show / Hide Password</button>
-  <button class="btn goldbtn full" onclick="submitAuth()">Continue</button>
-  <button class="btn light full" onclick="showHome()">Back</button>
-  <p id="authError" class="small"></p>
- </div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="container hidden">
- <div class="panel" style="background:linear-gradient(120deg,#10294d,#1c4777);color:white;padding:28px">
-  <h2 style="color:white">Welcome to ORBIT</h2>
-  <p id="welcomeName" style="color:#e5b957"></p>
- </div>
- <div class="grid">
-  <div class="room" onclick="showPage('privatePage');loadFriends()">
-   <h3>💬 Private Chat</h3>
-   <p class="small">One-to-one with friends</p>
+  <div id="authOptions">
+   <button class="btn gold" onclick="showAuth('guestForm')">Continue as Guest</button>
+   <button class="btn primary" onclick="showAuth('registerForm')">Create Account</button>
+   <button class="btn outline" onclick="googleLogin()">Continue with Google</button>
+   <button class="btn outline" onclick="showAuth('loginForm')">Login</button>
   </div>
-  <div class="room" onclick="showPage('groupPage')">
-   <h3>🌍 Group Chat</h3>
-   <p class="small">Explore all state rooms</p>
+
+  <div id="guestForm" class="hidden">
+   <h3>Guest Account</h3>
+   <input id="guestName" class="field" placeholder="Enter your name" maxlength="30">
+   <label>Gender</label>
+   <select id="guestGender" class="field">
+    <option value="">Select Gender</option>
+    <option value="boy">Boy</option>
+    <option value="girl">Girl</option>
+   </select>
+   <button class="btn primary" onclick="guestLogin()">Continue</button>
+   <button class="btn outline" onclick="showAuth('authOptions')">Back</button>
   </div>
-  <div class="room" onclick="showPage('friendsPage');loadFriends()">
-   <h3>👥 My Friends</h3>
-   <p class="small">Your accepted friends</p>
+
+  <div id="registerForm" class="hidden">
+   <h3>Create Account</h3>
+   <input id="regName" class="field" placeholder="Your name" maxlength="30">
+   <label>Gender</label>
+   <select id="regGender" class="field">
+    <option value="">Select Gender</option>
+    <option value="boy">Boy</option>
+    <option value="girl">Girl</option>
+   </select>
+   <input id="regEmail" class="field" type="email" placeholder="Email">
+   <input id="regPassword" class="field" type="password" placeholder="Password (6+ characters)">
+   <button class="btn primary" onclick="register()">Register</button>
+   <button class="btn outline" onclick="showAuth('authOptions')">Back</button>
   </div>
-  <div class="room" onclick="showPage('requestsPage');loadRequests()">
-   <h3>📩 Friend Requests</h3>
-   <p class="small">Incoming requests</p>
+
+  <div id="loginForm" class="hidden">
+   <h3>Welcome Back</h3>
+   <input id="loginEmail" class="field" type="email" placeholder="Email">
+   <input id="loginPassword" class="field" type="password" placeholder="Password">
+   <button class="btn primary" onclick="login()">Login</button>
+   <button class="btn outline" onclick="showAuth('authOptions')">Back</button>
   </div>
+  <p id="authMessage" class="muted center"></p>
  </div>
 </section>
 
-<!-- PRIVATE -->
-<section id="privatePage" class="container hidden">
- <button class="btn light" onclick="showPage('dashboard')">← Back</button>
- <div class="panel">
-  <h2>Private Chat</h2>
-  <p class="small">Chat only with accepted friends.</p>
-  <button class="btn goldbtn" onclick="randomFriend()">Find an online friend</button>
-  <div id="privateFriends" class="grid"></div>
- </div>
-</section>
-
-<!-- FRIENDS -->
-<section id="friendsPage" class="container hidden">
- <button class="btn light" onclick="showPage('dashboard')">← Back</button>
- <div class="panel">
-  <h2>My Friends</h2>
-  <div id="friendsList"></div>
- </div>
-</section>
-
-<!-- REQUESTS -->
-<section id="requestsPage" class="container hidden">
- <button class="btn light" onclick="showPage('dashboard')">← Back</button>
- <div class="panel">
-  <h2>Friend Requests</h2>
-  <div id="requestsList"></div>
- </div>
-</section>
-
-<!-- STATES -->
-<section id="groupPage" class="container hidden">
- <button class="btn light" onclick="showPage('dashboard')">← Back</button>
- <div class="panel">
-  <h2>Choose Your State Room</h2>
-  <div id="stateRooms" class="grid"></div>
- </div>
-</section>
-
-<!-- CHAT -->
-<section id="chatSection" class="hidden">
- <div class="chat-layout">
-  <div class="chat-head">
-   <div>
-    <b id="chatTitle">Chat Room</b>
-    <div id="chatSubtitle" class="small" style="color:#dbe6f5"></div>
-   </div>
-   <button class="btn light" onclick="closeChat()">Back</button>
+<section id="app" class="hidden">
+ <header class="topbar">
+  <div class="topbrand">◎ ORBIT</div>
+  <div class="top-actions">
+   <button onclick="showPage('notifications')">🔔 <span id="badge">0</span></button>
+   <button onclick="logout()">Logout</button>
   </div>
-  <div id="memberArea" class="panel hidden">
-   <b>Online members</b>
-   <div id="memberList" class="member-list"></div>
-  </div>
-  <div id="messages" class="messages"></div>
-  <div class="chat-input">
-   <input id="chatInput" placeholder="Type a message..." maxlength="2000">
-   <label title="Gallery">📎
-    <input id="photoInput" type="file" accept="image/*" hidden onchange="sendPhoto(this)">
-   </label>
-   <label title="Camera">📷
-    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden onchange="sendPhoto(this)">
-   </label>
-   <button class="btn goldbtn" onclick="sendMessage()">Send</button>
-  </div>
+ </header>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <button class="nav active" data-page="dashboard" onclick="showPage('dashboard')">⌂ Home</button>
+   <button class="nav" data-page="private" onclick="showPage('private')">💬 Private Chat</button>
+   <button class="nav" data-page="groups" onclick="showPage('groups')">🌍 Group Chat</button>
+   <button class="nav" data-page="profile" onclick="showPage('profile')">👤 My Profile</button>
+   <button class="nav" data-page="notifications" onclick="showPage('notifications')">🔔 Notifications</button>
+  </aside>
+  <main class="content" id="page"></main>
  </div>
 </section>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
 <script>
 const firebaseConfig={
@@ -275,439 +245,413 @@ const db=firebase.firestore();
 const storage=firebase.storage();
 
 let currentUser=null,currentProfile=null;
-let currentType="",currentRoom="";
-let messageListener=null,notificationListener=null;
-let friendsCache=[],currentAuthMode="login";
+let chatListener=null,notificationListener=null;
+let activeChat=null,activeType=null,activeRoomName="";
+let currentRoomMemberRef=null;
 
 const states=[
-["andhra-pradesh","Andhra Pradesh"],["arunachal-pradesh","Arunachal Pradesh"],
-["assam","Assam"],["bihar","Bihar"],["chhattisgarh","Chhattisgarh"],
-["goa","Goa"],["gujarat","Gujarat"],["haryana","Haryana"],
-["himachal-pradesh","Himachal Pradesh"],["jharkhand","Jharkhand"],
-["karnataka","Karnataka"],["kerala","Kerala"],["madhya-pradesh","Madhya Pradesh"],
-["maharashtra","Maharashtra"],["manipur","Manipur"],["meghalaya","Meghalaya"],
-["mizoram","Mizoram"],["nagaland","Nagaland"],["odisha","Odisha"],
-["punjab","Punjab"],["rajasthan","Rajasthan"],["sikkim","Sikkim"],
-["tamil-nadu","Tamil Nadu"],["telangana","Telangana"],["tripura","Tripura"],
-["uttar-pradesh","Uttar Pradesh"],["uttarakhand","Uttarakhand"],
-["west-bengal","West Bengal"],["andaman","Andaman and Nicobar Islands"],
-["chandigarh","Chandigarh"],["dadra","Dadra and Nagar Haveli and Daman and Diu"],
-["delhi","Delhi"],["jammu-kashmir","Jammu and Kashmir"],["ladakh","Ladakh"],
-["lakshadweep","Lakshadweep"],["puducherry","Puducherry"]
+"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh",
+"Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka",
+"Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram",
+"Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
+"Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal",
+"Andaman and Nicobar Islands","Chandigarh",
+"Dadra and Nagar Haveli and Daman and Diu","Delhi",
+"Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
 ];
 
-function hideAll(){
- ["home","guestPage","authSection","dashboard","privatePage",
- "groupPage","friendsPage","requestsPage","chatSection"].forEach(id=>
- document.getElementById(id).classList.add("hidden"));
+function el(id){return document.getElementById(id)}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function showPage(id){hideAll();document.getElementById(id).classList.remove("hidden")}
-function showHome(){showPage("home")}
-function showGuestForm(){showPage("guestPage")}
-function showAuth(mode){
- currentAuthMode=mode;showPage("authSection");
- document.getElementById("authTitle").textContent=
- mode==="register"?"Create Account":"Login";
- document.getElementById("nameInput").classList.toggle("hidden",mode!=="register");
- document.getElementById("authError").textContent="";
+function genderColor(gender){
+ return gender==="girl"?"#e85b9b":"#2585dc";
 }
-function togglePassword(){
- const p=document.getElementById("passwordInput");
- p.type=p.type==="password"?"text":"password";
+function showAuth(id){
+ ["authOptions","guestForm","registerForm","loginForm"].forEach(x=>el(x).classList.add("hidden"));
+ el(id).classList.remove("hidden");
+ el("authMessage").textContent="";
 }
+function authMsg(t){el("authMessage").textContent=t}
 
-async function ensureProfile(user,name){
- const profile={
-  uid:user.uid,
-  name:name||user.displayName||"ORBIT User",
-  email:user.email||"",
-  isGuest:user.isAnonymous,
-  createdAt:firebase.firestore.FieldValue.serverTimestamp()
- };
- await db.collection("users").doc(user.uid).set(profile,{merge:true});
- return profile;
+async function saveNewProfile(user,name,gender,isGuest){
+ await db.collection("users").doc(user.uid).set({
+  uid:user.uid,name:name,gender:gender,
+  email:user.email||"",photoURL:user.photoURL||"",
+  nameColor:genderColor(gender),isGuest:!!isGuest,
+  createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+  lastSeen:firebase.firestore.FieldValue.serverTimestamp()
+ },{merge:true});
 }
 
 async function guestLogin(){
- const name=document.getElementById("guestName").value.trim();
- if(!name){alert("Please enter your name.");return}
- if(!currentUser){
-  try{
-   const result=await auth.signInAnonymously();
-   await result.user.updateProfile({displayName:name});
-   await ensureProfile(result.user,name);
-  }catch(e){alert(e.message)}
- }else if(currentUser.isAnonymous){
-  try{
-   await currentUser.updateProfile({displayName:name});
-   await ensureProfile(currentUser,name);
-   openDashboard(currentUser);
-  }catch(e){alert(e.message)}
- }
+ const name=el("guestName").value.trim();
+ const gender=el("guestGender").value;
+ if(name.length<2)return authMsg("Enter a name with at least 2 characters.");
+ if(!gender)return authMsg("Select your gender.");
+ try{
+  const r=await auth.signInAnonymously();
+  await saveNewProfile(r.user,name,gender,true);
+  await openApp(r.user);
+ }catch(e){authMsg(e.message)}
 }
 
-async function submitAuth(){
- const email=document.getElementById("emailInput").value.trim();
- const password=document.getElementById("passwordInput").value;
- const name=document.getElementById("nameInput").value.trim();
- const error=document.getElementById("authError");
+async function register(){
+ const name=el("regName").value.trim();
+ const gender=el("regGender").value;
+ const email=el("regEmail").value.trim();
+ const pass=el("regPassword").value;
+ if(name.length<2)return authMsg("Enter your name.");
+ if(!gender)return authMsg("Select your gender.");
  try{
-  if(!email||!password)throw Error("Enter email and password.");
-  if(currentAuthMode==="register"){
-   if(!name)throw Error("Enter your name.");
-   const result=await auth.createUserWithEmailAndPassword(email,password);
-   await result.user.updateProfile({displayName:name});
-   await ensureProfile(result.user,name);
-  }else{
-   await auth.signInWithEmailAndPassword(email,password);
-  }
- }catch(e){error.textContent=e.message}
+  const r=await auth.createUserWithEmailAndPassword(email,pass);
+  await r.user.updateProfile({displayName:name});
+  await saveNewProfile(r.user,name,gender,false);
+  await openApp(r.user);
+ }catch(e){authMsg(e.message)}
+}
+
+async function login(){
+ try{
+  const r=await auth.signInWithEmailAndPassword(
+   el("loginEmail").value.trim(),el("loginPassword").value
+  );
+  await openApp(r.user);
+ }catch(e){authMsg(e.message)}
 }
 
 async function googleLogin(){
  try{
-  const provider=new firebase.auth.GoogleAuthProvider();
-  const result=await auth.signInWithPopup(provider);
-  await ensureProfile(result.user,result.user.displayName);
- }catch(e){alert("Google login: "+e.message)}
+  const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  const ref=db.collection("users").doc(r.user.uid);
+  const d=await ref.get();
+  if(!d.exists){
+   sessionStorage.setItem("orbitGoogleNew","yes");
+   currentUser=r.user;
+   el("home").classList.remove("hidden");
+   showGoogleGender(r.user);
+   return;
+  }
+  await openApp(r.user);
+ }catch(e){authMsg(e.message)}
 }
 
-async function logout(){
+function showGoogleGender(user){
+ const card=document.querySelector(".auth-card");
+ card.innerHTML=`
+ <div class="logo">◎</div>
+ <div class="brand"><h1>ORBIT</h1><p>CONNECT BEYOND</p></div>
+ <h3>Complete your profile</h3>
+ <input id="googleName" class="field" maxlength="30"
+ value="${safe(user.displayName||"")}" placeholder="Your name">
+ <select id="googleGender" class="field">
+  <option value="">Select Gender</option>
+  <option value="boy">Boy</option>
+  <option value="girl">Girl</option>
+ </select>
+ <button class="btn primary" onclick="completeGoogleProfile()">Continue</button>
+ <p id="authMessage" class="muted center"></p>`;
+}
+
+async function completeGoogleProfile(){
+ const name=el("googleName").value.trim();
+ const gender=el("googleGender").value;
+ if(name.length<2)return authMsg("Enter your name.");
+ if(!gender)return authMsg("Select your gender.");
  try{
-  if(currentUser){
-   await db.collection("presence").doc(currentUser.uid).delete();
-  }
- }catch(e){}
- await auth.signOut();
+  await saveNewProfile(currentUser,name,gender,false);
+  await openApp(currentUser);
+ }catch(e){authMsg(e.message)}
 }
 
 auth.onAuthStateChanged(async user=>{
- currentUser=user;
- const bell=document.getElementById("bellBtn");
- const logoutButton=document.getElementById("logoutBtn");
- if(!user){
-  bell.classList.add("hidden");
-  logoutButton.classList.add("hidden");
-  showHome();return;
- }
- try{
-  const snap=await db.collection("users").doc(user.uid).get();
-  currentProfile=snap.exists?snap.data():{
-   uid:user.uid,name:user.displayName||"ORBIT User",
-   email:user.email||"",isGuest:user.isAnonymous
-  };
-  if(!snap.exists)await ensureProfile(user,currentProfile.name);
-  openDashboard(user);
- }catch(e){
-  console.error(e);
-  currentProfile={
-   uid:user.uid,name:user.displayName||"ORBIT User",
-   email:user.email||"",isGuest:user.isAnonymous
-  };
-  openDashboard(user);
+ if(user&&!currentUser){
+  try{
+   const d=await db.collection("users").doc(user.uid).get();
+   if(d.exists)await openApp(user);
+  }catch(e){console.error(e)}
  }
 });
 
-function openDashboard(user){
- currentProfile=currentProfile||{
-  uid:user.uid,name:user.displayName||"ORBIT User",
-  email:user.email||"",isGuest:user.isAnonymous
+async function openApp(user){
+ currentUser=user;
+ const d=await db.collection("users").doc(user.uid).get();
+ currentProfile=d.data()||{
+  name:user.displayName||"ORBIT User",gender:"boy",
+  nameColor:"#2585dc"
  };
- document.getElementById("welcomeName").textContent=
- "Hello, "+currentProfile.name+"!";
- document.getElementById("bellBtn").classList.remove("hidden");
- document.getElementById("logoutBtn").classList.remove("hidden");
- createStateButtons();
- showPage("dashboard");
- setupPresence();
+ currentProfile.nameColor=genderColor(currentProfile.gender);
+ el("home").classList.add("hidden");
+ el("app").classList.remove("hidden");
+ await db.collection("users").doc(user.uid).set({
+  lastSeen:firebase.firestore.FieldValue.serverTimestamp()
+ },{merge:true});
  listenNotifications();
+ showPage("dashboard");
 }
 
-async function setupPresence(){
+function stopChat(){
+ if(chatListener){chatListener();chatListener=null}
+ if(currentRoomMemberRef){
+  currentRoomMemberRef.set({
+   active:false,lastSeen:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).catch(()=>{});
+  currentRoomMemberRef=null;
+ }
+}
+
+function showPage(p){
+ stopChat();
+ document.querySelectorAll(".nav").forEach(n=>
+  n.classList.toggle("active",n.dataset.page===p));
+ const page=el("page");
+ if(p==="dashboard")renderDashboard(page);
+ if(p==="private")renderPrivate(page);
+ if(p==="groups")renderGroups(page);
+ if(p==="profile")renderProfile(page);
+ if(p==="notifications")renderNotifications(page);
+}
+
+function renderDashboard(page){
+ page.innerHTML=`
+ <h2 class="heading">Welcome to ORBIT</h2>
+ <p class="subheading">Hello, ${safe(currentProfile.name)}!</p>
+ <div class="cards">
+  <div class="card action-card big-card" onclick="showPage('private')">
+   <div class="action-icon">💬</div>
+   <h3>Private Chat</h3>
+   <p>One-to-one conversations with accepted friends.</p>
+   <span class="open-label">Open Private Chat →</span>
+  </div>
+  <div class="card action-card big-card" onclick="showPage('groups')">
+   <div class="action-icon">🌍</div>
+   <h3>Group Chat</h3>
+   <p>Explore all state and union territory rooms.</p>
+   <span class="open-label">Explore Groups →</span>
+  </div>
+ </div>`;
+}
+
+function pairId(a,b){return [a,b].sort().join("_")}
+function roomId(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
+
+async function getFriends(){
+ const snap=await db.collection("friendships")
+  .where("users","array-contains",currentUser.uid).get();
+ const result=[];
+ for(const d of snap.docs){
+  const other=d.data().users.find(x=>x!==currentUser.uid);
+  if(!other)continue;
+  const u=await db.collection("users").doc(other).get();
+  if(u.exists)result.push({...u.data(),friendId:other});
+ }
+ return result;
+}
+
+async function renderPrivate(page){
+ page.innerHTML=`
+ <h2 class="heading">Private Chat</h2>
+ <p class="subheading">Choose an accepted friend to chat with.</p>
+ <div class="list" id="friendList">Loading...</div>`;
  try{
-  await db.collection("presence").doc(currentUser.uid).set({
-   uid:currentUser.uid,name:currentProfile.name,online:true,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
- }catch(e){console.error("Presence:",e.message)}
+  const friends=await getFriends();
+  const box=el("friendList");
+  if(!friends.length){
+   box.innerHTML='<div class="empty">No accepted friends yet. Meet people in group rooms.</div>';
+   return;
+  }
+  box.innerHTML="";
+  friends.forEach(f=>{
+   const row=document.createElement("div");row.className="item";
+   const left=document.createElement("div");left.className="user-row";
+   const av=document.createElement("div");av.className="avatar";
+   av.textContent=(f.name||"U")[0].toUpperCase();
+   const name=document.createElement("strong");
+   name.textContent=f.name||"ORBIT User";
+   name.style.color=genderColor(f.gender);
+   left.append(av,name);
+   const b=document.createElement("button");b.className="btn primary small";
+   b.textContent="Message";b.onclick=()=>openPrivate(f.friendId);
+   row.append(left,b);box.append(row);
+  });
+ }catch(e){el("friendList").textContent=e.message}
 }
 
-function createStateButtons(){
- const box=document.getElementById("stateRooms");
- box.innerHTML="";
- states.forEach(([id,name])=>{
-  const b=document.createElement("button");
-  b.className="room";
-  b.textContent="🌐 "+name;
-  b.onclick=()=>openGroup(id,name);
-  box.appendChild(b);
+async function openPrivate(uid){
+ const id=pairId(currentUser.uid,uid);
+ const f=await db.collection("friendships").doc(id).get();
+ if(!f.exists)return alert("You must be accepted friends first.");
+ const u=await db.collection("users").doc(uid).get();
+ if(!u.exists)return alert("User not found.");
+ activeChat=id;activeType="private";
+ renderChat(u.data().name||"Private Chat","private",id);
+}
+
+function renderGroups(page){
+ page.innerHTML=`
+ <h2 class="heading">Group Chat</h2>
+ <p class="subheading">Choose a state or union territory.</p>
+ <div class="room-grid">${states.map((s,i)=>`
+ <button class="room" onclick="openRoom('${safe(s)}')">
+ <span style="color:#bd9238">${String(i+1).padStart(2,"0")}</span>
+ <br><br>${safe(s)}
+ </button>`).join("")}</div>`;
+}
+
+async function openRoom(name){
+ activeChat=roomId(name);activeType="group";activeRoomName=name;
+ const memberRef=db.collection("roomMembers").doc(activeChat+"_"+currentUser.uid);
+ renderChat(name,"group",activeChat);
+ currentRoomMemberRef=memberRef;
+ try{
+  await memberRef.set({
+   uid:currentUser.uid,name:currentProfile.name,
+   gender:currentProfile.gender,
+   nameColor:genderColor(currentProfile.gender),
+   active:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp(),
+   roomId:activeChat
+  },{merge:true});
+ }catch(e){console.error(e)}
+}
+
+function renderChat(title,type,id){
+ stopChat();
+ activeChat=id;activeType=type;
+ const page=el("page");
+ page.innerHTML=`
+ <h2 class="heading">${safe(title)}</h2>
+ <div class="chatbox">
+  <div class="chathead">
+   <strong>${type==="group"?"🌍 Group Room":"🔒 Private Chat"}</strong>
+   ${type==="group"?'<button class="btn outline small" onclick="showMembers()">Members</button>':''}
+  </div>
+  <div class="messages" id="messages"><div class="empty">Loading messages...</div></div>
+  <div class="sendbar">
+   <label title="Take a photo">📷<input type="file" accept="image/*" capture="environment" hidden onchange="sendPhoto(this)"></label>
+   <label title="Choose from gallery">🖼️<input type="file" accept="image/*" hidden onchange="sendPhoto(this)"></label>
+   <input type="text" id="chatText" maxlength="2000" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">➤</button>
+  </div>
+ </div>`;
+
+ const ref=type==="private"
+  ?db.collection("chats").doc(id).collection("messages")
+  :db.collection("rooms").doc(id).collection("messages");
+
+ chatListener=ref.orderBy("createdAt","asc").limitToLast(100).onSnapshot(snap=>{
+  const box=el("messages");if(!box)return;
+  box.innerHTML="";
+  snap.forEach(d=>{
+   const m=d.data(),mine=m.uid===currentUser.uid;
+   const div=document.createElement("div");
+   div.className="bubble"+(mine?" mine":"");
+
+   if(type==="group"){
+    const name=document.createElement("b");
+    name.textContent=m.name||"ORBIT User";
+    name.style.color=mine?"#fff":genderColor(m.gender);
+    div.append(name,document.createElement("br"));
+   }
+   if(m.text){
+    const text=document.createElement("span");
+    text.textContent=m.text;div.append(text);
+   }
+   if(m.photo){
+    const img=document.createElement("img");
+    img.src=m.photo;img.alt="Shared photo";div.append(img);
+   }
+   if(type==="group"&&!mine){
+    const friendBtn=document.createElement("button");
+    friendBtn.className="friend-request-btn";
+    friendBtn.textContent="👤 Add Friend";
+    friendBtn.onclick=()=>sendFriendRequest(m.uid,m.name||"ORBIT User",friendBtn);
+    div.append(friendBtn);
+   }
+   const time=document.createElement("small");
+   time.textContent=m.createdAt?.toDate?
+    m.createdAt.toDate().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
+   div.append(time);
+   if(mine){
+    const del=document.createElement("button");
+    del.className="delete-message";del.textContent="🗑 Delete";
+    del.onclick=()=>deleteMessage(type,id,d.id);
+    div.append(del);
+   }
+   box.append(div);
+  });
+  box.scrollTop=box.scrollHeight;
+ },e=>{
+  const box=el("messages");
+  if(box)box.textContent="Unable to load messages: "+e.message;
  });
 }
 
-function toggleNotifications(){
- document.getElementById("notificationBox").classList.toggle("hidden");
-}
-
-function listenNotifications(){
- if(notificationListener)notificationListener();
- notificationListener=db.collection("notifications")
- .where("to","==",currentUser.uid)
- .onSnapshot(snapshot=>{
-  const docs=snapshot.docs.sort((a,b)=>{
-   const x=a.data().createdAt?.toMillis?.()||0;
-   const y=b.data().createdAt?.toMillis?.()||0;
-   return y-x;
-  }).slice(0,30);
-  const unread=docs.filter(d=>!d.data().read).length;
-  const count=document.getElementById("notificationCount");
-  count.textContent=unread;
-  count.classList.toggle("hidden",unread===0);
-  const box=document.getElementById("notificationBox");
-  box.innerHTML="<b>Notifications</b>";
-  if(!docs.length)box.innerHTML+="<p class='small'>No notifications yet.</p>";
-  docs.forEach(doc=>{
-   const n=doc.data();
-   const item=document.createElement("div");
-   item.className="note";
-   item.textContent=(n.read?"":"● ")+(n.title||"Notification")+" — "+(n.body||"");
-   item.onclick=async()=>{
-    try{await doc.ref.update({read:true})}catch(e){}
-    box.classList.add("hidden");
-    if(n.type==="message"&&n.chatId){
-     openPrivate(n.chatId,n.senderName||"Friend");
-    }else if(n.type==="friend"){
-     showPage("requestsPage");loadRequests();
-    }
-   };
-   box.appendChild(item);
+async function sendFriendRequest(uid,name,button){
+ if(!uid||uid===currentUser.uid)return;
+ try{
+  const id=currentUser.uid+"_"+uid;
+  const reverse=uid+"_"+currentUser.uid;
+  const friendship=await db.collection("friendships").doc(pairId(currentUser.uid,uid)).get();
+  if(friendship.exists){alert("Already friends.");return}
+  const [a,b]=await Promise.all([
+   db.collection("friendRequests").doc(id).get(),
+   db.collection("friendRequests").doc(reverse).get()
+  ]);
+  if(a.exists||b.exists){alert("A request already exists.");return}
+  await db.collection("friendRequests").doc(id).set({
+   from:currentUser.uid,to:uid,fromName:currentProfile.name,
+   status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
- },e=>console.error("Notifications:",e.message));
+  await addNotification(uid,{
+   type:"friend_request",from:currentUser.uid,
+   fromName:currentProfile.name,text:"sent you a friend request"
+  });
+  if(button){button.textContent="Request Sent ✓";button.disabled=true}
+  else alert("Friend request sent!");
+ }catch(e){alert("Request failed: "+e.message)}
 }
 
-async function sendNotification(to,title,body,type,chatId=""){
- if(to===currentUser.uid)return;
+async function addNotification(to,data){
  await db.collection("notifications").add({
-  to,from:currentUser.uid,title,body,type,chatId,
-  senderName:currentProfile.name,read:false,
+  to,...data,read:false,
   createdAt:firebase.firestore.FieldValue.serverTimestamp()
  });
 }
 
-async function sendFriendRequest(uid,name){
- if(!currentUser||currentUser.isAnonymous){
-  alert("Register an account to send friend requests.");return;
- }
- if(uid===currentUser.uid)return;
+async function sendMessage(){
+ const input=el("chatText");
+ if(!input)return;
+ const value=input.value.trim();
+ if(!value||!activeChat)return;
+ const id=activeChat,type=activeType;
  try{
-  const existing=await db.collection("friendRequests")
-   .where("from","==",currentUser.uid)
-   .where("to","==",uid).get();
-  if(!existing.empty){alert("Request already exists.");return}
-  await db.collection("friendRequests").add({
-   from:currentUser.uid,to:uid,
-   fromName:currentProfile.name,toName:name,
-   status:"pending",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  await sendNotification(uid,"Friend request",
-   currentProfile.name+" sent you a friend request.","friend");
-  alert("Friend request sent!");
- }catch(e){alert(e.message)}
-}
-
-async function loadRequests(){
- const box=document.getElementById("requestsList");
- box.textContent="Loading...";
- try{
-  const snap=await db.collection("friendRequests")
-   .where("to","==",currentUser.uid)
-   .where("status","==","pending").get();
-  box.innerHTML="";
-  if(snap.empty){box.textContent="No pending requests.";return}
-  snap.forEach(doc=>{
-   const d=doc.data();
-   const row=document.createElement("div");
-   row.className="panel";
-   const name=document.createElement("b");
-   name.textContent=d.fromName||"ORBIT member";
-   const accept=document.createElement("button");
-   accept.className="btn goldbtn";accept.textContent="Accept";
-   accept.onclick=()=>respondRequest(doc.id,d.from,true);
-   const reject=document.createElement("button");
-   reject.className="btn danger";reject.textContent="Reject";
-   reject.onclick=()=>respondRequest(doc.id,d.from,false);
-   row.append(name,accept,reject);box.appendChild(row);
-  });
- }catch(e){box.textContent="Unable to load requests: "+e.message}
-}
-
-async function respondRequest(id,uid,accept){
- try{
-  if(accept){
-   const pair=[currentUser.uid,uid].sort();
-   await db.collection("friendships").doc(pair.join("_")).set({
-    users:pair,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  if(type==="private"){
+   const other=id.split("_").find(x=>x!==currentUser.uid);
+   const f=await db.collection("friendships").doc(id).get();
+   if(!f.exists)throw new Error("Friendship no longer exists.");
+   await db.collection("chats").doc(id).collection("messages").add({
+    uid:currentUser.uid,name:currentProfile.name,
+    gender:currentProfile.gender,
+    nameColor:genderColor(currentProfile.gender),
+    text:value,photo:"",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+   await addNotification(other,{
+    type:"message",from:currentUser.uid,fromName:currentProfile.name,
+    chatId:id,text:"sent you a message"
+   });
+  }else{
+   await db.collection("rooms").doc(id).collection("messages").add({
+    uid:currentUser.uid,name:currentProfile.name,
+    gender:currentProfile.gender,
+    nameColor:genderColor(currentProfile.gender),
+    text:value,photo:"",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
   }
-  await db.collection("friendRequests").doc(id).update({
-   status:accept?"accepted":"rejected"
-  });
-  alert(accept?"Friend request accepted!":"Request rejected.");
-  loadRequests();
- }catch(e){alert(e.message)}
-}
-
-async function loadFriends(){
- const box=document.getElementById("friendsList");
- const privateBox=document.getElementById("privateFriends");
- box.textContent="Loading...";
- privateBox.innerHTML="";
- friendsCache=[];
- try{
-  const snap=await db.collection("friendships")
-   .where("users","array-contains",currentUser.uid).get();
-  box.innerHTML="";
-  if(snap.empty){box.textContent="No friends yet.";return}
-  for(const doc of snap.docs){
-   const uid=doc.data().users.find(x=>x!==currentUser.uid);
-   const user=await db.collection("users").doc(uid).get();
-   if(!user.exists)continue;
-   const d=user.data();
-   friendsCache.push(d);
-   const row=document.createElement("div");
-   row.className="panel";
-   const name=document.createElement("b");
-   name.textContent=d.name||"Friend";
-   const chat=document.createElement("button");
-   chat.className="btn goldbtn";chat.textContent="Message";
-   chat.onclick=()=>startPrivate(uid,d.name);
-   row.append(name,chat);box.appendChild(row);
-   const card=document.createElement("div");
-   card.className="friend";
-   card.textContent="👤 "+(d.name||"Friend");
-   card.onclick=()=>startPrivate(uid,d.name);
-   privateBox.appendChild(card);
-  }
- }catch(e){box.textContent="Unable to load friends: "+e.message}
-}
-
-async function randomFriend(){
- await loadFriends();
- const online=[];
- for(const f of friendsCache){
-  try{
-   const p=await db.collection("presence").doc(f.uid).get();
-   if(p.exists&&p.data().online)online.push(f);
-  }catch(e){}
- }
- if(!online.length){alert("No online friends right now.");return}
- const f=online[Math.floor(Math.random()*online.length)];
- startPrivate(f.uid,f.name);
-}
-
-async function startPrivate(uid,name){
- if(currentUser.isAnonymous){
-  alert("Create an account to use private chat.");return;
- }
- const pair=[currentUser.uid,uid].sort();
- const chatId=pair.join("_");
- try{
-  const friendship=await db.collection("friendships").doc(chatId).get();
-  if(!friendship.exists){alert("You must be accepted friends.");return}
-  await db.collection("chats").doc(chatId).set({
-   participants:pair,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-  openRoom("private",chatId,name);
- }catch(e){alert(e.message)}
-}
-
-async function openPrivate(chatId,name){
- try{
-  const chat=await db.collection("chats").doc(chatId).get();
-  if(!chat.exists||!chat.data().participants.includes(currentUser.uid)){
-   alert("Chat not available.");return;
-  }
-  openRoom("private",chatId,name);
- }catch(e){alert(e.message)}
-}
-
-function openGroup(id,name){openRoom("group",id,name)}
-
-function openRoom(type,id,name){
- currentType=type;currentRoom=id;
- showPage("chatSection");
- document.getElementById("chatTitle").textContent=name;
- document.getElementById("chatSubtitle").textContent=
- type==="group"?"Group conversation":"Private conversation";
- document.getElementById("memberArea").classList.toggle("hidden",type!=="group");
- document.getElementById("messages").innerHTML="";
- loadMessages();
- if(type==="group")loadMembers();
-}
-
-function closeChat(){
- if(messageListener){messageListener();messageListener=null}
- showPage(currentType==="group"?"groupPage":"privatePage");
-}
-
-function messageCollection(){
- return currentType==="group"
- ?db.collection("rooms").doc(currentRoom).collection("messages")
- :db.collection("chats").doc(currentRoom).collection("messages");
-}
-
-function loadMessages(){
- if(messageListener)messageListener();
- const box=document.getElementById("messages");
- box.innerHTML="";
- messageListener=messageCollection().orderBy("createdAt","asc")
- .limit(150).onSnapshot(snapshot=>{
-  box.innerHTML="";
-  snapshot.forEach(doc=>{
-   const m=doc.data();
-   const bubble=document.createElement("div");
-   bubble.className="bubble"+(m.uid===currentUser.uid?" mine":"");
-   if(m.uid!==currentUser.uid){
-    const sender=document.createElement("div");
-    sender.className="sender";
-    sender.textContent=m.name||"Member";
-    bubble.appendChild(sender);
-   }
-   if(m.text){
-    const t=document.createElement("div");
-    t.textContent=m.text;bubble.appendChild(t);
-   }
-   if(m.photo){
-    const img=document.createElement("img");
-    img.src=m.photo;img.alt="Shared photo";
-    bubble.appendChild(img);
-   }
-   box.appendChild(bubble);
-  });
-  box.scrollTop=box.scrollHeight;
- },e=>alert("Message loading error: "+e.message));
-}
-
-async function sendMessage(){
- const input=document.getElementById("chatInput");
- const text=input.value.trim();
- if(!text)return;
- try{
-  if(currentType==="private"){
-   const chat=await db.collection("chats").doc(currentRoom).get();
-   if(!chat.exists||!chat.data().participants.includes(currentUser.uid))
-    throw Error("Chat access denied.");
-  }
-  await messageCollection().add({
-   uid:currentUser.uid,name:currentProfile.name,
-   text,photo:"",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
   input.value="";
-  if(currentType==="private"){
-   const other=currentRoom.split("_").find(x=>x!==currentUser.uid);
-   await sendNotification(other,"New message",text.slice(0,100),"message",currentRoom);
-  }
  }catch(e){alert(e.message)}
 }
 
@@ -717,50 +661,245 @@ async function sendPhoto(input){
  if(!file.type.startsWith("image/")||file.size>5*1024*1024){
   alert("Choose an image under 5 MB.");input.value="";return;
  }
+ if(!activeChat){alert("Open a chat first.");input.value="";return}
  try{
+  const id=activeChat,type=activeType;
   const path="chatPhotos/"+currentUser.uid+"/"+Date.now();
   const ref=storage.ref(path);
   await ref.put(file);
   const url=await ref.getDownloadURL();
-  await messageCollection().add({
+  const message={
    uid:currentUser.uid,name:currentProfile.name,
+   gender:currentProfile.gender,
+   nameColor:genderColor(currentProfile.gender),
    text:"",photo:url,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  if(currentType==="private"){
-   const other=currentRoom.split("_").find(x=>x!==currentUser.uid);
-   await sendNotification(other,"New photo","Sent you a photo.","message",currentRoom);
+  };
+  if(type==="private"){
+   const other=id.split("_").find(x=>x!==currentUser.uid);
+   const f=await db.collection("friendships").doc(id).get();
+   if(!f.exists)throw new Error("Friendship not found.");
+   await db.collection("chats").doc(id).collection("messages").add(message);
+   await addNotification(other,{
+    type:"message",from:currentUser.uid,fromName:currentProfile.name,
+    chatId:id,text:"sent you a photo"
+   });
+  }else{
+   await db.collection("rooms").doc(id).collection("messages").add(message);
   }
- }catch(e){alert("Photo upload failed: "+e.message)}
+ }catch(e){alert(e.message)}
  input.value="";
 }
 
-async function loadMembers(){
- const box=document.getElementById("memberList");
- box.innerHTML="Loading...";
+async function deleteMessage(type,id,messageId){
+ if(!confirm("Delete this message?"))return;
  try{
-  const snap=await db.collection("presence").where("online","==",true).get();
-  box.innerHTML="";
-  snap.forEach(doc=>{
-   const d=doc.data();
-   const item=document.createElement("div");
-   item.className="member";
-   const name=document.createElement("b");
-   name.textContent=d.name||"Member";
-   const status=document.createElement("div");
-   status.className="status";status.textContent="● Online";
-   item.append(name,status);
-   if(d.uid!==currentUser.uid&&!currentUser.isAnonymous){
-    const button=document.createElement("button");
-    button.className="btn goldbtn";
-    button.textContent="Add Friend";
-    button.onclick=()=>sendFriendRequest(d.uid,d.name);
-    item.appendChild(button);
-   }
-   box.appendChild(item);
-  });
- }catch(e){box.textContent="Unable to load members: "+e.message}
+  const ref=type==="private"
+   ?db.collection("chats").doc(id).collection("messages").doc(messageId)
+   :db.collection("rooms").doc(id).collection("messages").doc(messageId);
+  const d=await ref.get();
+  if(!d.exists)return;
+  if(d.data().uid!==currentUser.uid)return alert("You can delete only your own messages.");
+  await ref.delete();
+ }catch(e){alert("Delete failed: "+e.message)}
 }
+
+async function showMembers(){
+ const old=el("memberPanel");if(old)old.remove();
+ const panel=document.createElement("div");
+ panel.id="memberPanel";panel.className="card";panel.style.marginTop="12px";
+ panel.innerHTML="<h3>Room Members</h3><div id='memberList'>Loading...</div>";
+ el("page").append(panel);
+ try{
+  const snap=await db.collection("roomMembers")
+   .where("roomId","==",activeChat).where("active","==",true).get();
+  const box=el("memberList");box.innerHTML="";
+  if(snap.empty){box.textContent="No active members found.";return}
+  snap.forEach(d=>{
+   const m=d.data();
+   const row=document.createElement("div");row.className="item";
+   const name=document.createElement("strong");
+   name.textContent=m.name||"ORBIT User";
+   name.style.color=genderColor(m.gender);
+   row.append(name);
+   if(m.uid!==currentUser.uid){
+    const b=document.createElement("button");
+    b.className="btn primary small";b.textContent="Add Friend";
+    b.onclick=()=>sendFriendRequest(m.uid,m.name||"ORBIT User",b);
+    row.append(b);
+   }
+   box.append(row);
+  });
+ }catch(e){el("memberList").textContent=e.message}
+}
+
+function renderProfile(page){
+ page.innerHTML=`
+ <h2 class="heading">My Profile</h2>
+ <p class="subheading">Manage your ORBIT profile.</p>
+ <div class="card" style="max-width:500px;text-align:center;margin:auto">
+  <img id="profilePreview" class="profile-photo"
+   src="${safe(currentProfile.photoURL||"https://www.gravatar.com/avatar/?d=mp")}">
+  <br>
+  <label class="btn outline" style="display:inline-block;width:auto;margin:15px">
+   📷 Change Photo
+   <input type="file" id="profileFile" accept="image/*" hidden onchange="previewPhoto(this)">
+  </label>
+  <label style="display:block;text-align:left">Profile Name</label>
+  <input id="profileName" class="field" maxlength="30" value="${safe(currentProfile.name||"")}">
+  <label style="display:block;text-align:left">Gender</label>
+  <select id="profileGender" class="field">
+   <option value="boy" ${currentProfile.gender==="boy"?"selected":""}>Boy</option>
+   <option value="girl" ${currentProfile.gender==="girl"?"selected":""}>Girl</option>
+  </select>
+  <label style="display:block;text-align:left">Email</label>
+  <input class="field" disabled value="${safe(currentUser.email||"Guest Account")}">
+  <button class="btn primary" onclick="saveProfile()">Save Profile</button>
+  <p id="profileStatus" class="muted"></p>
+ </div>`;
+}
+
+function previewPhoto(input){
+ const file=input.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+  alert("Choose an image under 5 MB.");input.value="";return;
+ }
+ const reader=new FileReader();
+ reader.onload=e=>el("profilePreview").src=e.target.result;
+ reader.readAsDataURL(file);
+}
+
+async function saveProfile(){
+ const name=el("profileName").value.trim();
+ const gender=el("profileGender").value;
+ const color=genderColor(gender);
+ const file=el("profileFile").files[0];
+ const status=el("profileStatus");
+ if(name.length<2){status.textContent="Enter a valid name.";return}
+ status.textContent="Saving...";
+ try{
+  let photoURL=currentProfile.photoURL||"";
+  if(file){
+   const ref=storage.ref("profilePhotos/"+currentUser.uid+"/profile.jpg");
+   await ref.put(file);
+   photoURL=await ref.getDownloadURL();
+  }
+  await db.collection("users").doc(currentUser.uid).update({
+   name:name,gender:gender,nameColor:color,photoURL:photoURL
+  });
+  if(!currentUser.isAnonymous){
+   await currentUser.updateProfile({displayName:name,photoURL:photoURL||null});
+  }
+  currentProfile={...currentProfile,name,gender,nameColor:color,photoURL};
+  status.textContent="Profile updated successfully!";
+  renderProfile(el("page"));
+ }catch(e){status.textContent="Error: "+e.message}
+}
+
+function listenNotifications(){
+ if(notificationListener)notificationListener();
+ notificationListener=db.collection("notifications")
+  .where("to","==",currentUser.uid)
+  .onSnapshot(snap=>{
+   const unread=snap.docs.filter(d=>!d.data().read).length;
+   el("badge").textContent=unread;
+  });
+}
+
+async function renderNotifications(page){
+ page.innerHTML=`
+ <h2 class="heading">Notifications</h2>
+ <p class="subheading">Friend requests and private messages.</p>
+ <div class="list" id="noticeList">Loading...</div>`;
+ try{
+  const snap=await db.collection("notifications").where("to","==",currentUser.uid).get();
+  const docs=snap.docs.sort((a,b)=>
+   (b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0));
+  const box=el("noticeList");box.innerHTML="";
+  if(!docs.length){box.innerHTML='<div class="empty">No notifications yet.</div>';return}
+  for(const d of docs){
+   const n=d.data();
+   const row=document.createElement("div");row.className="item";
+   const info=document.createElement("div");
+   info.innerHTML="<strong>"+safe(n.fromName||"ORBIT")+"</strong><br><small>"+safe(n.text||"Notification")+"</small>";
+   const b=document.createElement("button");b.className="btn primary small";
+   b.textContent=n.type==="message"?"Open Chat":"Friend Requests";
+   b.onclick=async()=>{
+    await d.ref.update({read:true});
+    if(n.type==="message"&&n.chatId)openPrivate(n.from);
+    else renderRequests();
+   };
+   row.append(info,b);box.append(row);
+   if(!n.read)d.ref.update({read:true}).catch(()=>{});
+  }
+ }catch(e){el("noticeList").textContent=e.message}
+}
+
+async function renderRequests(){
+ const page=el("page");
+ page.innerHTML=`
+ <h2 class="heading">Friend Requests</h2>
+ <p class="subheading">Accept or reject incoming requests.</p>
+ <div class="list" id="requestList">Loading...</div>`;
+ try{
+  const snap=await db.collection("friendRequests")
+   .where("to","==",currentUser.uid).where("status","==","pending").get();
+  const box=el("requestList");box.innerHTML="";
+  if(snap.empty){box.innerHTML='<div class="empty">No pending requests.</div>';return}
+  snap.forEach(d=>{
+   const r=d.data(),row=document.createElement("div");row.className="item";
+   const info=document.createElement("strong");info.textContent=r.fromName||"ORBIT User";
+   const actions=document.createElement("div");
+   const accept=document.createElement("button");
+   accept.className="btn primary small";accept.textContent="Accept";
+   accept.onclick=()=>acceptRequest(d.id,r.from);
+   const reject=document.createElement("button");
+   reject.className="btn outline small";reject.textContent="Reject";
+   reject.onclick=()=>rejectRequest(d.id);
+   actions.append(accept,reject);row.append(info,actions);box.append(row);
+  });
+ }catch(e){el("requestList").textContent=e.message}
+}
+
+async function acceptRequest(id,from){
+ const ref=db.collection("friendRequests").doc(id);
+ try{
+  await db.runTransaction(async tx=>{
+   const d=await tx.get(ref);
+   if(!d.exists||d.data().to!==currentUser.uid||d.data().status!=="pending")
+    throw new Error("Request is no longer available.");
+   tx.update(ref,{status:"accepted"});
+   tx.set(db.collection("friendships").doc(pairId(currentUser.uid,from)),{
+    users:[currentUser.uid,from],
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  });
+  await addNotification(from,{
+   type:"friend_accepted",from:currentUser.uid,
+   fromName:currentProfile.name,text:"accepted your friend request"
+  });
+  renderRequests();
+ }catch(e){alert(e.message)}
+}
+
+async function rejectRequest(id){
+ try{
+  await db.collection("friendRequests").doc(id).update({status:"rejected"});
+  renderRequests();
+ }catch(e){alert(e.message)}
+}
+
+async function logout(){
+ stopChat();
+ if(notificationListener){notificationListener();notificationListener=null}
+ try{await auth.signOut()}catch(e){console.error(e)}
+ currentUser=null;currentProfile=null;
+ el("app").classList.add("hidden");
+ el("home").classList.remove("hidden");
+ location.reload();
+}
+
+showAuth("authOptions");
 </script>
 </body>
 </html>
