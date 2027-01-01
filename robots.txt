@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://obito333555777-sketch.github.io/friend-with-orbit.-/sitemap.xml
