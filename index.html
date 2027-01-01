@@ -324,7 +324,7 @@ a traditional account.
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={
@@ -759,30 +759,46 @@ try{await pc.addIceCandidate(c)}catch(e){console.error(e)}
 async function stopChat(message="Disconnected.",reconnect=true){
 generation++;
 active=false;
+
 clearTimeout(typingTimer);
+
 if(roomUnsub){roomUnsub();roomUnsub=null}
 if(messageUnsub){messageUnsub();messageUnsub=null}
 if(candidateUnsub){candidateUnsub();candidateUnsub=null}
 if(answerUnsub){answerUnsub();answerUnsub=null}
+
 const old=roomId;
+
 roomId=null;
 partnerId=null;
 myRole=null;
+
 creatingOffer=false;
 remoteDescriptionReady=false;
 pendingCandidates=[];
+
 stopMedia();
 setControls(false);
+
 $("partnerProfile").classList.add("hidden");
 $("status").textContent=message;
+
 if(old){
 try{
-await updateDoc(doc(db,"rooms",old),{
+const ref=doc(db,"rooms",old);
+
+await updateDoc(ref,{
 status:"ended",
 endedAt:serverTimestamp()
 });
-}catch(e){console.warn("Room close failed",e)}
+
+await deleteDoc(ref);
+
+}catch(e){
+console.warn("Room cleanup:",e);
 }
+}
+
 $("reconnectBtn").classList.toggle("hidden",!reconnect);
 }
 
