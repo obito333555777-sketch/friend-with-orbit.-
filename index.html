@@ -14,7 +14,11 @@ body.dark{--bg:#090d1b;--surface:#121a30;--surface2:#1a2540;--text:#f1f5ff;--mut
 *{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
 header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--border);background:var(--surface)}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--primary)}.logo span{color:var(--secondary)}
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}font-weight:900;letter-spacing:3px;color:var(--primary)}.logo span{color:var(--secondary)}
 .theme-btn,.outline-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 15px}
 main{max-width:1050px;margin:auto;padding:35px 20px}.hero{text-align:center;padding:55px 15px 30px}.eyebrow{display:inline-block;padding:8px 15px;border-radius:30px;color:var(--primary);background:var(--surface2);font-size:13px;font-weight:700;margin-bottom:20px}
 .hero h1{font-size:clamp(40px,8vw,72px);line-height:1.08;letter-spacing:-3px;margin-bottom:18px}.gradient{background:linear-gradient(110deg,var(--primary),var(--secondary));color:transparent;background-clip:text}
@@ -43,7 +47,7 @@ video{width:100%;aspect-ratio:16/10;background:#080b14;border-radius:10px;object
 </head>
 <body>
 <header>
-  <div class="logo">OR<span>BIT</span></div>
+  <img src="./orbit-logo.png" alt="ORBIT Logo" class="brand-logo">
   <div style="display:flex;align-items:center;gap:9px">
     <span id="onlineCount" class="muted">Guest mode</span>
     <button class="theme-btn" id="themeBtn">🌙 Dark Mode</button>
