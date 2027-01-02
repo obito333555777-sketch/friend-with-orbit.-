@@ -1,0 +1,180 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function roomExists(roomId) {
+      return exists(/databases/$(database)/documents/rooms/$(roomId));
+    }
+
+    function isRoomMember(roomId) {
+      return signedIn()
+        && roomExists(roomId)
+        && (
+          get(/databases/$(database)/documents/rooms/$(roomId)).data.callerId == request.auth.uid
+          || get(/databases/$(database)/documents/rooms/$(roomId)).data.calleeId == request.auth.uid
+        );
+    }
+
+    match /rooms/{roomId} {
+      // Waiting-room discovery is needed by the current client matchmaking query.
+      // Keep waiting-room documents free of private information.
+      allow get, list: if signedIn()
+        && (
+          resource.data.status == 'waiting'
+          || resource.data.callerId == request.auth.uid
+          || resource.data.calleeId == request.auth.uid
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'callerId', 'calleeId', 'callerName', 'callerGender',
+          'status', 'mode', 'interest', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'callerId', 'calleeId', 'callerName', 'callerGender',
+          'status', 'mode', 'interest', 'createdAt'
+        ])
+        && request.resource.data.callerId == request.auth.uid
+        && request.resource.data.calleeId == null
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.mode in ['text', 'video']
+        && request.resource.data.callerName is string
+        && request.resource.data.callerName.size() > 0
+        && request.resource.data.callerName.size() <= 24
+        && request.resource.data.callerGender in ['male', 'female', 'other', 'prefer-not-to-say']
+        && request.resource.data.interest is string
+        && request.resource.data.createdAt == request.time;
+
+      // A waiting room can be claimed once by its new callee.
+      allow update: if signedIn() && (
+        (
+          resource.data.status == 'waiting'
+          && resource.data.calleeId == null
+          && request.resource.data.status == 'connected'
+          && request.resource.data.calleeId == request.auth.uid
+          && request.resource.data.callerId == resource.data.callerId
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'calleeId', 'calleeName', 'calleeGender', 'connectedAt'])
+          && request.resource.data.calleeName is string
+          && request.resource.data.calleeName.size() > 0
+          && request.resource.data.calleeName.size() <= 24
+          && request.resource.data.calleeGender in ['male', 'female', 'other', 'prefer-not-to-say']
+          && request.resource.data.connectedAt == request.time
+        )
+        ||
+        (
+          isRoomMember(roomId)
+          && resource.data.status == 'connected'
+          && request.resource.data.status == 'connected'
+          && resource.data.callerId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['offer'])
+          && request.resource.data.offer is map
+          && request.resource.data.offer.type == 'offer'
+          && request.resource.data.offer.sdp is string
+        )
+        ||
+        (
+          isRoomMember(roomId)
+          && resource.data.status == 'connected'
+          && request.resource.data.status == 'connected'
+          && resource.data.calleeId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer'])
+          && request.resource.data.answer is map
+          && request.resource.data.answer.type == 'answer'
+          && request.resource.data.answer.sdp is string
+        )
+        ||
+        (
+          isRoomMember(roomId)
+          && resource.data.status == 'connected'
+          && request.resource.data.status == 'ended'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'endedAt'])
+          && request.resource.data.endedAt == request.time
+        )
+      );
+
+      // The browser marks rooms ended; only a trusted backend should delete them.
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isRoomMember(roomId);
+        allow create: if isRoomMember(roomId)
+          && request.resource.data.keys().hasAll(['senderId', 'text', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /{candidateType}/{candidateId} {
+        allow read: if isRoomMember(roomId)
+          && candidateType in ['callerCandidates', 'calleeCandidates'];
+
+        allow create: if isRoomMember(roomId)
+          && (
+            (candidateType == 'callerCandidates'
+              && get(/databases/$(database)/documents/rooms/$(roomId)).data.callerId == request.auth.uid)
+            ||
+            (candidateType == 'calleeCandidates'
+              && get(/databases/$(database)/documents/rooms/$(roomId)).data.calleeId == request.auth.uid)
+          )
+          && request.resource.data.candidate is string
+          && request.resource.data.keys().hasOnly([
+            'candidate', 'sdpMid', 'sdpMLineIndex', 'usernameFragment'
+          ]);
+        allow update, delete: if false;
+      }
+    }
+
+    match /users/{userId}/blocked/{blockedUserId} {
+      // Block records are private: a user can only read their own block list.
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['blockedUid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['blockedUid', 'createdAt'])
+        && request.resource.data.blockedUid == blockedUserId
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'roomId', 'reporterId', 'reportedUserId', 'reason', 'createdAt', 'status'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'roomId', 'reporterId', 'reportedUserId', 'reason', 'createdAt', 'status'
+        ])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.reportedUserId is string
+        && request.resource.data.roomId is string
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() > 0
+        && request.resource.data.reason.size() <= 500
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'reviewed'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'reviewedAt'])
+        && request.resource.data.reviewedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}
