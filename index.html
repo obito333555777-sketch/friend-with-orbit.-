@@ -574,10 +574,24 @@ $("messageInput").focus();
 
 async function attachLocalTracks(){
 if(!pc||!localStream)return;
+const transceivers=pc.getTransceivers();
 for(const track of localStream.getTracks()){
-const transceiver=pc.getTransceivers().find(t=>t.receiver.track.kind===track.kind);
-if(transceiver)await transceiver.sender.replaceTrack(track);
+// Match the pre-negotiated sender by media kind, including senders
+// whose track is still null because the other person enabled media first.
+let transceiver=transceivers.find(t=>t.receiver?.track?.kind===track.kind);
+if(!transceiver){
+transceiver=pc.addTransceiver(track.kind,{direction:"sendrecv"});
 }
+if(transceiver.direction!=="sendrecv")transceiver.direction="sendrecv";
+if(transceiver.sender.track!==track){
+await transceiver.sender.replaceTrack(track);
+}
+track.enabled=true;
+}
+$("localVideo").srcObject=localStream;
+$("localVideo").muted=true;
+$("localVideo").playsInline=true;
+$("localVideo").play().catch(()=>{});
 }
 
 async function enableMedia(kind){
