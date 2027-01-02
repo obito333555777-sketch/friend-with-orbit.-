@@ -618,7 +618,7 @@ localStream.getAudioTracks().forEach(t=>t.enabled=false);
 updateMediaButtons();
 };
 
-async function createPeer(){
+async async function createPeer(){
 if(pc)return pc;
 pc=new RTCPeerConnection(rtcConfig);
 // Negotiate both media kinds so either person can enable camera/mic later.
