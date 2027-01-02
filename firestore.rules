@@ -169,5 +169,80 @@ service cloud.firestore {
         && request.resource.data.reviewedAt == request.time;
       allow delete: if false;
     }
+
+    // ZUNO ORBIT group rooms. Public room metadata is discoverable; private rooms
+    // are entered through a short invite document. Every message requires membership.
+    match /groups/{groupId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name','isPublic','createdBy','createdByName','createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.isPublic is bool
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdByName is string
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if signedIn() && (resource.data.isPublic == true || exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)));
+      allow update: if signedIn()
+        && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.role == 'admin'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','isPublic'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.isPublic is bool;
+      allow delete: if false;
+
+      match /members/{memberId} {
+        allow read: if signedIn() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+        allow create: if signedIn() && memberId == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 24
+          && request.resource.data.joinedAt == request.time
+          && (
+            get(/databases/$(database)/documents/groups/$(groupId)).data.isPublic == true
+            || (request.resource.data.inviteCode is string
+              && exists(/databases/$(database)/documents/groupInvites/$(request.resource.data.inviteCode))
+              && get(/databases/$(database)/documents/groupInvites/$(request.resource.data.inviteCode)).data.groupId == groupId)
+          );
+        allow update, delete: if signedIn() && (
+          (memberId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']))
+          || (exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid))
+            && get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.role == 'admin')
+        );
+      }
+      match /messages/{messageId} {
+        allow read: if signedIn() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+        allow create: if signedIn()
+          && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid))
+          && request.resource.data.keys().hasOnly(['senderId','senderName','createdAt','kind','text','mediaUrl'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.senderName is string
+          && request.resource.data.senderName.size() > 0
+          && request.resource.data.senderName.size() <= 24
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.kind in ['text','image','gif']
+          && (
+            (request.resource.data.kind == 'text' && request.resource.data.text is string
+              && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500)
+            || (request.resource.data.kind in ['image','gif'] && request.resource.data.mediaUrl is string
+              && request.resource.data.mediaUrl.size() <= 2048)
+          );
+        allow update, delete: if false;
+      }
+    }
+
+    match /groupInvites/{inviteCode} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['groupId','createdBy','createdAt'])
+        && request.resource.data.groupId is string
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
   }
 }
