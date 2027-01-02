@@ -622,12 +622,22 @@ updateMediaButtons();
 async function createPeer(){
 if(pc)return pc;
 pc=new RTCPeerConnection(rtcConfig);
-// Pre-negotiate both media kinds; users can enable either track later.
+// Negotiate both media kinds so either person can enable camera/mic later.
 pc.addTransceiver("video",{direction:"sendrecv"});
 pc.addTransceiver("audio",{direction:"sendrecv"});
 if(localStream)await attachLocalTracks();
+
+// Some browsers deliver ontrack without e.streams[0] when tracks are
+// attached with RTCRtpSender.replaceTrack(). Build a remote stream ourselves.
+const remoteStream=new MediaStream();
+$("remoteVideo").srcObject=remoteStream;
 pc.ontrack=e=>{
-if(e.streams[0])$("remoteVideo").srcObject=e.streams[0];
+const incoming=e.track;
+if(!remoteStream.getTracks().some(t=>t.id===incoming.id)){
+remoteStream.addTrack(incoming);
+}
+$("remoteVideo").srcObject=remoteStream;
+$("remoteVideo").play().catch(()=>{});
 };
 pc.onicecandidate=async e=>{
 if(!e.candidate||!roomId)return;
@@ -637,8 +647,12 @@ await addDoc(collection(db,"rooms",roomId,sub),e.candidate.toJSON());
 }catch(err){console.error(err)}
 };
 pc.onconnectionstatechange=()=>{
-if(pc?.connectionState==="connected")$("status").textContent="🟢 Video connected. Report or disconnect if unsafe.";
-if(pc?.connectionState==="failed")$("status").textContent="Video connection failed. Try Next.";
+if(pc?.connectionState==="connected"){
+$("status").textContent="🟢 Video connection ready. Enable your camera to be seen.";
+}
+if(pc?.connectionState==="failed"){
+$("status").textContent="Video connection failed. Check network permissions, then tap Next.";
+}
 };
 return pc;
 }
