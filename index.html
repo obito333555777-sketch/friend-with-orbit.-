@@ -630,45 +630,60 @@ $("messageInput").focus();
 };
 });
 
-async function enableMedia(){
+async function attachLocalTracks(){
+if(!pc||!localStream)return;
+for(const track of localStream.getTracks()){
+const transceiver=pc.getTransceivers().find(t=>t.receiver.track.kind===track.kind);
+if(transceiver)await transceiver.sender.replaceTrack(track);
+}
+}
+
+async function enableMedia(kind){
 if(selectedMode!=="video"||!active||!partnerId){
 alert("Connect to a stranger first.");
 return;
 }
 try{
-if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+const stream=await navigator.mediaDevices.getUserMedia({video:kind==="video",audio:kind==="audio"});
+if(!localStream)localStream=new MediaStream();
+for(const track of stream.getTracks()){
+const previous=localStream.getTracks().find(t=>t.kind===track.kind);
+if(previous){previous.stop();localStream.removeTrack(previous)}
+localStream.addTrack(track);
+}
 $("localVideo").srcObject=localStream;
 cameraEnabled=localStream.getVideoTracks().some(t=>t.enabled);
 micEnabled=localStream.getAudioTracks().some(t=>t.enabled);
 updateMediaButtons();
-if(pc)localStream.getTracks().forEach(t=>{
-if(!pc.getSenders().some(s=>s.track===t))pc.addTrack(t,localStream);
-});
-else if(roomId)await createPeer();
+if(!pc&&roomId)await createPeer();
+await attachLocalTracks();
 }catch(e){
-alert("Camera/microphone permission was not granted or is unavailable.");
+alert((kind==="video"?"Camera":"Microphone")+" permission was not granted or is unavailable.");
 console.error(e);
 }
 }
 
 $("cameraBtn").onclick=async()=>{
-if(!localStream){await enableMedia();return}
-cameraEnabled=!cameraEnabled;
-localStream.getVideoTracks().forEach(t=>t.enabled=cameraEnabled);
+if(!localStream?.getVideoTracks().length||!cameraEnabled){await enableMedia("video");return}
+cameraEnabled=false;
+localStream.getVideoTracks().forEach(t=>t.enabled=false);
 updateMediaButtons();
 };
 
 $("micBtn").onclick=async()=>{
-if(!localStream){await enableMedia();return}
-micEnabled=!micEnabled;
-localStream.getAudioTracks().forEach(t=>t.enabled=micEnabled);
+if(!localStream?.getAudioTracks().length||!micEnabled){await enableMedia("audio");return}
+micEnabled=false;
+localStream.getAudioTracks().forEach(t=>t.enabled=false);
 updateMediaButtons();
 };
 
 async function createPeer(){
 if(pc)return pc;
 pc=new RTCPeerConnection(rtcConfig);
-if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+// Pre-negotiate both media kinds; users can enable either track later.
+pc.addTransceiver("video",{direction:"sendrecv"});
+pc.addTransceiver("audio",{direction:"sendrecv"});
+if(localStream)await attachLocalTracks();
 pc.ontrack=e=>{
 if(e.streams[0])$("remoteVideo").srcObject=e.streams[0];
 };
