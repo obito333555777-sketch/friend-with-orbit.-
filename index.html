@@ -271,9 +271,13 @@ let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null;
 let active=false,generation=0,creatingOffer=false,remoteDescriptionReady=false,pendingCandidates=[];
 let heartbeatTimer=null,typingTimer=null,isTyping=false,cameraEnabled=false,micEnabled=false;
 
-const pages=["homePage","agePage","loginPage","profilePage","chatPage","privacyPage","termsPage","adminPage"];
+const pages=["homePage","agePage","loginPage","chatPage","privacyPage","termsPage","adminPage"];
 
-window.showPage=page=>pages.forEach(id=>$(id).classList.toggle("hidden",id!==page));
+// Guard missing optional pages so a stale page ID cannot break guest login.
+window.showPage=page=>pages.forEach(id=>{
+const el=$(id);
+if(el)el.classList.toggle("hidden",id!==page);
+});
 window.chooseMode=mode=>{selectedMode=mode;showPage("agePage")};
 window.goHome=async()=>{await stopChat("You left the chat.",false);showPage("homePage")};
 
