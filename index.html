@@ -341,7 +341,7 @@ a traditional account.
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,orderBy,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
@@ -1129,7 +1129,7 @@ $("sendGroupGif").onclick=async()=>{
 function openOrbitGroupCall(kind){
  if(!activeGroupId){alert("Join a group first.");return}
  const room="ZunoOrbit-"+activeGroupId;
- const url="https://meet.jit.si/"+encodeURIComponent(room)+"#config.prejoinPageEnabled=false&userInfo.displayName="+encodeURIComponent(currentName||"Guest");
+ const url="https://meet.jit.si/"+encodeURIComponent(room)+"#config.prejoinPageEnabled=false&config.startWithVideoMuted="+(kind==="audio"?"true":"false")+"&config.startWithAudioMuted=false&userInfo.displayName="+encodeURIComponent(currentName||"Guest");
  window.open(url,"_blank","noopener,noreferrer");
 }
 $("groupVoiceCall").onclick=()=>openOrbitGroupCall("audio");
