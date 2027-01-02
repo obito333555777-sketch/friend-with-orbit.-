@@ -268,7 +268,7 @@ const $=id=>document.getElementById(id);
 let currentUser=null,selectedMode="text",selectedInterest="",currentName="",currentGender="";
 let roomId=null,myRole=null,partnerId=null,pc=null,localStream=null;
 let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null;
-let active=false,generation=0,creatingOffer=false,remoteDescriptionReady=false,pendingCandidates=[];
+let active=false,generation=0,creatingOffer=false,answeringOffer=false,remoteDescriptionReady=false,pendingCandidates=[];
 let heartbeatTimer=null,typingTimer=null,isTyping=false,cameraEnabled=false,micEnabled=false;
 
 const pages=["homePage","agePage","loginPage","chatPage","privacyPage","termsPage","adminPage"];
@@ -395,6 +395,7 @@ roomId=null;
 myRole=null;
 partnerId=null;
 creatingOffer=false;
+answeringOffer=false;
 remoteDescriptionReady=false;
 pendingCandidates=[];
 $("status").textContent="🔍 Searching for a stranger…";
@@ -700,7 +701,10 @@ $("status").textContent="Enable camera and microphone to start video.";
 }
 
 async function answerOffer(id,d){
-if(pc||!d.offer||!active)return;
+// Reuse a peer connection created when the callee enabled their camera
+// before the caller's offer arrived. It still must apply and answer the offer.
+if(!d.offer||!active||answeringOffer||pc?.currentRemoteDescription)return;
+answeringOffer=true;
 try{
 const peer=await createPeer();
 await peer.setRemoteDescription(d.offer);
@@ -715,6 +719,8 @@ listenCandidates(id,"callerCandidates");
 }catch(e){
 console.error(e);
 $("status").textContent="Video setup failed.";
+}finally{
+answeringOffer=false;
 }
 }
 
