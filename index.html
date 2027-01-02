@@ -629,15 +629,41 @@ if(localStream)await attachLocalTracks();
 
 // Some browsers deliver ontrack without e.streams[0] when tracks are
 // attached with RTCRtpSender.replaceTrack(). Build a remote stream ourselves.
+const remoteVideo=$("remoteVideo");
 const remoteStream=new MediaStream();
-$("remoteVideo").srcObject=remoteStream;
+// Keep remote video autoplaying on mobile browsers; tap the video to enable sound.
+remoteVideo.muted=true;
+remoteVideo.playsInline=true;
+remoteVideo.autoplay=true;
+remoteVideo.srcObject=remoteStream;
+remoteVideo.onclick=()=>{
+remoteVideo.muted=!remoteVideo.muted;
+remoteVideo.play().catch(err=>console.warn("Remote playback:",err));
+};
 pc.ontrack=e=>{
 const incoming=e.track;
-if(!remoteStream.getTracks().some(t=>t.id===incoming.id)){
-remoteStream.addTrack(incoming);
+// Prefer the stream supplied by WebRTC when present, but also support
+// streamless tracks (some mobile/browser combinations use these).
+const supplied=e.streams&&e.streams[0];
+if(supplied){
+for(const track of supplied.getTracks()){
+if(!remoteStream.getTracks().some(t=>t.id===track.id))remoteStream.addTrack(track);
 }
-$("remoteVideo").srcObject=remoteStream;
-$("remoteVideo").play().catch(()=>{});
+}
+if(!remoteStream.getTracks().some(t=>t.id===incoming.id))remoteStream.addTrack(incoming);
+remoteVideo.srcObject=remoteStream;
+const playRemote=()=>remoteVideo.play().catch(err=>console.warn("Remote video autoplay blocked:",err));
+incoming.onunmute=playRemote;
+playRemote();
+$("status").textContent=incoming.kind==="video"?"Receiving stranger's camera…":"Connected to stranger.";
+};
+pc.oniceconnectionstatechange=()=>{
+if(pc?.iceConnectionState==="connected"||pc?.iceConnectionState==="completed"){
+$("status").textContent="🟢 Video link connected. Waiting for camera…";
+}
+if(pc?.iceConnectionState==="failed"){
+$("status").textContent="Video network path failed. Tap Next to try another connection.";
+}
 };
 pc.onicecandidate=async e=>{
 if(!e.candidate||!roomId)return;
