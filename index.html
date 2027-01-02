@@ -325,7 +325,7 @@ a traditional account.
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig={
@@ -459,11 +459,10 @@ startChat();
 
 async function blockedEitherWay(uid){
 if(!uid)return true;
-const [a,b]=await Promise.all([
-getDoc(doc(db,"users",currentUser.uid,"blocked",uid)),
-getDoc(doc(db,"users",uid,"blocked",currentUser.uid))
-]);
-return a.exists()||b.exists();
+// A user's block list is private. Only read the current user's own block record.
+// Reverse-block filtering should be handled by a trusted matchmaking backend.
+const blocked=await getDoc(doc(db,"users",currentUser.uid,"blocked",uid));
+return blocked.exists();
 }
 
 async function startChat(){
@@ -807,8 +806,7 @@ await updateDoc(ref,{
 status:"ended",
 endedAt:serverTimestamp()
 });
-
-await deleteDoc(ref);
+// Room deletion is intentionally server-managed; Firestore client rules deny deletes.
 
 }catch(e){
 console.warn("Room cleanup:",e);
