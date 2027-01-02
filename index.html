@@ -597,7 +597,8 @@ $("localVideo").srcObject=localStream;
 cameraEnabled=localStream.getVideoTracks().some(t=>t.enabled);
 micEnabled=localStream.getAudioTracks().some(t=>t.enabled);
 updateMediaButtons();
-if(!pc&&roomId)await createPeer();
+// Always await peer initialization, even when another flow has already created pc.
+if(roomId)await createPeer();
 await attachLocalTracks();
 }catch(e){
 alert((kind==="video"?"Camera":"Microphone")+" permission was not granted or is unavailable.");
