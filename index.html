@@ -135,7 +135,7 @@ a traditional account.
 <div class="panel">
 <button class="back-btn" onclick="showPage('homePage')">← Back</button>
 <h2>Welcome to ZUNO ORBIT ❤️</h2>
-<p>Enter your details and choose an interest to start chatting.</p>
+<p>Enter your details and type an interest to find people who like the same things.</p>
 <label for="userName">Nickname</label>
 <input id="userName" class="field" type="text" maxlength="24" autocomplete="nickname" placeholder="Enter a nickname">
 <label for="userGender">Select gender</label>
@@ -146,20 +146,8 @@ a traditional account.
 <option value="other">🌈 Other</option>
 <option value="prefer-not-to-say">Prefer not to say</option>
 </select>
-<label for="interestInput">Choose your interest</label>
-<select id="interestInput" class="field">
-<option value="">Random — Any Interest</option>
-<option value="gaming">🎮 Gaming</option>
-<option value="music">🎵 Music</option>
-<option value="movies">🎬 Movies</option>
-<option value="technology">💻 Technology</option>
-<option value="friendship">🤝 Friendship</option>
-<option value="sports">⚽ Sports</option>
-<option value="travel">✈️ Travel</option>
-<option value="anime">🍥 Anime</option>
-<option value="art">🎨 Art</option>
-<option value="other">✨ Other</option>
-</select>
+<label for="interestInput">Type your interest</label>
+<input id="interestInput" class="field" type="text" maxlength="40" placeholder="e.g. Gaming, Anime, Music (optional)" autocomplete="off">
 <button class="primary-btn full" id="guestBtn">Start Chat →</button>
 <p class="note">Your nickname and gender will be visible to your chat partner. Avoid real full names and private details. Never share passwords, OTPs, financial details or address.</p>
 </div>
