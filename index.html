@@ -266,7 +266,7 @@ const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
 const $=id=>document.getElementById(id);
 
 let currentUser=null,selectedMode="text",selectedInterest="",currentName="",currentGender="";
-let roomId=null,myRole=null,partnerId=null,pc=null,localStream=null;
+let roomId=null,myRole=null,partnerId=null,pc=null,localStream=null,peerSetupPromise=null;
 let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null;
 let active=false,generation=0,creatingOffer=false,answeringOffer=false,remoteDescriptionReady=false,pendingCandidates=[];
 let heartbeatTimer=null,typingTimer=null,isTyping=false,cameraEnabled=false,micEnabled=false;
@@ -319,6 +319,7 @@ function setControls(on){
 }
 
 function stopMedia(){
+peerSetupPromise=null;
 if(pc){pc.ontrack=null;pc.onicecandidate=null;pc.close();pc=null}
 if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
 $("localVideo").srcObject=null;
@@ -619,18 +620,19 @@ updateMediaButtons();
 };
 
 async function createPeer(){
+if(peerSetupPromise)return peerSetupPromise;
 if(pc)return pc;
-pc=new RTCPeerConnection(rtcConfig);
-// Negotiate both media kinds so either person can enable camera/mic later.
-pc.addTransceiver("video",{direction:"sendrecv"});
-pc.addTransceiver("audio",{direction:"sendrecv"});
-if(localStream)await attachLocalTracks();
 
-// Some browsers deliver ontrack without e.streams[0] when tracks are
-// attached with RTCRtpSender.replaceTrack(). Build a remote stream ourselves.
+// Share one initialization promise so offer/answer and camera clicks cannot
+// race while the first peer connection is still attaching local tracks.
+peerSetupPromise=(async()=>{
+const peer=new RTCPeerConnection(rtcConfig);
+pc=peer;
+peer.addTransceiver("video",{direction:"sendrecv"});
+peer.addTransceiver("audio",{direction:"sendrecv"});
+
 const remoteVideo=$("remoteVideo");
 const remoteStream=new MediaStream();
-// Keep remote video autoplaying on mobile browsers; tap the video to enable sound.
 remoteVideo.muted=true;
 remoteVideo.playsInline=true;
 remoteVideo.autoplay=true;
@@ -639,10 +641,8 @@ remoteVideo.onclick=()=>{
 remoteVideo.muted=!remoteVideo.muted;
 remoteVideo.play().catch(err=>console.warn("Remote playback:",err));
 };
-pc.ontrack=e=>{
+peer.ontrack=e=>{
 const incoming=e.track;
-// Prefer the stream supplied by WebRTC when present, but also support
-// streamless tracks (some mobile/browser combinations use these).
 const supplied=e.streams&&e.streams[0];
 if(supplied){
 for(const track of supplied.getTracks()){
@@ -656,30 +656,39 @@ incoming.onunmute=playRemote;
 playRemote();
 $("status").textContent=incoming.kind==="video"?"Receiving stranger's camera…":"Connected to stranger.";
 };
-pc.oniceconnectionstatechange=()=>{
-if(pc?.iceConnectionState==="connected"||pc?.iceConnectionState==="completed"){
+peer.oniceconnectionstatechange=()=>{
+if(peer.iceConnectionState==="connected"||peer.iceConnectionState==="completed"){
 $("status").textContent="🟢 Video link connected. Waiting for camera…";
 }
-if(pc?.iceConnectionState==="failed"){
+if(peer.iceConnectionState==="failed"){
 $("status").textContent="Video network path failed. Tap Next to try another connection.";
 }
 };
-pc.onicecandidate=async e=>{
+peer.onicecandidate=async e=>{
 if(!e.candidate||!roomId)return;
 const sub=myRole==="caller"?"callerCandidates":"calleeCandidates";
 try{
 await addDoc(collection(db,"rooms",roomId,sub),e.candidate.toJSON());
 }catch(err){console.error(err)}
 };
-pc.onconnectionstatechange=()=>{
-if(pc?.connectionState==="connected"){
+peer.onconnectionstatechange=()=>{
+if(peer.connectionState==="connected"){
 $("status").textContent="🟢 Video connection ready. Enable your camera to be seen.";
 }
-if(pc?.connectionState==="failed"){
+if(peer.connectionState==="failed"){
 $("status").textContent="Video connection failed. Check network permissions, then tap Next.";
 }
 };
-return pc;
+
+// Attach before returning, and make every concurrent caller await this same work.
+if(localStream)await attachLocalTracks();
+return peer;
+})();
+try{
+return await peerSetupPromise;
+}finally{
+peerSetupPromise=null;
+}
 }
 
 async function createOffer(id){
