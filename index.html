@@ -453,7 +453,7 @@ $("guestBtn").disabled=true;
 try{
 const result=await signInAnonymously(auth);
 currentUser=result.user;
-if(selectedMode==="group"){showPage("groupPage");startGroupPage()}else{showPage("chatPage");prepareChat()}
+if(selectedMode==="group"){try{localStorage.setItem("zuno-guest-name",currentName)}catch{};window.location.href="./group-chat.html"}else{showPage("chatPage");prepareChat()}
 }catch(e){
 const detail=[e?.name,e?.code,e?.message,typeof e==="string"?e:""].filter(Boolean).join(" | ")||JSON.stringify(e)||String(e);
 alert("Guest login failed: "+detail);
