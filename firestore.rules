@@ -194,7 +194,8 @@ service cloud.firestore {
       allow delete: if false;
 
       match /members/{memberId} {
-        allow read: if signedIn() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+        allow get: if signedIn() && (memberId == request.auth.uid || exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)));
+        allow list: if signedIn() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
         allow create: if signedIn() && memberId == request.auth.uid
           && request.resource.data.keys().hasOnly(['uid','name','role','joinedAt','inviteCode'])
           && request.resource.data.uid == request.auth.uid
@@ -215,11 +216,14 @@ service cloud.firestore {
               )
             )
           );
-        allow update, delete: if signedIn() && (
+        allow update: if signedIn() && (
           (memberId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']))
           || (exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid))
             && get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.role == 'admin')
         );
+        allow delete: if signedIn() && (memberId == request.auth.uid
+          || (exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid))
+            && get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.role == 'admin'));
       }
       match /messages/{messageId} {
         allow read: if signedIn() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
@@ -246,7 +250,10 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if false;
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['groupId','createdBy','createdAt'])
+        && request.resource.data.keys().hasOnly(['groupId','name','createdBy','createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 40
         && request.resource.data.groupId is string
         && get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.createdBy == request.auth.uid
         && request.resource.data.createdBy == request.auth.uid
