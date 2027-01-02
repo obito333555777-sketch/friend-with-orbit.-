@@ -262,24 +262,7 @@ const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const auth=getAuth(app);
 const rooms=collection(db,"rooms");
-// Temporary TURN testing: credentials are entered locally on each device and
-// kept only in memory (never committed to this public GitHub Pages source).
-function getRtcConfig(){
-  const username=window.prompt("Enter your ExpressTURN Username (from your refreshed dashboard):");
-  const credential=username?window.prompt("Enter your ExpressTURN Password:"):null;
-  const iceServers=[{urls:"stun:stun.l.google.com:19302"}];
-  if(username&&credential){
-    iceServers.push({
-      urls:[
-        "turn:free.expressturn.com:3478?transport=udp",
-        "turn:free.expressturn.com:3478?transport=tcp"
-      ],
-      username:username.trim(),
-      credential:credential
-    });
-  }
-  return {iceServers,iceTransportPolicy:"all"};
-}
+const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
 const $=id=>document.getElementById(id);
 
 let currentUser=null,selectedMode="text",selectedInterest="",currentName="",currentGender="";
@@ -655,7 +638,7 @@ if(pc)return pc;
 // Share one initialization promise so offer/answer and camera clicks cannot
 // race while the first peer connection is still attaching local tracks.
 peerSetupPromise=(async()=>{
-const peer=new RTCPeerConnection(getRtcConfig());
+const peer=new RTCPeerConnection(rtcConfig);
 pc=peer;
 peer.addTransceiver("video",{direction:"sendrecv"});
 peer.addTransceiver("audio",{direction:"sendrecv"});
