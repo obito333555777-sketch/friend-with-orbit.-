@@ -354,7 +354,7 @@ currentUser=result.user;
 showPage("chatPage");
 prepareChat();
 }catch(e){
-alert("Guest login failed. Check Firebase Authentication settings.");
+alert("Guest login failed ("+(e.code||"unknown")+"): "+(e.message||"Check Firebase Authentication settings."));
 console.error(e);
 }finally{
 $("guestBtn").disabled=false;
