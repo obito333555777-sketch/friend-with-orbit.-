@@ -134,9 +134,19 @@ a traditional account.
 <section id="loginPage" class="hidden">
 <div class="panel">
 <button class="back-btn" onclick="showPage('homePage')">← Back</button>
-<h2>Welcome to ZUNO ORBIT</h2>
-<p>Choose an interest and continue as a guest.</p>
-<label>Choose your interest</label>
+<h2>Welcome to ZUNO ORBIT ❤️</h2>
+<p>Enter your details and choose an interest to start chatting.</p>
+<label for="userName">Nickname</label>
+<input id="userName" class="field" type="text" maxlength="24" autocomplete="nickname" placeholder="Enter a nickname">
+<label for="userGender">Select gender</label>
+<select id="userGender" class="field">
+<option value="">Choose your gender</option>
+<option value="male">👨 Male</option>
+<option value="female">👩 Female</option>
+<option value="other">🌈 Other</option>
+<option value="prefer-not-to-say">Prefer not to say</option>
+</select>
+<label for="interestInput">Choose your interest</label>
 <select id="interestInput" class="field">
 <option value="">Random — Any Interest</option>
 <option value="gaming">🎮 Gaming</option>
@@ -150,28 +160,8 @@ a traditional account.
 <option value="art">🎨 Art</option>
 <option value="other">✨ Other</option>
 </select>
-<button class="primary-btn full" id="guestBtn">Continue as Guest</button>
-<p class="note">Never share passwords, OTPs, financial details, address or personal contact information.</p>
-</div>
-</section>
-
-<section id="profilePage" class="hidden">
-<div class="panel">
-<button class="back-btn" onclick="showPage('loginPage')">← Back</button>
-<h2>Welcome to ZUNO ORBIT ❤️</h2>
-<p>Choose a nickname and gender before chatting.</p>
-<label for="userName">Nickname</label>
-<input id="userName" class="field" type="text" maxlength="24" autocomplete="nickname" placeholder="Enter a nickname">
-<label for="userGender">Select gender</label>
-<select id="userGender" class="field">
-<option value="">Choose your gender</option>
-<option value="male">👨 Male</option>
-<option value="female">👩 Female</option>
-<option value="other">🌈 Other</option>
-<option value="prefer-not-to-say">Prefer not to say</option>
-</select>
-<button id="saveProfileBtn" class="primary-btn full">Start Chat →</button>
-<p class="note">Your nickname and gender selection will be visible to your chat partner. Avoid using your real full name or private details.</p>
+<button class="primary-btn full" id="guestBtn">Start Chat →</button>
+<p class="note">Your nickname and gender will be visible to your chat partner. Avoid real full names and private details. Never share passwords, OTPs, financial details or address.</p>
 </div>
 </section>
 
@@ -362,12 +352,19 @@ return text.replace(/https?:\/\/\S+/gi,"[link removed]").trim();
 }
 
 async function loginGuest(){
+const name=$("userName").value.trim();
+const gender=$("userGender").value;
+if(!name){alert("Enter a nickname.");$("userName").focus();return}
+if(!gender){alert("Please select your gender.");$("userGender").focus();return}
+currentName=name.replace(/\s+/g," ").slice(0,24);
+currentGender=gender;
+selectedInterest=$("interestInput").value.trim().toLowerCase();
 $("guestBtn").disabled=true;
 try{
-selectedInterest=$("interestInput").value.trim().toLowerCase();
 const result=await signInAnonymously(auth);
 currentUser=result.user;
-showPage("profilePage");
+showPage("chatPage");
+prepareChat();
 }catch(e){
 alert("Guest login failed. Check Firebase Authentication settings.");
 console.error(e);
@@ -377,17 +374,6 @@ $("guestBtn").disabled=false;
 }
 
 $("guestBtn").onclick=loginGuest;
-
-$("saveProfileBtn").onclick=()=>{
-const name=$("userName").value.trim();
-const gender=$("userGender").value;
-if(!name){alert("Enter a nickname.");$("userName").focus();return}
-if(!gender){alert("Please select your gender.");$("userGender").focus();return}
-currentName=name.replace(/\s+/g," ").slice(0,24);
-currentGender=gender;
-showPage("chatPage");
-prepareChat();
-};
 
 function prepareChat(){
 $("chatBox").innerHTML="";
