@@ -410,10 +410,15 @@ setControls(false);
 try{
 const snap=await getDocs(query(rooms,where("status","==","waiting"),limit(60)));
 let matched=false;
-const candidates=snap.docs.filter(d=>{
+const available=snap.docs.filter(d=>{
 const x=d.data();
-return x.callerId!==currentUser.uid&&x.mode===selectedMode&&(!selectedInterest||!x.interest||x.interest===selectedInterest);
+return x.callerId!==currentUser.uid&&x.mode===selectedMode;
 });
+// Try same-interest users first. If none can be claimed, fall back to
+// any other available user in the same chat mode.
+const preferred=selectedInterest?available.filter(d=>d.data().interest===selectedInterest):available;
+const fallback=selectedInterest?available.filter(d=>d.data().interest!==selectedInterest):[];
+const candidates=[...preferred,...fallback];
 
 for(const candidate of candidates){
 if(!active||gen!==generation)return;
