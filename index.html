@@ -177,7 +177,7 @@ a traditional account.
 
 <section id="agePage" class="hidden">
 <div class="panel">
-<button class="back-btn" onclick="showPage('homePage')">← Back</button>
+<button class="back-btn" onclick="closeGroupPage()">← Back</button>
 <h2>18+ access check</h2>
 <p>ZUNO ORBIT is intended for adults aged 18 and over. This declaration is not identity or age verification.</p>
 <label class="checkline"><input type="checkbox" id="ageCheck"> I confirm that I am 18 years of age or older.</label>
@@ -341,7 +341,7 @@ a traditional account.
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,orderBy,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,limit,orderBy,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
@@ -1068,7 +1068,7 @@ async function createOrbitGroup(isPublic){
  try{
    const created=await addDoc(collection(db,"groups"),{name:clean,isPublic,createdBy:currentUser.uid,createdByName:currentName,createdAt:serverTimestamp()});
    await setDoc(doc(db,"groups",created.id,"members",currentUser.uid),{uid:currentUser.uid,name:currentName,role:"admin",joinedAt:serverTimestamp()});
-   if(!isPublic)await setDoc(doc(db,"groupInvites",code),{groupId:created.id,createdBy:currentUser.uid,createdAt:serverTimestamp()});
+   if(!isPublic)await setDoc(doc(db,"groupInvites",code),{groupId:created.id,name:clean,createdBy:currentUser.uid,createdAt:serverTimestamp()});
    renderGroup(created.id,{name:clean,isPublic});
    if(!isPublic)alert("Private group created. Save this invite code: "+code);
  }catch(e){alert("Group creation failed: "+e.message)}
@@ -1094,11 +1094,12 @@ $("joinPrivateGroup").onclick=async()=>{
  const code=$("groupJoinCode").value.trim().toUpperCase();if(!code){alert("Enter the invite code.");return}
  try{
    const invite=await getDoc(doc(db,"groupInvites",code));if(!invite.exists()){alert("Invite code not found.");return}
-   const id=invite.data().groupId,group=await getDoc(doc(db,"groups",id));if(!group.exists()){alert("This group is no longer available.");return}
-   await enterGroup(id,group.data(),code);
+   const id=invite.data().groupId;
+   await enterGroup(id,{name:invite.data().name||"Private group",isPublic:false},code);
  }catch(e){alert("Could not join private group: "+e.message)}
 };
-$("leaveGroup").onclick=()=>{stopGroupListeners();activeGroupId=null;$("activeGroup").classList.add("hidden");$("groupWelcome").classList.remove("hidden")};
+$("leaveGroup").onclick=async()=>{if(activeGroupId&&currentUser){try{await deleteDoc(doc(db,"groups",activeGroupId,"members",currentUser.uid))}catch(e){alert("Could not leave group: "+e.message);return}}stopGroupListeners();activeGroupId=null;$("activeGroup").classList.add("hidden");$("groupWelcome").classList.remove("hidden")};
+window.closeGroupPage=()=>{stopGroupListeners();if(publicGroupsUnsub){publicGroupsUnsub();publicGroupsUnsub=null}activeGroupId=null;showPage("homePage")};
 async function sendOrbitGroupMessage(payload){
  if(!activeGroupId||!currentUser){alert("Join a group first.");return}
  try{await addDoc(collection(db,"groups",activeGroupId,"messages"),{senderId:currentUser.uid,senderName:currentName,createdAt:serverTimestamp(),...payload})}
