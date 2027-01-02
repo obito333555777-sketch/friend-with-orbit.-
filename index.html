@@ -358,8 +358,9 @@ currentUser=result.user;
 showPage("chatPage");
 prepareChat();
 }catch(e){
-alert("Guest login failed ("+(e.code||"unknown")+"): "+(e.message||"Check Firebase Authentication settings."));
-console.error(e);
+const detail=[e?.name,e?.code,e?.message,typeof e==="string"?e:""].filter(Boolean).join(" | ")||JSON.stringify(e)||String(e);
+alert("Guest login failed: "+detail);
+console.error("ZUNO ORBIT guest login failure:",e);
 }finally{
 $("guestBtn").disabled=false;
 }
