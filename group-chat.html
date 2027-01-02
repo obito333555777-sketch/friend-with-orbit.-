@@ -18,7 +18,7 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,onSnapshot,query,where,limit,orderBy,serverTimestamp,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{getAuth,signInAnonymously,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const app=initializeApp({apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",authDomain:"orbit-92300.firebaseapp.com",projectId:"orbit-92300",storageBucket:"orbit-92300.firebasestorage.app",messagingSenderId:"767169788195",appId:"1:767169788195:web:ce579905e101e651127496"}),db=getFirestore(app),auth=getAuth(app),$=id=>document.getElementById(id);
+try{$("nickname").value=localStorage.getItem("zuno-guest-name")||""}catch{}\nconst app=initializeApp({apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",authDomain:"orbit-92300.firebaseapp.com",projectId:"orbit-92300",storageBucket:"orbit-92300.firebasestorage.app",messagingSenderId:"767169788195",appId:"1:767169788195:web:ce579905e101e651127496"}),db=getFirestore(app),auth=getAuth(app),$=id=>document.getElementById(id);
 let user=null,name="",active=null,msgUnsub=null,roomUnsub=null,memberUnsub=null,roomsCache=[];
 function view(v){["dashboard","discover","create","chat","inbox","profile","safety"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==v));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v))}
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>view(b.dataset.view));
