@@ -560,24 +560,35 @@ $("messageInput").focus();
 
 async function attachLocalTracks(){
 if(!pc||!localStream)return;
-const transceivers=pc.getTransceivers();
+const peer=pc;
 for(const track of localStream.getTracks()){
-// Match the pre-negotiated sender by media kind, including senders
-// whose track is still null because the other person enabled media first.
-let transceiver=transceivers.find(t=>t.receiver?.track?.kind===track.kind);
+// Reuse the negotiated sender for this media kind. Prefer its current
+// sender track, then its receiver kind, so camera replacement never binds
+// to an unrelated transceiver.
+let transceiver=peer.getTransceivers().find(t=>t.sender.track?.kind===track.kind);
 if(!transceiver){
-transceiver=pc.addTransceiver(track.kind,{direction:"sendrecv"});
+transceiver=peer.getTransceivers().find(t=>t.receiver?.track?.kind===track.kind);
 }
-if(transceiver.direction!=="sendrecv")transceiver.direction="sendrecv";
-if(transceiver.sender.track!==track){
-await transceiver.sender.replaceTrack(track);
+if(!transceiver){
+transceiver=peer.addTransceiver(track.kind,{direction:"sendrecv"});
 }
+transceiver.direction="sendrecv";
+try{
+if(transceiver.sender.track!==track)await transceiver.sender.replaceTrack(track);
+if(typeof transceiver.sender.setStreams==="function")transceiver.sender.setStreams(localStream);
 track.enabled=true;
+}catch(err){
+console.error("Could not attach local "+track.kind+" track:",err);
+$("status").textContent="Camera send failed: "+(err.message||err.name);
+throw err;
 }
-$("localVideo").srcObject=localStream;
-$("localVideo").muted=true;
-$("localVideo").playsInline=true;
-$("localVideo").play().catch(()=>{});
+}
+const localVideo=$("localVideo");
+localVideo.srcObject=localStream;
+localVideo.muted=true;
+localVideo.playsInline=true;
+localVideo.autoplay=true;
+localVideo.play().catch(err=>console.warn("Local preview:",err));
 }
 
 async function enableMedia(kind){
