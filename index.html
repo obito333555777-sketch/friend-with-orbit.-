@@ -95,6 +95,12 @@ video{border-radius:14px}
 .footer a:hover{text-decoration:underline}
 @media(max-width:650px){.hero{padding-top:52px}.hero h1{letter-spacing:-2.8px}.choice{border-radius:24px}.choice-grid{gap:17px}.section{border-radius:20px;padding:23px}.chat-top{padding:13px;border-radius:16px}}
 
+
+/* ZUNO_GROUP_FEATURES_V1 */
+.group-shell{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:16px;min-height:620px}
+.group-sidebar,.group-main{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.group-sidebar h2{font-size:22px;margin-bottom:5px}.group-actions{display:grid;gap:9px;margin:18px 0}.group-join{display:flex;gap:7px;align-items:center}.group-join .field{min-width:0;margin:7px 0 15px}.group-sidebar h3{font-size:15px;margin:10px 0}.group-list{display:grid;gap:8px;max-height:360px;overflow:auto}.group-list button{text-align:left;border:1px solid var(--border);border-radius:13px;padding:12px;background:var(--surface2);color:var(--text)}.group-list small{display:block;color:var(--muted);margin-top:3px}.group-main{display:flex;flex-direction:column}.group-empty{margin:auto;text-align:center;color:var(--muted);padding:35px 12px}.group-empty div{font-size:50px;margin-bottom:12px}.group-empty h2{color:var(--text);margin-bottom:8px}.group-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:13px}.group-heading h2{overflow-wrap:anywhere}.group-call-actions{display:flex;gap:8px;margin:12px 0}.group-call-actions button{flex:1}.group-members{font-size:13px;color:var(--muted);padding:10px;background:var(--surface2);border-radius:12px;margin-bottom:10px}.group-members span{display:block;margin-top:4px;overflow-wrap:anywhere}.group-messages{height:340px;min-height:220px}.group-media-row{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}.group-media-row .field{flex:1;min-width:130px;margin:0}.group-file-label{cursor:pointer;display:inline-flex;align-items:center}.group-image{display:block;max-width:min(100%,280px);max-height:240px;border-radius:12px;margin-top:6px}.group-gif{max-width:min(100%,280px);border-radius:12px}.group-message-name{font-size:11px;font-weight:800;color:var(--primary);margin-bottom:3px}.group-list button:hover{border-color:var(--primary)}@media(max-width:760px){.group-shell{grid-template-columns:1fr;min-height:0}.group-sidebar{padding:16px}.group-main{min-height:500px;padding:14px}.group-list{max-height:190px}.group-call-actions{flex-direction:column}.group-media-row{align-items:stretch}.group-media-row .field{width:100%}}
+
 </style>
 </head>
 
@@ -121,6 +127,12 @@ video{border-radius:14px}
 <h2>Text Chat</h2>
 <p>Get paired with a random stranger for a live one-to-one conversation. No profile browsing — just chat.</p>
 <button onclick="chooseMode('text')">Talk to a Stranger →</button>
+</div>
+<div class="choice">
+<div class="symbol">👥</div>
+<h2>Group Chat</h2>
+<p>Create or join public and private rooms. Send live messages, photos and GIFs, or start a group call.</p>
+<button onclick="chooseMode('group')">Explore Group Chat →</button>
 </div>
 <div class="choice">
 <div class="symbol">📹</div>
@@ -246,6 +258,45 @@ a traditional account.
 </div>
 </section>
 
+
+<section id="groupPage" class="hidden">
+<div class="chat-layout">
+<div class="chat-top">
+<div><div class="logo">ZUNO <span>ORBIT</span></div><p class="muted">Group Chat Rooms</p></div>
+<button class="outline-btn" onclick="showPage('homePage')">⌂ Home</button>
+</div>
+<div class="group-shell">
+<div class="group-sidebar">
+<h2>👥 Group Chat</h2>
+<p class="muted">Welcome, <strong id="groupGuestName"></strong></p>
+<div class="group-actions">
+<button class="primary-btn full" id="createPublicGroup">＋ Create Public Group</button>
+<button class="secondary-btn full" id="createPrivateGroup">🔒 Create Private Group</button>
+</div>
+<label for="groupJoinCode">Join a private group</label>
+<div class="group-join"><input id="groupJoinCode" class="field" maxlength="8" placeholder="Enter invite code"><button class="primary-btn" id="joinPrivateGroup">Join</button></div>
+<h3>🌍 Public Groups</h3>
+<div id="publicGroupList" class="group-list">Loading public groups…</div>
+</div>
+<div class="group-main">
+<div id="groupWelcome" class="group-empty"><div>🌌</div><h2>Find your people</h2><p>Create a group or join a public room to start chatting.</p></div>
+<div id="activeGroup" class="hidden">
+<div class="group-heading"><div><h2 id="activeGroupName"></h2><p id="activeGroupMeta" class="muted"></p></div><button class="secondary-btn" id="leaveGroup">Leave</button></div>
+<div class="group-call-actions">
+<button class="secondary-btn" id="groupVoiceCall">🎙️ Voice call</button>
+<button class="secondary-btn" id="groupVideoCall">📹 Video call</button>
+</div>
+<div class="group-members"><strong>Members</strong><span id="groupMemberList"></span></div>
+<div id="groupMessages" class="chat-box group-messages"></div>
+<div class="emoji-row"><button data-group-emoji="😊">😊</button><button data-group-emoji="😂">😂</button><button data-group-emoji="❤️">❤️</button><button data-group-emoji="🔥">🔥</button><button data-group-emoji="🎉">🎉</button></div>
+<div class="send-row"><input id="groupMessageInput" class="field" maxlength="500" placeholder="Message your group…"><button class="primary-btn" id="sendGroupMessage">Send</button></div>
+<div class="group-media-row"><label class="secondary-btn group-file-label">📷 Share photo<input id="groupPhotoInput" type="file" accept="image/*" hidden></label><input id="groupGifUrl" class="field" placeholder="Paste GIF URL (Tenor / Giphy)"><button class="secondary-btn" id="sendGroupGif">🎞️ Send GIF</button></div>
+<p class="note">Group calls open in Jitsi Meet, a third-party calling service. Photos are stored in Firebase Storage. Share only content you have permission to share.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="privacyPage" class="hidden">
 <div class="section">
 <button class="back-btn" onclick="showPage('homePage')">← Back</button>
@@ -292,6 +343,7 @@ a traditional account.
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,query,where,limit,serverTimestamp,runTransaction,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyBpq-LmqzXml1xNhMKSNnm8r7X__NL9CSo",
@@ -304,6 +356,7 @@ appId:"1:767169788195:web:ce579905e101e651127496"
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
+const storage=getStorage(app);
 const auth=getAuth(app);
 const rooms=collection(db,"rooms");
 const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
@@ -315,7 +368,7 @@ let roomUnsub=null,messageUnsub=null,candidateUnsub=null,answerUnsub=null;
 let active=false,generation=0,creatingOffer=false,answeringOffer=false,remoteDescriptionReady=false,pendingCandidates=[];
 let heartbeatTimer=null,typingTimer=null,isTyping=false,cameraEnabled=false,micEnabled=false;
 
-const pages=["homePage","agePage","loginPage","chatPage","privacyPage","termsPage","adminPage"];
+const pages=["homePage","agePage","loginPage","chatPage","groupPage","privacyPage","termsPage","adminPage"];
 
 // Guard missing optional pages so a stale page ID cannot break guest login.
 window.showPage=page=>pages.forEach(id=>{
@@ -400,8 +453,7 @@ $("guestBtn").disabled=true;
 try{
 const result=await signInAnonymously(auth);
 currentUser=result.user;
-showPage("chatPage");
-prepareChat();
+if(selectedMode==="group"){showPage("groupPage");startGroupPage()}else{showPage("chatPage");prepareChat()}
 }catch(e){
 const detail=[e?.name,e?.code,e?.message,typeof e==="string"?e:""].filter(Boolean).join(" | ")||JSON.stringify(e)||String(e);
 alert("Guest login failed: "+detail);
@@ -974,6 +1026,114 @@ $("adminStatus").textContent=e.message;
 
 window.openAdmin=openAdmin;
 onAuthStateChanged(auth,user=>{currentUser=user});
+
+
+/* ZUNO_GROUP_FEATURES_V1 */
+let activeGroupId=null,groupMessagesUnsub=null,groupMembersUnsub=null,publicGroupsUnsub=null;
+const groupSafeName=n=>String(n||"Guest").replace(/[<>]/g,"").trim().slice(0,24)||"Guest";
+function groupMessageNode(data){
+ const row=document.createElement("div");row.className="message";
+ const name=document.createElement("div");name.className="group-message-name";name.textContent=data.senderName||"Guest";row.append(name);
+ if(data.kind==="image"||data.kind==="gif"){
+   const img=document.createElement("img");img.src=data.mediaUrl||"";img.alt=data.kind==="gif"?"Shared GIF":"Shared photo";img.className=data.kind==="gif"?"group-gif":"group-image";img.loading="lazy";row.append(img);
+ }else{const body=document.createElement("div");body.textContent=data.text||"";row.append(body)}
+ $("groupMessages").append(row);$("groupMessages").scrollTop=$("groupMessages").scrollHeight;
+}
+function groupSystem(text){const el=document.createElement("div");el.className="message system";el.textContent=text;$("groupMessages").append(el)}
+function stopGroupListeners(){if(groupMessagesUnsub){groupMessagesUnsub();groupMessagesUnsub=null}if(groupMembersUnsub){groupMembersUnsub();groupMembersUnsub=null}}
+function renderGroup(groupId,data){
+ activeGroupId=groupId;$("groupWelcome").classList.add("hidden");$("activeGroup").classList.remove("hidden");
+ $("activeGroupName").textContent=data.name||"Group";$("activeGroupMeta").textContent=(data.isPublic?"Public":"Private")+" group";
+ $("groupMessages").innerHTML="";stopGroupListeners();
+ groupMessagesUnsub=onSnapshot(query(collection(db,"groups",groupId,"messages"),orderBy("createdAt","asc"),limit(150)),snap=>{
+   $("groupMessages").innerHTML="";snap.forEach(d=>groupMessageNode(d.data()));
+ },e=>groupSystem("Messages unavailable: "+e.message));
+ groupMembersUnsub=onSnapshot(collection(db,"groups",groupId,"members"),snap=>{
+   $("groupMemberList").textContent=snap.docs.map(d=>d.data().name||"Guest").join(" · ")||"No members";
+ },e=>{$("groupMemberList").textContent="Member list unavailable"});
+}
+async function enterGroup(id,data,inviteCode=""){
+ if(!currentUser){alert("Please enter as a guest first.");return}
+ try{
+   const memberRef=doc(db,"groups",id,"members",currentUser.uid);
+   const existing=await getDoc(memberRef);
+   if(!existing.exists())await setDoc(memberRef,{uid:currentUser.uid,name:currentName,joinedAt:serverTimestamp(),...(inviteCode?{inviteCode}:{})});
+   renderGroup(id,data);
+ }catch(e){alert("Could not join group: "+e.message)}
+}
+async function createOrbitGroup(isPublic){
+ const name=prompt("Choose a group name (2–40 characters):");if(!name)return;
+ const clean=name.trim().replace(/[<>]/g,"").slice(0,40);if(clean.length<2){alert("Group name is too short.");return}
+ const code=Math.random().toString(36).slice(2,8).toUpperCase();
+ try{
+   const created=await addDoc(collection(db,"groups"),{name:clean,isPublic,createdBy:currentUser.uid,createdByName:currentName,createdAt:serverTimestamp()});
+   await setDoc(doc(db,"groups",created.id,"members",currentUser.uid),{uid:currentUser.uid,name:currentName,role:"admin",joinedAt:serverTimestamp()});
+   if(!isPublic)await setDoc(doc(db,"groupInvites",code),{groupId:created.id,createdBy:currentUser.uid,createdAt:serverTimestamp()});
+   renderGroup(created.id,{name:clean,isPublic});
+   if(!isPublic)alert("Private group created. Save this invite code: "+code);
+ }catch(e){alert("Group creation failed: "+e.message)}
+}
+function startGroupPage(){
+ $("groupGuestName").textContent=currentName||"Guest";
+ $("groupWelcome").classList.remove("hidden");$("activeGroup").classList.add("hidden");
+ if(publicGroupsUnsub)publicGroupsUnsub();
+ publicGroupsUnsub=onSnapshot(query(collection(db,"groups"),where("isPublic","==",true),limit(60)),snap=>{
+   const host=$("publicGroupList");host.innerHTML="";
+   if(snap.empty){host.textContent="No public groups yet. Create the first one!";return}
+   snap.forEach(item=>{
+     const d=item.data(),b=document.createElement("button");b.type="button";
+     const title=document.createElement("strong");title.textContent=d.name||"Group";
+     const sub=document.createElement("small");sub.textContent="Public · Join room";
+     b.append(title,sub);b.onclick=()=>enterGroup(item.id,d);host.append(b);
+   });
+ },e=>{$("publicGroupList").textContent="Could not load groups: "+e.message});
+}
+$("createPublicGroup").onclick=()=>createOrbitGroup(true);
+$("createPrivateGroup").onclick=()=>createOrbitGroup(false);
+$("joinPrivateGroup").onclick=async()=>{
+ const code=$("groupJoinCode").value.trim().toUpperCase();if(!code){alert("Enter the invite code.");return}
+ try{
+   const invite=await getDoc(doc(db,"groupInvites",code));if(!invite.exists()){alert("Invite code not found.");return}
+   const id=invite.data().groupId,group=await getDoc(doc(db,"groups",id));if(!group.exists()){alert("This group is no longer available.");return}
+   await enterGroup(id,group.data(),code);
+ }catch(e){alert("Could not join private group: "+e.message)}
+};
+$("leaveGroup").onclick=()=>{stopGroupListeners();activeGroupId=null;$("activeGroup").classList.add("hidden");$("groupWelcome").classList.remove("hidden")};
+async function sendOrbitGroupMessage(payload){
+ if(!activeGroupId||!currentUser){alert("Join a group first.");return}
+ try{await addDoc(collection(db,"groups",activeGroupId,"messages"),{senderId:currentUser.uid,senderName:currentName,createdAt:serverTimestamp(),...payload})}
+ catch(e){alert("Message could not be sent: "+e.message)}
+}
+$("sendGroupMessage").onclick=async()=>{
+ const input=$("groupMessageInput"),value=input.value.trim();if(!value)return;
+ if(value.length>500){alert("Message is too long.");return}
+ input.value="";await sendOrbitGroupMessage({kind:"text",text:value});
+};
+$("groupMessageInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendGroupMessage").click()});
+document.querySelectorAll("[data-group-emoji]").forEach(b=>b.onclick=()=>{$("groupMessageInput").value+=$("groupMessageInput").value?" "+b.dataset.groupEmoji:b.dataset.groupEmoji;$("groupMessageInput").focus()});
+$("groupPhotoInput").onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!activeGroupId){alert("Join a group first.");e.target.value="";return}
+ if(!file.type.startsWith("image/")||file.size>5*1024*1024){alert("Choose an image under 5 MB.");e.target.value="";return}
+ try{
+   const path="groups/"+activeGroupId+"/"+currentUser.uid+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const target=storageRef(storage,path);await uploadBytes(target,file,{contentType:file.type});
+   const url=await getDownloadURL(target);await sendOrbitGroupMessage({kind:"image",mediaUrl:url});
+ }catch(err){alert("Photo upload failed: "+err.message)}finally{e.target.value=""}
+};
+$("sendGroupGif").onclick=async()=>{
+ const url=$("groupGifUrl").value.trim();
+ if(!/^https:\/\/(media\.)?(giphy\.com|tenor\.com|c\.tenor\.com|media\.tenor\.com)\//i.test(url)){alert("Paste a direct HTTPS GIF URL from Giphy or Tenor.");return}
+ $("groupGifUrl").value="";await sendOrbitGroupMessage({kind:"gif",mediaUrl:url});
+};
+function openOrbitGroupCall(kind){
+ if(!activeGroupId){alert("Join a group first.");return}
+ const room="ZunoOrbit-"+activeGroupId;
+ const url="https://meet.jit.si/"+encodeURIComponent(room)+"#config.prejoinPageEnabled=false&userInfo.displayName="+encodeURIComponent(currentName||"Guest");
+ window.open(url,"_blank","noopener,noreferrer");
+}
+$("groupVoiceCall").onclick=()=>openOrbitGroupCall("audio");
+$("groupVideoCall").onclick=()=>openOrbitGroupCall("video");
 
 </script>
 </body>
